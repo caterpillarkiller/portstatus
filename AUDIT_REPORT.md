@@ -1,3 +1,8 @@
+> **Superseded (2026-12-12).** A full re-audit found that two "fixes" below did not work:
+> the `datetime('now','utc')` change is a no-op on SQLite ≥ 3.42, and the Mapbox token check
+> (`window.CONFIG`) stopped the map from ever loading. Both are fixed now. The current bug log
+> and changelog are kept in Notion (USCG Port Status Monitor → Task Tracker / Changelog).
+
 # Security & Bug Audit Report — `portstatus`
 
 **Date:** 2026-03-16

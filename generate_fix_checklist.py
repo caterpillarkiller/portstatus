@@ -94,16 +94,15 @@ def main():
         print("   Run: python3 update_ports.py")
         return
     
-    # Find ports at 0,0
+    # Ports with no verified coordinates are flagged approx_location=true by
+    # update_ports.py (they sit on a placeholder grid near the zone centre).
     needs_fixing = []
     
     for feature in data['features']:
         if feature['properties'].get('type') != 'sub_port':
             continue
         
-        coords = feature['geometry']['coordinates']
-        
-        if coords[0] == 0.0 and coords[1] == 0.0:
+        if feature['properties'].get('approx_location'):
             needs_fixing.append({
                 'name': feature['properties']['name'],
                 'zone': feature['properties'].get('zone_name', 'Unknown'),
@@ -127,11 +126,11 @@ def main():
         
         f.write("HOW TO USE THIS LIST:\n")
         f.write("1. Open ports.kml in Google Earth\n")
-        f.write("2. Find the port in the 'ERRORS' folder (bright magenta at 0°N, 0°E)\n")
+        f.write("2. Find the port in the '⚠️ NEEDS COORDINATES' folder (pink star pins)\n")
         f.write("3. Use the search hints below to find the correct location\n")
         f.write("4. Drag the pin to the correct spot in Google Earth\n")
         f.write("5. Check off the port below\n")
-        f.write("6. When done, save the KML and run: python3 import_from_kml.py\n")
+        f.write("6. Save the KML (Save Place As) and run: python3 import_from_kml.py <file>.kml --dry-run\n")
         f.write("\n")
         f.write("=" * 70 + "\n\n")
         

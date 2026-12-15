@@ -1,474 +1,430 @@
 // ==========================================================================
-// app.js  —  USCG Port Status Map  (two-layer: COTP zones + sub-ports)
-// ==========================================================================
-// Zoom thresholds
-//   <= SUBPORT_ZOOM_THRESHOLD  →  show only COTP zone dots (big)
-//   >  SUBPORT_ZOOM_THRESHOLD  →  hide zone dots, show individual sub-port dots
+// app.js — USCG Port Status Map (COTP zones + sub-ports)
+// --------------------------------------------------------------------------
+// Each port shows three INDEPENDENT signals:
+//   • fill colour   USCG status from NAVCEN: OPEN / RESTRICTED / CLOSED / UNKNOWN
+//   • purple ring   pilot association has suspended/restricted traffic (data/pilot_status.json)
+//   • blue halo     active NWS marine alert (fog, gale, storm...) — "conditions favour suspension"
+// Hollow dots = approximate location (coordinates not yet verified).
+//
+// Zoom <= SUBPORT_ZOOM_THRESHOLD shows zone dots; above it shows individual ports.
+// Data: api/ports.geojson (or api/ports.test.geojson with ?data=test). Refreshes every 10 min.
 // ==========================================================================
 
-const SUBPORT_ZOOM_THRESHOLD = 7;   // adjust if you want sub-ports to appear earlier/later
+const SUBPORT_ZOOM_THRESHOLD = 7;
+const REFRESH_MS = 10 * 60 * 1000;
+const STALE_AFTER_HOURS = 3;          // workflow runs hourly; >3 h means it has stopped or is failing
 
-// ---------------------------------------------------------------------------
-// Colour palette (matches legend)
-// ---------------------------------------------------------------------------
 const STATUS_COLORS = {
-    NORMAL:  '#2ecc71',
-    WHISKEY: '#f1c40f',
-    'X-RAY': '#f39c12',
-    YANKEE:  '#e67e22',
-    ZULU:    '#e74c3c',
+    OPEN:       '#2e9e5b',
+    RESTRICTED: '#f0a500',
+    CLOSED:     '#d64541',
+    UNKNOWN:    '#8a949e',
 };
-const DEFAULT_COLOR = '#7f8c8d';
+const STATUS_LABELS = {
+    OPEN:       'Open',
+    RESTRICTED: 'Open with restrictions',
+    CLOSED:     'Closed',
+    UNKNOWN:    'Unknown / no data',
+};
+const PILOT_COLOR = '#7b3fbf';
+const ALERT_COLOR = '#2f7fd8';
+
+const DATA_URL = new URLSearchParams(location.search).get('data') === 'test'
+    ? 'api/ports.test.geojson' : 'api/ports.geojson';
 
 // ---------------------------------------------------------------------------
-// Utility – escape HTML special characters to prevent XSS
+// Utilities
 // ---------------------------------------------------------------------------
-function escapeHtml(str) {
-    if (!str) return '';
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
+function escapeHtml(value) {
+    if (value === null || value === undefined) return '';
+    return String(value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function safeUrl(url) {
+    // Only allow http(s) links; encode spaces etc. ("?zone=NEW YORK").
+    try {
+        const u = new URL(url, location.href);
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+    } catch (e) { return ''; }
+}
+
+// Mapbox GL serialises nested objects/arrays in feature properties to JSON
+// strings when features are queried (hover/click). Parse them back.
+function prop(props, name, fallback) {
+    const v = props[name];
+    if (v === undefined || v === null || v === 'null') return fallback;
+    if (typeof v === 'string' && (v.startsWith('[') || v.startsWith('{'))) {
+        try { return JSON.parse(v); } catch (e) { return fallback; }
+    }
+    return v;
+}
+
+function formatTime(iso) {
+    if (!iso) return 'Unknown';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return escapeHtml(iso);   // e.g. NAVCEN free-text dates
+    return d.toLocaleString(undefined, {
+        month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short'
+    });
+}
+
+function hoursSince(iso) {
+    const d = new Date(iso);
+    return isNaN(d.getTime()) ? Infinity : (Date.now() - d.getTime()) / 3.6e6;
+}
+
+function statusBadge(status, condition) {
+    const color = STATUS_COLORS[status] || STATUS_COLORS.UNKNOWN;
+    let html = `<span class="badge" style="background:${color};${status === 'RESTRICTED' ? 'color:#222' : ''}">
+        ${escapeHtml(STATUS_LABELS[status] || status)}</span>`;
+    if (condition) {
+        html += ` <span class="badge badge-outline" title="Hurricane / heavy-weather port condition">
+            Condition ${escapeHtml(condition)}</span>`;
+    }
+    return html;
+}
+
+function extractNextUpdate(comments) {
+    if (!comments) return null;
+    const m = comments.match(/(?:next\s+update|reevaluation|reassessment)\s+(?:at\s+)?(\d{3,4})\s*(local|utc|zulu)?/i);
+    return m ? m[1] + (m[2] ? ' ' + m[2].toUpperCase() : ' local') : null;
 }
 
 // ---------------------------------------------------------------------------
-// Map initialisation
+// Map init
 // ---------------------------------------------------------------------------
-if (!window.CONFIG || !CONFIG.mapboxToken) {
-    document.addEventListener('DOMContentLoaded', () => {
-        const container = document.getElementById('map');
-        if (container) {
-            container.innerHTML = '<p style="color:red;padding:20px;font-family:sans-serif;">' +
-                '<strong>Configuration Error:</strong> Mapbox token not found. ' +
-                'Please create a <code>config.js</code> file with your Mapbox token. ' +
-                'See README for instructions.</p>';
-        }
-    });
+// NB: config.js declares `const CONFIG`, and top-level const is NOT a window
+// property, so `window.CONFIG` is always undefined. Use typeof instead.
+if (typeof CONFIG === 'undefined' || !CONFIG.mapboxToken || !/^pk\./.test(CONFIG.mapboxToken)) {
+    document.getElementById('map').innerHTML =
+        '<p class="fatal"><strong>Configuration error:</strong> no valid Mapbox public token. ' +
+        'Create <code>config.js</code> from <code>config.template.js</code> (see README).</p>';
     throw new Error('Mapbox token required — create config.js with CONFIG.mapboxToken');
 }
 
 mapboxgl.accessToken = CONFIG.mapboxToken;
-
 const map = new mapboxgl.Map({
     container: 'map',
-    style:     'mapbox://styles/mapbox/light-v11',
-    center:    [-98, 39],
-    zoom:      3
+    style: 'mapbox://styles/mapbox/light-v11',
+    center: [-98, 39],
+    zoom: 3,
 });
-
 map.addControl(new mapboxgl.NavigationControl(), 'top-right');
 
-// ---------------------------------------------------------------------------
-// Shared state
-// ---------------------------------------------------------------------------
-let portData = null;       // raw GeoJSON FeatureCollection
-let popupInstance = null;  // single reusable Popup
+let portData = null;
+let popup = null;
+let pinned = false;
 
 // ---------------------------------------------------------------------------
-// Utility – format a date/time string into local + UTC
+// Popups
 // ---------------------------------------------------------------------------
-function formatTimePair(isoString) {
-    if (!isoString) return { local: 'Unknown', utc: 'Unknown' };
-    const d = new Date(isoString);
-    if (isNaN(d.getTime())) {
-        // Might be just a date like "2025-09-30" — parse as local midnight
-        const parts = isoString.split('-');
-        if (parts.length === 3) {
-            return { local: isoString, utc: isoString + ' (date only)' };
-        }
-        return { local: isoString, utc: isoString };
+function pilotBlock(pilot, last) {
+    let html = '';
+    if (pilot) {
+        html += `<div class="note note-pilot"><strong>Pilots: ${escapeHtml(pilot.status)}</strong>
+            ${pilot.reason ? '— ' + escapeHtml(pilot.reason) : ''}<br>
+            Since ${formatTime(pilot.start)}${pilot.end ? ' · until ' + formatTime(pilot.end) : ' · ongoing'}
+            ${pilot.details ? '<br>' + escapeHtml(pilot.details) : ''}
+            ${pilot.source ? '<br><span class="muted">Source: ' + escapeHtml(pilot.source) + '</span>' : ''}</div>`;
+    } else if (last) {
+        html += `<div class="muted small">Last pilot ${escapeHtml(last.status.toLowerCase())}:
+            ${escapeHtml(last.reason)} · ${formatTime(last.start)} – ${formatTime(last.end)}</div>`;
     }
-    const local = d.toLocaleString('en-US', {
-        month: 'short', day: 'numeric', year: 'numeric',
-        hour: '2-digit', minute: '2-digit', second: '2-digit'
-    });
-    const utc = d.toUTCString();
-    return { local, utc };
+    return html;
 }
 
-// ---------------------------------------------------------------------------
-// Utility – badge HTML for a condition
-// ---------------------------------------------------------------------------
-function conditionBadge(condition) {
-    const color = STATUS_COLORS[condition] || DEFAULT_COLOR;
-    return `<span style="display:inline-block;padding:2px 8px;border-radius:4px;
-            background:${color};color:#fff;font-weight:bold;font-size:13px;
-            ${condition === 'WHISKEY' ? 'color:#333' : ''}">${condition}</span>`;
+function alertsBlock(alerts) {
+    if (!alerts || !alerts.length) return '';
+    const items = alerts.map(a => {
+        const url = safeUrl(a.url);
+        const label = escapeHtml(a.event);
+        const future = a.onset && new Date(a.onset) > new Date();
+        return `<li>${url ? `<a href="${url}" target="_blank" rel="noopener">${label}</a>` : label}
+            <span class="muted">${future ? 'from ' + formatTime(a.onset) + ' ' : ''}until ${formatTime(a.ends)}</span></li>`;
+    }).join('');
+    return `<div class="note note-alert"><strong>NWS marine alert</strong>
+        <span class="muted">(conditions may lead pilots to suspend traffic)</span><ul>${items}</ul></div>`;
 }
 
-// ---------------------------------------------------------------------------
-// Utility – next-update helper.
-// The scraper runs every hour via GitHub Actions.  If the NAVCEN comments
-// contain a phrase like "next update 0600 local" we surface that.
-// Otherwise we just say "within 1 hour".
-// ---------------------------------------------------------------------------
-function extractNextUpdate(comments) {
-    if (!comments) return null;
-    // Look for patterns like "next update 0600", "next update at 1800 local", "reevaluation at 0800"
-    const match = comments.match(/(?:next\s+update|reevaluation|reassessment)\s+(?:at\s+)?(\d{3,4})\s*(local|utc|zulu)?/i);
-    if (match) {
-        return match[1] + (match[2] ? ' ' + match[2].toUpperCase() : ' local');
-    }
-    return null;
-}
-
-// ---------------------------------------------------------------------------
-// Popup builders
-// ---------------------------------------------------------------------------
 function buildZonePopup(props) {
-    const times       = formatTimePair(props.lastUpdated);
-    const subPorts    = props.sub_ports || [];
-    const nextUpd     = extractNextUpdate(subPorts.map(s => s.comments).join(' '));
+    const subPorts = prop(props, 'sub_ports', []);
+    const counts = prop(props, 'counts', {});
+    const alerts = prop(props, 'weather_alerts', []);
+    const url = safeUrl(props.source_url);
 
     let html = `<div class="popup-content">
-        <h3 class="popup-title">${props.name} <span style="font-size:11px;color:#888;">(COTP Zone)</span></h3>
-        <div style="margin-bottom:6px;">${conditionBadge(props.condition)}&nbsp;
-            <span style="font-size:12px;color:#555;">${props.marsec_level || ''}</span>
-        </div>`;
+        <h3 class="popup-title">${escapeHtml(props.name)} <span class="muted small">(COTP zone)</span></h3>
+        <div>${statusBadge(props.status, prop(props, 'port_condition', null))}
+            <span class="muted small">${escapeHtml(props.marsec_level)}</span></div>
+        <div class="small" style="margin-top:4px;">
+            ${counts.OPEN || 0} open · ${counts.RESTRICTED || 0} restricted · ${counts.CLOSED || 0} closed
+            ${counts.UNKNOWN ? ' · ' + counts.UNKNOWN + ' unknown' : ''}</div>`;
 
-    // Sub-port summary table
-    if (subPorts.length > 0) {
-        html += `<div style="margin:8px 0 4px;font-size:12px;font-weight:bold;color:#444;">Individual Ports:</div>
-                 <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px;">`;
-        for (const sp of subPorts) {
-            const spColor = STATUS_COLORS[sp.condition] || DEFAULT_COLOR;
-            const dot     = `<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${spColor};margin-right:5px;"></span>`;
-            html += `<tr style="border-bottom:1px solid #eee;">
-                <td style="padding:3px 0;">${dot}${sp.name}</td>
-                <td style="padding:3px 0;font-weight:bold;color:${spColor};">${sp.condition}</td>
-            </tr>`;
-            if (sp.comments) {
-                html += `<tr>
-                    <td colspan="2" style="padding:1px 0 3px 15px;font-size:11px;color:#666;font-style:italic;">${escapeHtml(sp.comments)}</td>
-                </tr>`;
-            }
+    if (props.pilot_suspended > 0) {
+        html += `<div class="note note-pilot">Pilot suspension reported at ${props.pilot_suspended} port(s)</div>`;
+    }
+    if (alerts.length) {
+        html += `<div class="note note-alert">NWS marine alerts: ${alerts.map(escapeHtml).join(', ')}</div>`;
+    }
+
+    const notable = subPorts.filter(s => s.status !== 'OPEN' || s.pilot || (s.alerts && s.alerts.length));
+    if (notable.length) {
+        html += `<table class="sub-table">`;
+        for (const sp of notable.slice(0, 12)) {
+            const color = STATUS_COLORS[sp.status] || STATUS_COLORS.UNKNOWN;
+            html += `<tr><td><span class="dot" style="background:${color}"></span>${escapeHtml(sp.name)}</td>
+                <td style="color:${color};font-weight:600;">${escapeHtml(sp.status)}${sp.pilot ? ' · pilots ' + escapeHtml(sp.pilot) : ''}</td></tr>`;
         }
+        if (notable.length > 12) html += `<tr><td colspan="2" class="muted">…and ${notable.length - 12} more</td></tr>`;
         html += `</table>`;
+    } else if (subPorts.length) {
+        html += `<div class="small muted" style="margin-top:6px;">All ${subPorts.length} ports open, no alerts.</div>`;
     }
 
-    // Timestamps
-    html += `<div class="popup-time">
-        <span style="font-weight:bold;font-size:12px;">Last Updated:</span><br>
-        ${times.local}<br>
-        <span style="color:#999;font-size:11px;">UTC: ${times.utc}</span>
-    </div>`;
-
-    // Next update
-    if (nextUpd) {
-        html += `<div class="popup-time" style="margin-top:4px;">
-            <span style="font-weight:bold;font-size:12px;">Next Update:</span><br>
-            ${nextUpd}
-        </div>`;
-    } else {
-        html += `<div class="popup-time" style="margin-top:4px;">
-            <span style="font-weight:bold;font-size:12px;">Next Update:</span><br>
-            Within 1 hour (automated)
-        </div>`;
-    }
-
-    // Link to source
-    if (props.source_url) {
-        html += `<div style="margin-top:6px;font-size:11px;">
-            <a href="${props.source_url}" target="_blank" style="color:#3498db;">View on NAVCEN →</a>
-        </div>`;
-    }
-
-    html += `</div>`;
+    html += `<div class="popup-time">USCG data checked: ${formatTime(props.last_checked)}</div>`;
+    if (url) html += `<div class="small"><a href="${url}" target="_blank" rel="noopener">View on NAVCEN →</a></div>`;
+    html += `<div class="muted small">Click the dot to zoom in.</div></div>`;
     return html;
 }
 
 function buildSubPortPopup(props) {
-    const times   = formatTimePair(props.lastUpdated);
+    const status = props.status;
+    const pilot = prop(props, 'pilot', null);
+    const pilotLast = prop(props, 'pilot_last', null);
+    const alerts = prop(props, 'weather_alerts', []);
     const nextUpd = extractNextUpdate(props.comments);
 
     let html = `<div class="popup-content">
-        <h3 class="popup-title">${props.name}</h3>
-        <div style="font-size:11px;color:#888;margin-bottom:4px;">Part of <strong>${props.zone_name}</strong> COTP Zone</div>
-        <div style="margin-bottom:6px;">${conditionBadge(props.condition)}</div>`;
+        <h3 class="popup-title">${escapeHtml(props.name)}</h3>
+        <div class="muted small">${escapeHtml(props.zone_name)} COTP zone
+            ${props.approx_location === true || props.approx_location === 'true'
+                ? ' · <em>approximate location</em>' : ''}</div>
+        <div style="margin:6px 0;">${statusBadge(status, prop(props, 'port_condition', null))}</div>`;
 
-    // Comments / notes from NAVCEN
     if (props.comments) {
-        html += `<div style="margin:6px 0;padding:6px 8px;background:#f7f7f7;border-left:3px solid ${STATUS_COLORS[props.condition] || DEFAULT_COLOR};border-radius:0 4px 4px 0;font-size:12px;color:#444;">
-            <strong>Notes:</strong> ${escapeHtml(props.comments)}
-        </div>`;
+        html += `<div class="note" style="border-color:${STATUS_COLORS[status] || STATUS_COLORS.UNKNOWN}">
+            <strong>USCG notes:</strong> ${escapeHtml(props.comments)}</div>`;
     }
+    html += pilotBlock(pilot, pilotLast);
+    html += alertsBlock(alerts);
 
-    // Last changed (from NAVCEN table) vs our scrape time
-    if (props.last_changed) {
-        html += `<div class="popup-time" style="margin-top:4px;">
-            <span style="font-weight:bold;font-size:12px;">Status Since:</span><br>
-            ${props.last_changed}
-        </div>`;
-    }
-
-    html += `<div class="popup-time" style="margin-top:4px;">
-        <span style="font-weight:bold;font-size:12px;">Last Scraped:</span><br>
-        ${times.local}<br>
-        <span style="color:#999;font-size:11px;">UTC: ${times.utc}</span>
-    </div>`;
-
-    // Next update
-    if (nextUpd) {
-        html += `<div class="popup-time" style="margin-top:4px;">
-            <span style="font-weight:bold;font-size:12px;">Next Update:</span><br>
-            ${nextUpd}
-        </div>`;
-    } else {
-        html += `<div class="popup-time" style="margin-top:4px;">
-            <span style="font-weight:bold;font-size:12px;">Next Update:</span><br>
-            Within 1 hour (automated)
-        </div>`;
-    }
-
-    html += `</div>`;
+    html += `<div class="popup-time">
+        ${props.last_changed ? 'NAVCEN status date: ' + escapeHtml(props.last_changed) + '<br>' : ''}
+        Checked: ${formatTime(props.last_checked)}
+        ${nextUpd ? '<br>Next USCG update: ' + escapeHtml(nextUpd) : ''}</div></div>`;
     return html;
 }
 
+function showPopup(lngLat, html, pin) {
+    if (popup) { const old = popup; popup = null; old.remove(); }
+    // closeOnClick is off: Mapbox would otherwise close a pinned popup on the
+    // very click that opened it. Clicks on empty map are handled below.
+    const p = new mapboxgl.Popup({ closeButton: true, closeOnClick: false, maxWidth: '340px', focusAfterOpen: false })
+        .setLngLat(lngLat).setHTML(html).addTo(map);
+    p.on('close', () => { if (popup === p) { popup = null; pinned = false; } });
+    popup = p;
+    pinned = !!pin;
+}
+
+function hidePopup(force) {
+    if (popup && (force || !pinned)) { const old = popup; popup = null; pinned = false; old.remove(); }
+}
+
 // ---------------------------------------------------------------------------
-// Load data & add map layers
+// Data → map
 // ---------------------------------------------------------------------------
-async function loadPorts() {
+function enrich(features) {
+    // Flat flags for paint expressions (nested arrays can't be used in expressions).
+    for (const f of features) {
+        const p = f.properties;
+        p.has_alert = Array.isArray(p.weather_alerts) && p.weather_alerts.length > 0;
+        p.pilot_active = p.type === 'sub_port' ? !!p.pilot : (p.pilot_suspended || 0) > 0;
+        p.approx = !!p.approx_location;
+    }
+    return features;
+}
+
+function statusColorExpr() {
+    return ['match', ['get', 'status'],
+        'OPEN', STATUS_COLORS.OPEN, 'RESTRICTED', STATUS_COLORS.RESTRICTED,
+        'CLOSED', STATUS_COLORS.CLOSED, STATUS_COLORS.UNKNOWN];
+}
+
+async function fetchData() {
+    const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    enrich(data.features);
+    return data;
+}
+
+function splitSources(data) {
+    return {
+        zones: { type: 'FeatureCollection', features: data.features.filter(f => f.properties.type === 'cotp_zone') },
+        subs:  { type: 'FeatureCollection', features: data.features.filter(f => f.properties.type === 'sub_port') },
+    };
+}
+
+function addLayers(src) {
+    map.addSource('cotp-zones', { type: 'geojson', data: src.zones });
+    map.addSource('sub-ports', { type: 'geojson', data: src.subs });
+
+    for (const [source, prefix, r] of [['cotp-zones', 'zone', [2, 8, 7, 11, 10, 13]],
+                                       ['sub-ports', 'sub', [7, 5, 10, 7, 14, 9]]]) {
+        const radius = ['interpolate', ['linear'], ['zoom'], ...r];
+        // NWS alert halo (behind)
+        map.addLayer({
+            id: `${prefix}-alert-halo`, type: 'circle', source,
+            filter: ['==', ['get', 'has_alert'], true],
+            // zoom must be the top-level interpolate input, so scale the stops instead of the expression
+            paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], ...r.map((v, i) => i % 2 ? v * 1.9 : v)],
+                     'circle-color': ALERT_COLOR, 'circle-opacity': 0.25,
+                     'circle-stroke-color': ALERT_COLOR, 'circle-stroke-width': 1, 'circle-stroke-opacity': 0.6 },
+        });
+        // Main dot: filled by status; hollow if approximate location; purple ring if pilots suspended
+        map.addLayer({
+            id: `${prefix}-circles`, type: 'circle', source,
+            paint: {
+                'circle-radius': radius,
+                'circle-color': ['case', ['==', ['get', 'approx'], true], '#ffffff', statusColorExpr()],
+                'circle-stroke-color': ['case',
+                    ['==', ['get', 'pilot_active'], true], PILOT_COLOR,
+                    ['==', ['get', 'approx'], true], statusColorExpr(),
+                    '#ffffff'],
+                'circle-stroke-width': ['case',
+                    ['==', ['get', 'pilot_active'], true], 4,
+                    ['==', ['get', 'approx'], true], 3,
+                    1.5],
+            },
+        });
+        map.addLayer({
+            id: `${prefix}-labels`, type: 'symbol', source,
+            layout: { 'text-field': ['get', 'name'], 'text-size': prefix === 'zone' ? 11 : 10,
+                      'text-offset': [0, 1.7], 'text-anchor': 'top', 'text-optional': true },
+            paint: { 'text-color': '#333', 'text-halo-color': '#fff', 'text-halo-width': 1.8 },
+        });
+    }
+    updateLayerVisibility();
+}
+
+function updateLayerVisibility() {
+    const showZones = map.getZoom() <= SUBPORT_ZOOM_THRESHOLD;
+    for (const suffix of ['alert-halo', 'circles', 'labels']) {
+        if (map.getLayer(`zone-${suffix}`)) map.setLayoutProperty(`zone-${suffix}`, 'visibility', showZones ? 'visible' : 'none');
+        if (map.getLayer(`sub-${suffix}`)) map.setLayoutProperty(`sub-${suffix}`, 'visibility', showZones ? 'none' : 'visible');
+    }
+}
+
+async function loadPorts(initial) {
     try {
-        const res  = await fetch('api/ports.geojson');
-        portData   = await res.json();
+        portData = await fetchData();
     } catch (e) {
-        console.error('Failed to fetch port data', e);
+        console.error('Failed to load port data', e);
+        if (initial) showPanelError(`Could not load port data (${e.message}).`);
         return;
     }
-
-    // Split features into two source datasets
-    const zoneFeatures    = portData.features.filter(f => f.properties.type === 'cotp_zone');
-    const subPortFeatures = portData.features.filter(f => f.properties.type === 'sub_port');
-
-    // ---- COTP Zone source & layer ----
-    map.addSource('cotp-zones', { type: 'geojson', data: { type: 'FeatureCollection', features: zoneFeatures } });
-
-    map.addLayer({
-        id:     'cotp-zone-circles',
-        type:   'circle',
-        source: 'cotp-zones',
-        paint: {
-            'circle-radius': [
-                'interpolate', ['linear'], ['zoom'],
-                2, 8,   // zoom 2  →  radius 8
-                7, 11,  // zoom 7  →  radius 11
-                10, 13
-            ],
-            'circle-color': [
-                'match', ['get', 'condition'],
-                'NORMAL',  STATUS_COLORS.NORMAL,
-                'WHISKEY', STATUS_COLORS.WHISKEY,
-                'X-RAY',   STATUS_COLORS['X-RAY'],
-                'YANKEE',  STATUS_COLORS.YANKEE,
-                'ZULU',    STATUS_COLORS.ZULU,
-                DEFAULT_COLOR
-            ],
-            'circle-stroke-width': 2,
-            'circle-stroke-color': '#ffffff',
-            'circle-opacity': 1
-        }
-    });
-
-    // Label layer for zone names
-    map.addLayer({
-        id:     'cotp-zone-labels',
-        type:   'symbol',
-        source: 'cotp-zones',
-        layout: {
-            'text-field':  ['get', 'name'],
-            'text-size':   11,
-            'text-offset': [0, 1.8],
-            'text-justify': 'center',
-            'text-anchor': 'top'
-        },
-        paint: {
-            'text-color': '#333',
-            'text-halo-color': '#fff',
-            'text-halo-width': 2
-        }
-    });
-
-    // ---- Sub-port source & layer ----
-    map.addSource('sub-ports', { type: 'geojson', data: { type: 'FeatureCollection', features: subPortFeatures } });
-
-    map.addLayer({
-        id:     'sub-port-circles',
-        type:   'circle',
-        source: 'sub-ports',
-        paint: {
-            'circle-radius': [
-                'interpolate', ['linear'], ['zoom'],
-                7, 5,
-                10, 7,
-                14, 9
-            ],
-            'circle-color': [
-                'match', ['get', 'condition'],
-                'NORMAL',  STATUS_COLORS.NORMAL,
-                'WHISKEY', STATUS_COLORS.WHISKEY,
-                'X-RAY',   STATUS_COLORS['X-RAY'],
-                'YANKEE',  STATUS_COLORS.YANKEE,
-                'ZULU',    STATUS_COLORS.ZULU,
-                DEFAULT_COLOR
-            ],
-            'circle-stroke-width': 1.5,
-            'circle-stroke-color': '#ffffff',
-            'circle-opacity': 1
-        }
-    });
-
-    map.addLayer({
-        id:     'sub-port-labels',
-        type:   'symbol',
-        source: 'sub-ports',
-        layout: {
-            'text-field':  ['get', 'name'],
-            'text-size':   10,
-            'text-offset': [0, 1.6],
-            'text-justify': 'center',
-            'text-anchor': 'top'
-        },
-        paint: {
-            'text-color': '#444',
-            'text-halo-color': '#fff',
-            'text-halo-width': 1.5
-        }
-    });
-
-    // Apply initial zoom-based visibility
-    updateLayerVisibility();
-
-    // Update the info panel
+    const src = splitSources(portData);
+    if (initial) {
+        addLayers(src);
+    } else {
+        map.getSource('cotp-zones').setData(src.zones);
+        map.getSource('sub-ports').setData(src.subs);
+    }
     updateInfoPanel();
 }
 
 // ---------------------------------------------------------------------------
-// Show / hide layers based on zoom
+// Interaction: hover previews, click pins (and zooms on zones)
 // ---------------------------------------------------------------------------
-function updateLayerVisibility() {
-    const z = map.getZoom();
-    if (z <= SUBPORT_ZOOM_THRESHOLD) {
-        // Zoomed out — show zone dots, hide sub-ports
-        map.setLayoutProperty('cotp-zone-circles', 'visibility', 'visible');
-        map.setLayoutProperty('cotp-zone-labels',   'visibility', 'visible');
-        map.setLayoutProperty('sub-port-circles',   'visibility', 'none');
-        map.setLayoutProperty('sub-port-labels',    'visibility', 'none');
-    } else {
-        // Zoomed in — show sub-ports, hide zone dots
-        map.setLayoutProperty('cotp-zone-circles', 'visibility', 'none');
-        map.setLayoutProperty('cotp-zone-labels',   'visibility', 'none');
-        map.setLayoutProperty('sub-port-circles',   'visibility', 'visible');
-        map.setLayoutProperty('sub-port-labels',    'visibility', 'visible');
-    }
-}
-
 map.on('zoom', updateLayerVisibility);
 
-// ---------------------------------------------------------------------------
-// Hover / click popups
-// ---------------------------------------------------------------------------
-function showPopup(lngLat, html) {
-    if (popupInstance) popupInstance.remove();
-    popupInstance = new mapboxgl.Popup({ closeButton: true, closeOnClick: false, maxWidth: '320px' })
-        .setLngLat(lngLat)
-        .setHTML(html)
-        .addTo(map);
-}
-
-function hidePopup() {
-    if (popupInstance) { popupInstance.remove(); popupInstance = null; }
-}
-
-// --- COTP zone hover ---
-map.on('mouseenter', 'cotp-zone-circles', (e) => {
-    map.getCanvas().style.cursor = 'pointer';
-    const feat = e.features[0];
-    showPopup(feat.geometry.coordinates, buildZonePopup(feat.properties));
-});
-map.on('mouseleave', 'cotp-zone-circles', () => {
-    map.getCanvas().style.cursor = '';
-    hidePopup();
-});
-
-// --- Sub-port hover ---
-map.on('mouseenter', 'sub-port-circles', (e) => {
-    map.getCanvas().style.cursor = 'pointer';
-    const feat = e.features[0];
-    showPopup(feat.geometry.coordinates, buildSubPortPopup(feat.properties));
-});
-map.on('mouseleave', 'sub-port-circles', () => {
-    map.getCanvas().style.cursor = '';
-    hidePopup();
-});
-
-// --- Click-to-zoom on COTP zone (zooms in to reveal sub-ports) ---
-map.on('click', 'cotp-zone-circles', (e) => {
-    const feat = e.features[0];
-    map.easeTo({
-        center: feat.geometry.coordinates,
-        zoom:   SUBPORT_ZOOM_THRESHOLD + 2,
-        duration: 800
+for (const [layer, builder] of [['zone-circles', buildZonePopup], ['sub-circles', buildSubPortPopup]]) {
+    map.on('mouseenter', layer, (e) => {
+        map.getCanvas().style.cursor = 'pointer';
+        if (!pinned) showPopup(e.features[0].geometry.coordinates, builder(e.features[0].properties), false);
     });
+    map.on('mouseleave', layer, () => { map.getCanvas().style.cursor = ''; hidePopup(); });
+}
+
+map.on('click', 'sub-circles', (e) => {
+    const f = e.features[0];
+    showPopup(f.geometry.coordinates, buildSubPortPopup(f.properties), true);
+});
+
+map.on('click', (e) => {
+    const layers = ['zone-circles', 'sub-circles'].filter(id => map.getLayer(id));
+    if (!map.queryRenderedFeatures(e.point, { layers }).length) hidePopup(true);
+});
+
+map.on('click', 'zone-circles', (e) => {
+    const f = e.features[0];
+    hidePopup(true);
+    map.easeTo({ center: f.geometry.coordinates, zoom: SUBPORT_ZOOM_THRESHOLD + 2, duration: 800 });
 });
 
 // ---------------------------------------------------------------------------
-// Info panel (top-left)
+// Info panel + legend
 // ---------------------------------------------------------------------------
+function showPanelError(msg) {
+    const panel = document.getElementById('info-panel');
+    if (panel) panel.innerHTML = `<h2>🚢 US Port Status</h2><div class="warn">${escapeHtml(msg)}</div>`;
+}
+
 function updateInfoPanel() {
     const panel = document.getElementById('info-panel');
     if (!panel || !portData) return;
+    const meta = portData.metadata || {};
+    const navcen = meta.navcen || {};
+    const subs = portData.features.filter(f => f.properties.type === 'sub_port');
+    const count = s => subs.filter(f => f.properties.status === s).length;
+    const pilots = subs.filter(f => f.properties.pilot_active).length;
+    const alerts = subs.filter(f => f.properties.has_alert).length;
 
-    const zones = portData.features.filter(f => f.properties.type === 'cotp_zone');
-    const subs  = portData.features.filter(f => f.properties.type === 'sub_port');
-
-    // Latest update time across all features
-    let latestTime = null;
-    for (const f of portData.features) {
-        const t = f.properties.lastUpdated;
-        if (t && (!latestTime || t > latestTime)) latestTime = t;
+    let warn = '';
+    if (navcen.ok === false) {
+        warn = `Latest USCG (NAVCEN) check failed${navcen.error ? ': ' + escapeHtml(navcen.error) : ''}. Showing last known statuses.`;
+    } else if (hoursSince(navcen.last_success) > STALE_AFTER_HOURS) {
+        warn = `USCG statuses were last refreshed ${formatTime(navcen.last_success)} and may be out of date.`;
     }
-    const times = formatTimePair(latestTime);
 
     panel.innerHTML = `
-        <h2 style="margin:0 0 6px;font-size:16px;">🚢 USCG Port Status</h2>
-        <div style="font-size:12px;color:#555;">
-            <strong>${zones.length}</strong> COTP Zones &nbsp;|&nbsp; <strong>${subs.length}</strong> Individual Ports<br>
-            <span style="font-size:11px;">Last updated: ${times.local}<br>
-            <span style="color:#999;">UTC: ${times.utc}</span></span>
+        <h2>🚢 US Port Status</h2>
+        ${warn ? `<div class="warn">⚠️ ${warn}</div>` : ''}
+        <div class="small">
+            <strong>${subs.length}</strong> ports ·
+            <span style="color:${STATUS_COLORS.CLOSED}"><strong>${count('CLOSED')}</strong> closed</span> ·
+            <span style="color:#b07a00"><strong>${count('RESTRICTED')}</strong> restricted</span><br>
+            <span style="color:${PILOT_COLOR}"><strong>${pilots}</strong> pilot suspension(s)</span> ·
+            <span style="color:${ALERT_COLOR}"><strong>${alerts}</strong> with NWS marine alerts</span>
         </div>
-        <div style="margin-top:8px;font-size:11px;color:#777;">
-            Zoom in past level ${SUBPORT_ZOOM_THRESHOLD} to see individual ports.<br>
-            Click a zone dot to zoom in automatically.
+        <div class="small muted" style="margin-top:6px;">
+            USCG data: ${formatTime(navcen.last_success)}<br>
+            Page data built: ${formatTime(meta.generated_at)}<br>
+            ${meta.approx_locations ? meta.approx_locations + ' ports at approximate locations (hollow dots)<br>' : ''}
+            Zoom past level ${SUBPORT_ZOOM_THRESHOLD} or click a zone to see ports.
         </div>`;
 }
 
-// ---------------------------------------------------------------------------
-// Legend
-// ---------------------------------------------------------------------------
 function buildLegend() {
     const legend = document.getElementById('legend');
     if (!legend) return;
-    legend.innerHTML = '<strong style="font-size:13px;">Port Condition</strong><br><br>';
-    const labels = [
-        ['NORMAL',  'Open – no restrictions'],
-        ['WHISKEY', 'Advisory / minor restrictions'],
-        ['X-RAY',   'Moderate restrictions'],
-        ['YANKEE',  'Significant restrictions'],
-        ['ZULU',    'Port closed'],
-    ];
-    for (const [code, desc] of labels) {
-        legend.innerHTML += `<div style="display:flex;align-items:center;margin-bottom:5px;">
-            <span style="display:inline-block;width:16px;height:16px;border-radius:50%;
-                  background:${STATUS_COLORS[code]};border:2px solid #fff;
-                  box-shadow:0 0 2px rgba(0,0,0,0.3);margin-right:8px;"></span>
-            <span style="font-size:12px;"><strong>${code}</strong> – ${desc}</span>
-        </div>`;
+    let html = '<strong>USCG port status</strong>';
+    for (const s of ['OPEN', 'RESTRICTED', 'CLOSED', 'UNKNOWN']) {
+        html += `<div class="legend-row"><span class="legend-dot" style="background:${STATUS_COLORS[s]}"></span>${STATUS_LABELS[s]}</div>`;
     }
+    html += `<div class="legend-row"><span class="legend-dot" style="background:#fff;border:3px solid ${STATUS_COLORS.OPEN}"></span>Approximate location</div>
+        <strong style="display:block;margin-top:8px;">Overlays</strong>
+        <div class="legend-row"><span class="legend-dot" style="background:${STATUS_COLORS.OPEN};border:4px solid ${PILOT_COLOR}"></span>Pilots suspended / restricted</div>
+        <div class="legend-row"><span class="legend-dot" style="background:${ALERT_COLOR};opacity:.4"></span>NWS marine alert (fog, gale…)</div>
+        <div class="muted small" style="margin-top:6px;max-width:210px;">“Condition WHISKEY–ZULU” badges are USCG hurricane / heavy-weather port conditions.</div>`;
+    legend.innerHTML = html;
 }
 
-// ---------------------------------------------------------------------------
-// Boot
-// ---------------------------------------------------------------------------
 map.on('load', () => {
-    loadPorts();
     buildLegend();
+    loadPorts(true);
+    setInterval(() => loadPorts(false), REFRESH_MS);
 });

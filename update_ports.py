@@ -1,271 +1,296 @@
 """
 Main update script — orchestrates:
-    1. Scrape NAVCEN (zones + sub-ports)
-    2. Store everything in SQLite
-    3. Generate the two-layer GeoJSON that the map reads
+    1. Scrape NAVCEN (zones + sub-ports)                  -> USCG status
+    2. Store changes in SQLite (port_status.db)
+    3. Fetch NWS marine alerts (fog, gale, storm, ...)    -> weather risk
+    4. Read data/pilot_status.json                        -> pilot suspensions
+    5. Write api/ports.geojson for the map
+
+Usage:
+    python update_ports.py               # full run
+    python update_ports.py --geojson-only  # rebuild GeoJSON from DB (+ NWS, pilots) without scraping
+    python update_ports.py --no-weather  # skip the NWS step
+    python update_ports.py --test        # fake data -> test_port_status.db + api/ports.test.geojson
+                                         # (view with index.html?data=test)
 """
 
-import json, sys
+import json
+import os
+import sys
 from datetime import datetime, timezone
-from database import PortStatusDB
-from scraper import NAVCENScraper, COTP_COORDINATES, worst_status
+from typing import Dict, List, Optional
+
+import coordinates
+from database import PortStatusDB, to_iso_utc, utc_now
+from scraper import NAVCENScraper, worst_condition, worst_status
+
+GEOJSON_PATH = os.path.join("api", "ports.geojson")
+
+
+def _gh_annotation(level: str, msg: str) -> None:
+    """Print a GitHub Actions annotation (shows on the run summary page) plus a plain log line."""
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::{level}::{msg}")
+    print(msg)
 
 
 # ---------------------------------------------------------------------------
 # GeoJSON generator
 # ---------------------------------------------------------------------------
-def generate_geojson():
+def generate_geojson(db_path: Optional[str] = None, out_path: str = GEOJSON_PATH,
+                     weather: bool = True, navcen_run: Optional[dict] = None) -> dict:
     """
-    Reads the database and writes api/ports.geojson with TWO layers of features:
-
-      • One feature per COTP zone   (properties.type == "cotp_zone")
-            – condition = worst status among its sub-ports
-            – sub_ports array embedded so the popup can list them
-
-      • One feature per sub-port    (properties.type == "sub_port")
-            – condition = that sub-port's own status
-            – comments, last_changed, parent zone name
+    Two kinds of feature:
+      • cotp_zone  – status = worst sub-port status; embeds a sub-port summary
+      • sub_port   – that port's own USCG status, plus pilot status and NWS alerts
     """
-    now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    from sources import pilot_status
 
-    with PortStatusDB() as db:
-        zones     = db.get_all_zones()
-        all_subs  = db.get_all_subports()
+    with PortStatusDB(db_path) as db:
+        zones = db.get_all_zones()
+        subs = db.get_all_subports()
 
-    # ----- group sub-ports by zone_id for quick lookup -----
-    subs_by_zone: dict = {}
-    for sp in all_subs:
-        subs_by_zone.setdefault(sp["zone_id"], []).append(sp)
+    port_keys = [coordinates.make_key(sp["zone_name"], sp["port_name"]) for sp in subs]
 
+    # data/port_coordinates.json is the source of truth for positions; the DB
+    # copy can lag behind corrections until the next successful scrape.
+    approx_idx: Dict[str, int] = {}
+    for sp in subs:
+        known = coordinates.lookup(sp["zone_name"], sp["port_name"])
+        if known:
+            sp["latitude"], sp["longitude"], sp["approx_location"] = known["lat"], known["lon"], False
+        else:
+            i = approx_idx.get(sp["zone_name"], 0)
+            approx_idx[sp["zone_name"]] = i + 1
+            pos = coordinates.approximate_position(sp["zone_name"], i)
+            sp["latitude"], sp["longitude"], sp["approx_location"] = pos["lat"], pos["lon"], True
+
+    # --- NWS marine alerts (optional, never fatal) ---
+    alerts: Dict[str, List[dict]] = {}
+    nws_ok = None
+    if weather:
+        from sources import nws_marine
+        ports_for_nws = [{"key": k, "lat": sp["latitude"], "lon": sp["longitude"],
+                          "approx": bool(sp.get("approx_location"))}
+                         for k, sp in zip(port_keys, subs)]
+        res = nws_marine.alerts_for_ports(ports_for_nws)
+        nws_ok = res is not None
+        alerts = res or {}
+
+    # --- pilot reports ---
+    pilots, pilot_warnings = pilot_status.pilot_status_by_port(port_keys)
+    for w in pilot_warnings:
+        _gh_annotation("warning", w)
+
+    subs_by_zone: Dict[int, List[dict]] = {}
     features = []
 
-    # ----- COTP zone features -----
+    for key, sp in zip(port_keys, subs):
+        p = pilots.get(key, {})
+        props = {
+            "type": "sub_port",
+            "key": key,
+            "name": sp["port_name"],
+            "zone_name": sp["zone_name"],
+            "status": sp["status"],
+            "port_condition": sp["port_condition"],
+            "raw_status": sp.get("raw_status") or "",
+            "comments": sp.get("comments") or "",
+            "last_changed": sp.get("last_changed") or "",
+            "status_since": to_iso_utc(sp.get("status_since")),
+            # legacy rows have no last_checked_at; status_since is then the last scrape time
+            "last_checked": to_iso_utc(sp.get("last_checked_at") or sp.get("status_since")),
+            "approx_location": bool(sp.get("approx_location")),
+            "pilot": p.get("active"),
+            "pilot_last": p.get("last"),
+            "weather_alerts": alerts.get(key, []),
+        }
+        subs_by_zone.setdefault(sp["zone_id"], []).append(props)
+        features.append({
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": [sp["longitude"], sp["latitude"]]},
+            "properties": props,
+        })
+
+    zone_features = []
     for z in zones:
-        zone_id   = z["zone_id"]
-        sub_list  = subs_by_zone.get(zone_id, [])
-
-        # Derive zone condition = worst of all sub-ports (fall back to recorded zone_condition)
-        sub_statuses = [sp["condition"] for sp in sub_list if sp.get("condition")]
-        if sub_statuses:
-            zone_condition = worst_status(sub_statuses)
-        else:
-            zone_condition = z.get("zone_condition") or "NORMAL"
-
-        # Find the most recent sub-port update time for "last updated"
-        sub_timestamps = [sp["recorded_at"] for sp in sub_list if sp.get("recorded_at")]
-        last_updated = max(sub_timestamps) if sub_timestamps else (z.get("recorded_at") or now_utc)
-
-        # Embed a summary of sub-ports so the popup can show them without a second fetch
-        sub_summary = []
-        for sp in sub_list:
-            sub_summary.append({
-                "name":         sp["port_name"],
-                "condition":    sp.get("condition") or "NORMAL",
-                "comments":     sp.get("comments") or "",
-                "last_changed": sp.get("last_changed") or "",
-            })
-
-        features.append({
+        sub_list = subs_by_zone.get(z["zone_id"], [])
+        status = worst_status([s["status"] for s in sub_list]) if sub_list else "UNKNOWN"
+        if not z.get("last_parse_ok", 1):
+            status = "UNKNOWN" if not sub_list else status
+        alert_labels = sorted({a["label"] for s in sub_list for a in s["weather_alerts"]})
+        zone_features.append({
             "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [z["longitude"], z["latitude"]]
-            },
+            "geometry": {"type": "Point", "coordinates": [z["longitude"], z["latitude"]]},
             "properties": {
-                "type":          "cotp_zone",
-                "name":          z["zone_name"],
-                "condition":     zone_condition,
-                "marsec_level":  z.get("marsec_level") or "MARSEC 1",
-                "sector_info":   z.get("sector_info") or "",
-                "source_url":    z.get("source_url") or "",
-                "lastUpdated":   last_updated,
-                "nextUpdate":    "",          # filled by frontend based on scrape schedule
-                "sub_ports":     sub_summary
-            }
+                "type": "cotp_zone",
+                "name": z["zone_name"],
+                "status": status,
+                "port_condition": worst_condition([s["port_condition"] for s in sub_list]),
+                "marsec_level": z.get("marsec_level") or "",
+                "sector_info": z.get("sector_info") or "",
+                "source_url": z.get("source_url") or "",
+                "last_checked": to_iso_utc(z.get("last_checked_at") or z.get("status_since")),
+                "counts": {s: sum(1 for x in sub_list if x["status"] == s)
+                           for s in ("OPEN", "RESTRICTED", "CLOSED", "UNKNOWN")},
+                "pilot_suspended": sum(1 for x in sub_list if x["pilot"]),
+                "weather_alerts": alert_labels,
+                "sub_ports": [{
+                    "name": x["name"], "status": x["status"],
+                    "port_condition": x["port_condition"], "comments": x["comments"],
+                    "pilot": (x["pilot"] or {}).get("status"),
+                    "alerts": [a["label"] for a in x["weather_alerts"]],
+                } for x in sub_list],
+            },
         })
 
-    # ----- Sub-port features -----
-    for sp in all_subs:
-        features.append({
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [sp["longitude"], sp["latitude"]]
+    last_checks = [z.get("last_checked_at") for z in zones if z.get("last_checked_at")]
+    if not last_checks:
+        # Legacy DB (pre-v3) has no last_checked_at: fall back to the newest history row
+        with PortStatusDB(db_path) as db:
+            row = db.conn.execute("SELECT MAX(recorded_at) AS t FROM status_history").fetchone()
+        if row and row["t"]:
+            last_checks = [row["t"]]
+    geojson = {
+        "type": "FeatureCollection",
+        "metadata": {
+            "generated_at": utc_now(),
+            "navcen": {
+                "last_success": to_iso_utc(max(last_checks)) if last_checks else None,
+                **(navcen_run or {}),
             },
-            "properties": {
-                "type":          "sub_port",
-                "name":          sp["port_name"],
-                "zone_name":     sp["zone_name"],
-                "condition":     sp.get("condition") or "NORMAL",
-                "comments":      sp.get("comments") or "",
-                "last_changed":  sp.get("last_changed") or "",
-                "lastUpdated":   sp.get("recorded_at") or now_utc,
-                "nextUpdate":    ""
-            }
-        })
+            "nws": {"ok": nws_ok, "ports_with_alerts": len(alerts)},
+            "pilot_reports_active": sum(1 for v in pilots.values() if v.get("active")),
+            "approx_locations": sum(1 for sp in subs if sp.get("approx_location")),
+        },
+        "features": zone_features + features,
+    }
 
-    geojson = {"type": "FeatureCollection", "features": features}
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    tmp = out_path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(geojson, f, indent=1, ensure_ascii=False)
+    os.replace(tmp, out_path)
 
-    import os
-    os.makedirs("api", exist_ok=True)
-    with open("api/ports.geojson", "w", encoding="utf-8") as f:
-        json.dump(geojson, f, indent=2, ensure_ascii=False)
+    print(f"✅ Wrote {out_path} — {len(zone_features)} zones, {len(features)} sub-ports, "
+          f"{len(alerts)} port(s) with NWS alerts, "
+          f"{geojson['metadata']['pilot_reports_active']} active pilot report(s)")
+    return geojson
 
-    zone_count = len([f for f in features if f["properties"]["type"] == "cotp_zone"])
-    sub_count  = len([f for f in features if f["properties"]["type"] == "sub_port"])
-    print(f"✅ Generated api/ports.geojson — {zone_count} zones, {sub_count} sub-ports")
+
+# ---------------------------------------------------------------------------
+# store scraped zones
+# ---------------------------------------------------------------------------
+def store_zones(zones_data: List[dict], db_path: Optional[str] = None) -> int:
+    changes = 0
+    with PortStatusDB(db_path) as db:
+        for zd in zones_data:
+            zone_name = zd["zone_name"]
+            center = coordinates.zone_center(zone_name)
+            zone_id = db.upsert_zone(
+                zone_name=zone_name, lat=center["lat"], lon=center["lon"],
+                marsec_level=zd.get("marsec_level") or "",
+                sector_info=zd.get("sector_info", ""),
+                source_url=zd.get("source_url", ""),
+                parse_ok=zd.get("parse_ok", True),
+            )
+            subs = zd["sub_ports"]
+            if not subs:
+                continue   # parse failure: keep last known sub-port data, zone flagged parse_ok=0
+
+            db.record_zone_status(zone_id, worst_status([s["status"] for s in subs]),
+                                  zd.get("marsec_level") or "",
+                                  worst_condition([s.get("port_condition") for s in subs]))
+            for sp in subs:
+                subport_id = db.upsert_subport(zone_id, sp["name"], sp["latitude"], sp["longitude"],
+                                               sp.get("approx_location", False))
+                if db.record_subport_status(zone_id, subport_id, sp["status"],
+                                            comments=sp.get("comments", ""),
+                                            last_changed=sp.get("last_changed", ""),
+                                            port_condition=sp.get("port_condition"),
+                                            raw_status=sp.get("raw_status", "")):
+                    changes += 1
+            retired = db.retire_subports_not_in(zone_id, [s["name"] for s in subs])
+            if retired:
+                print(f"   ℹ️  {retired} port(s) no longer listed by NAVCEN in {zone_name} — removed from map")
+    return changes
 
 
 # ---------------------------------------------------------------------------
 # main update flow
 # ---------------------------------------------------------------------------
-def update_ports():
+def update_ports(weather: bool = True) -> int:
     print("=" * 60)
-    print("USCG Port Status Update  (hierarchical)")
-    print(f"Started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"USCG Port Status Update — started {utc_now()}")
     print("=" * 60 + "\n")
 
-    # 1 — scrape
     print("📡 Step 1: Scraping NAVCEN …")
     scraper = NAVCENScraper()
     zones_data = scraper.scrape_all_zones()
+    run = {"last_attempt": utc_now(), "ok": bool(zones_data), "error": None if zones_data else scraper.last_error}
 
     if not zones_data:
-        scrape_time = datetime.now().strftime('%Y-%m-%d %H:%M:%S UTC')
-        print(f"❌ [SCRAPE FAILURE] {scrape_time} — No data returned from NAVCEN.")
-        print("   Possible causes: network error, NAVCEN site down, or HTML structure changed.")
-        print("   ⚠️  [STALE DATA] Regenerating GeoJSON from last known DB state …")
-        generate_geojson()
-        return
-
-    print(f"✅ Scraped {len(zones_data)} zones\n")
-
-    # 2 — store
-    print("💾 Step 2: Updating database …")
-    with PortStatusDB() as db:
-        for zd in zones_data:
-            zone_name = zd["zone_name"]
-            parent_coords = COTP_COORDINATES.get(zone_name, {"lat": 39.8283, "lon": -98.5795})
-
-            zone_id = db.upsert_zone(
-                zone_name    = zone_name,
-                lat          = parent_coords["lat"],
-                lon          = parent_coords["lon"],
-                marsec_level = zd.get("marsec_level", ""),
-                sector_info  = zd.get("sector_info", ""),
-                source_url   = zd.get("source_url", ""),
-            )
-
-            # Compute zone-level condition (worst sub-port) and record it
-            sub_statuses = [sp["status"] for sp in zd["sub_ports"]]
-            zone_cond    = worst_status(sub_statuses) if sub_statuses else "NORMAL"
-            db.record_zone_status(zone_id, zone_cond, zd.get("marsec_level", ""))
-
-            # Record each sub-port
-            for sp in zd["sub_ports"]:
-                subport_id = db.upsert_subport(
-                    zone_id   = zone_id,
-                    port_name = sp["name"],
-                    lat       = sp["latitude"],
-                    lon       = sp["longitude"],
-                )
-                db.record_subport_status(
-                    zone_id      = zone_id,
-                    subport_id   = subport_id,
-                    condition    = sp["status"],
-                    comments     = sp.get("comments", ""),
-                    last_changed = sp.get("last_changed", ""),
-                )
-
-    print("✅ Database updated\n")
-
-    # 3 — GeoJSON
-    print("🗺️  Step 3: Generating GeoJSON …")
-    generate_geojson()
-
-    print("\n" + "=" * 60)
-    print(f"✅ Update complete: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print("=" * 60)
-
-
-# ---------------------------------------------------------------------------
-# quick smoke-test mode
-# ---------------------------------------------------------------------------
-def test_update():
-    """Populate DB with fake data so you can test the map without network."""
-    print("🧪 Running test update …\n")
-
-    fake_zones = [
-        {
-            "zone_name": "CHARLESTON",
-            "marsec_level": "MARSEC 1",
-            "sector_info": "SECTOR CHARLESTON (07-37090)",
-            "source_url": "https://www.navcen.uscg.gov/port-status?zone=CHARLESTON",
-            "sub_ports": [
-                {"name": "CHARLESTON",     "status": "NORMAL",  "comments": "",                           "last_changed": "2026-02-02", "latitude": 32.7765, "longitude": -79.9253},
-                {"name": "GEORGETOWN",     "status": "WHISKEY", "comments": "Fog advisory in effect",    "last_changed": "2026-02-02", "latitude": 33.3766, "longitude": -79.2945},
-                {"name": "BEAUFORT",       "status": "NORMAL",  "comments": "",                           "last_changed": "2026-02-02", "latitude": 32.3539, "longitude": -80.6703},
-                {"name": "HILTON HEAD",    "status": "NORMAL",  "comments": "",                           "last_changed": "2026-02-02", "latitude": 32.1440, "longitude": -80.8431},
-                {"name": "MYRTLE BEACH",   "status": "NORMAL",  "comments": "",                           "last_changed": "2026-02-02", "latitude": 33.6946, "longitude": -78.8910},
-            ]
-        },
-        {
-            "zone_name": "MIAMI",
-            "marsec_level": "MARSEC 1",
-            "sector_info": "SECTOR MIAMI",
-            "source_url": "https://www.navcen.uscg.gov/port-status?zone=MIAMI",
-            "sub_ports": [
-                {"name": "MIAMI",              "status": "NORMAL",  "comments": "PORTCON V",                                          "last_changed": "2026-02-01", "latitude": 25.7617, "longitude": -80.1918},
-                {"name": "PORT EVERGLADES",    "status": "NORMAL",  "comments": "PORTCON V",                                          "last_changed": "2026-02-01", "latitude": 26.0874, "longitude": -80.1100},
-                {"name": "FORT PIERCE",        "status": "X-RAY",   "comments": "WITH RESTRICTIONS - Port Condition IV MSIB22-029",  "last_changed": "2026-02-01", "latitude": 27.1002, "longitude": -80.1293},
-                {"name": "PORT OF PALM BEACH", "status": "NORMAL",  "comments": "PORTCON V",                                          "last_changed": "2026-02-01", "latitude": 26.7315, "longitude": -80.0364},
-            ]
-        },
-        {
-            "zone_name": "HOUSTON-GALVESTON",
-            "marsec_level": "MARSEC 1",
-            "sector_info": "SECTOR HOUSTON-GALVESTON (08-37170)",
-            "source_url": "https://www.navcen.uscg.gov/port-status?zone=HOUSTON-GALVESTON",
-            "sub_ports": [
-                {"name": "HOUSTON",     "status": "NORMAL",  "comments": "SEE MSIB 31-24",                          "last_changed": "2025-09-11", "latitude": 29.7604, "longitude": -95.3698},
-                {"name": "GALVESTON",   "status": "WHISKEY", "comments": "WITH RESTRICTIONS - SEE MSIB 34-24",      "last_changed": "2024-12-15", "latitude": 29.3013, "longitude": -94.8177},
-                {"name": "TEXAS CITY",  "status": "NORMAL",  "comments": "SEE MSIB 31-24",                          "last_changed": "2025-09-11", "latitude": 29.4170, "longitude": -94.9030},
-                {"name": "FREEPORT",    "status": "ZULU",    "comments": "CLOSED - storm damage — next update 0600 local 2026-02-03", "last_changed": "2026-02-02", "latitude": 28.5420, "longitude": -95.1170},
-            ]
-        },
-        {
-            "zone_name": "NEW YORK",
-            "marsec_level": "MARSEC 1",
-            "sector_info": "SECTOR NEW YORK",
-            "source_url": "https://www.navcen.uscg.gov/port-status?zone=NEW YORK",
-            "sub_ports": [
-                {"name": "NEW YORK",     "status": "NORMAL", "comments": "", "last_changed": "2026-02-01", "latitude": 40.6892, "longitude": -74.0445},
-                {"name": "BROOKLYN",     "status": "NORMAL", "comments": "", "last_changed": "2026-02-01", "latitude": 40.6782, "longitude": -73.9442},
-            ]
-        },
-    ]
-
-    with PortStatusDB() as db:
-        for zd in fake_zones:
-            zone_name = zd["zone_name"]
-            parent_coords = COTP_COORDINATES.get(zone_name, {"lat": 39.8283, "lon": -98.5795})
-            zone_id = db.upsert_zone(zone_name, parent_coords["lat"], parent_coords["lon"],
-                                     zd["marsec_level"], zd["sector_info"], zd["source_url"])
-
-            sub_statuses = [sp["status"] for sp in zd["sub_ports"]]
-            db.record_zone_status(zone_id, worst_status(sub_statuses), zd["marsec_level"])
-
-            for sp in zd["sub_ports"]:
-                subport_id = db.upsert_subport(zone_id, sp["name"], sp["latitude"], sp["longitude"])
-                db.record_subport_status(zone_id, subport_id, sp["status"], sp["comments"], sp["last_changed"])
-
-    generate_geojson()
-    print("\n✅ Test update complete — open the map to verify!")
-
-
-# ---------------------------------------------------------------------------
-if __name__ == "__main__":
-    if "--test" in sys.argv:
-        test_update()
+        _gh_annotation("error", f"[SCRAPE FAILURE] No data from NAVCEN ({scraper.last_error}). "
+                                f"Map will keep last known USCG statuses and flag them as stale.")
     else:
-        update_ports()
+        print(f"✅ Scraped {len(zones_data)} zones\n")
+        print("💾 Step 2: Updating database …")
+        n = store_zones(zones_data)
+        print(f"✅ Database updated — {n} status change(s) recorded\n")
+
+    print("🗺️  Step 3: Building GeoJSON (with NWS alerts + pilot reports) …")
+    generate_geojson(weather=weather, navcen_run=run)
+    print(f"\n✅ Update complete: {utc_now()}")
+    return 0
+
+
+# ---------------------------------------------------------------------------
+# quick smoke-test mode (never touches the real DB or GeoJSON)
+# ---------------------------------------------------------------------------
+TEST_DB = "test_port_status.db"
+TEST_GEOJSON = os.path.join("api", "ports.test.geojson")
+
+
+def test_update():
+    from scraper import classify
+    print("🧪 Running test update (fake data) …\n")
+    if os.path.exists(TEST_DB):
+        os.remove(TEST_DB)
+
+    def sp(name, raw_status, comments, date, zone):
+        st, cond = classify(raw_status, comments)
+        c = coordinates.lookup(zone, name)
+        approx = c is None
+        c = c or coordinates.approximate_position(zone, 0)
+        return {"name": name, "raw_status": raw_status, "status": st, "port_condition": cond,
+                "comments": comments, "last_changed": date,
+                "latitude": c["lat"], "longitude": c["lon"], "approx_location": approx}
+
+    fake = [
+        {"zone_name": "CHARLESTON", "marsec_level": "MARSEC 1", "sector_info": "SECTOR CHARLESTON (07-37090)",
+         "source_url": "https://www.navcen.uscg.gov/port-status?zone=CHARLESTON", "sub_ports": [
+            sp("CHARLESTON", "Open", "", "2026-12-01", "CHARLESTON"),
+            sp("GEORGETOWN", "Open with Restrictions", "Draft restricted to 27 ft", "2026-12-02", "CHARLESTON"),
+            sp("LITTLE RIVER", "Open", "", "2026-12-01", "CHARLESTON")]},
+        {"zone_name": "HOUSTON-GALVESTON", "marsec_level": "MARSEC 1", "sector_info": "",
+         "source_url": "https://www.navcen.uscg.gov/port-status?zone=HOUSTON-GALVESTON", "sub_ports": [
+            sp("HOUSTON", "Open", "SEE MSIB 31-24", "2025-09-11", "HOUSTON-GALVESTON"),
+            sp("FREEPORT", "Closed", "Port Condition ZULU", "2026-12-02", "HOUSTON-GALVESTON")]},
+        {"zone_name": "SAVANNAH", "marsec_level": "MARSEC 1", "sector_info": "",
+         "source_url": "https://www.navcen.uscg.gov/port-status?zone=SAVANNAH", "sub_ports": [
+            sp("SAVANNAH", "Open", "OPEN NO RESTRICTIONS", "2026-12-01", "SAVANNAH")]},
+    ]
+    store_zones(fake, TEST_DB)
+    generate_geojson(TEST_DB, TEST_GEOJSON, weather=False,
+                     navcen_run={"last_attempt": utc_now(), "ok": True, "error": None})
+    print("\n✅ Test update complete — open index.html?data=test")
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if "--test" in args:
+        test_update()
+    elif "--geojson-only" in args:
+        generate_geojson(weather="--no-weather" not in args)
+    else:
+        sys.exit(update_ports(weather="--no-weather" not in args))

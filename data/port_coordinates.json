@@ -1,0 +1,1572 @@
+{
+ "BOSTON|BOSTON": {
+  "lat": 42.3601,
+  "lon": -71.0589,
+  "source": "seed"
+ },
+ "BOSTON|GLOUCESTER HARBOR": {
+  "lat": 42.595929,
+  "lon": -70.668933,
+  "source": "nominatim"
+ },
+ "BOSTON|PLYMOUTH": {
+  "lat": 42.096068,
+  "lon": -70.691052,
+  "source": "nominatim"
+ },
+ "BOSTON|SALEM": {
+  "lat": 42.5195,
+  "lon": -70.8967,
+  "source": "manual"
+ },
+ "CHARLESTON|BEAUFORT": {
+  "lat": 32.3539,
+  "lon": -80.6703,
+  "source": "seed"
+ },
+ "CHARLESTON|CHARLESTON": {
+  "lat": 32.7765,
+  "lon": -79.9253,
+  "source": "seed"
+ },
+ "CHARLESTON|GEORGETOWN": {
+  "lat": 33.3766,
+  "lon": -79.2945,
+  "source": "seed"
+ },
+ "CHARLESTON|HILTON HEAD": {
+  "lat": 32.144,
+  "lon": -80.8431,
+  "source": "seed"
+ },
+ "CHARLESTON|LITTLE RIVER": {
+  "lat": 33.871,
+  "lon": -78.611,
+  "source": "manual"
+ },
+ "CHARLESTON|MCCLELLANVILLE": {
+  "lat": 33.0296,
+  "lon": -79.4606,
+  "source": "seed"
+ },
+ "CHARLESTON|MURRELLS INLET": {
+  "lat": 33.546,
+  "lon": -78.995,
+  "source": "seed"
+ },
+ "CHARLESTON|MYRTLE BEACH": {
+  "lat": 33.6946,
+  "lon": -78.891,
+  "source": "seed"
+ },
+ "CHARLESTON|PORT ROYAL": {
+  "lat": 32.378,
+  "lon": -80.685,
+  "source": "seed"
+ },
+ "CORPUS CHRISTI|PORT ISABEL": {
+  "lat": 26.073412,
+  "lon": -97.208584,
+  "source": "nominatim"
+ },
+ "CORPUS CHRISTI|PORT MANSFIELD": {
+  "lat": 26.554788,
+  "lon": -97.424981,
+  "source": "nominatim"
+ },
+ "CORPUS CHRISTI|PORT OF BROWNSVILLE": {
+  "lat": 25.964507,
+  "lon": -97.37592,
+  "source": "nominatim"
+ },
+ "DETROIT|DETROIT RIVER": {
+  "lat": 42.000819,
+  "lon": -83.141245,
+  "source": "nominatim"
+ },
+ "DETROIT|LAKE HURON": {
+  "lat": 46.146157,
+  "lon": -84.089812,
+  "source": "nominatim"
+ },
+ "DETROIT|LAKE ST. CLAIR": {
+  "lat": 42.493484,
+  "lon": -82.739273,
+  "source": "nominatim"
+ },
+ "DETROIT|SAGINAW": {
+  "lat": 43.420039,
+  "lon": -83.949037,
+  "source": "nominatim"
+ },
+ "DETROIT|ST. CLAIR RIVER": {
+  "lat": 42.987947,
+  "lon": -82.425341,
+  "source": "nominatim"
+ },
+ "DETROIT|WESTERN LAKE ERIE": {
+  "lat": 42.873401,
+  "lon": -78.875657,
+  "source": "nominatim"
+ },
+ "DULUTH|ASHLAND, WI": {
+  "lat": 46.206232,
+  "lon": -90.680259,
+  "source": "nominatim"
+ },
+ "DULUTH|BAYFIELD, WI": {
+  "lat": 46.780322,
+  "lon": -91.384072,
+  "source": "nominatim"
+ },
+ "DULUTH|DULUTH, MN": {
+  "lat": 46.782844,
+  "lon": -92.106868,
+  "source": "nominatim"
+ },
+ "DULUTH|GRAND MARAIS, MN": {
+  "lat": 47.750467,
+  "lon": -90.334675,
+  "source": "nominatim"
+ },
+ "DULUTH|HOUGHTON/HANCOCK, MI": {
+  "lat": 47.124976,
+  "lon": -88.574386,
+  "source": "nominatim"
+ },
+ "DULUTH|ONTONAGON, MI": {
+  "lat": 46.647188,
+  "lon": -89.329379,
+  "source": "nominatim"
+ },
+ "DULUTH|SILVER BAY, MN": {
+  "lat": 47.294297,
+  "lon": -91.257371,
+  "source": "nominatim"
+ },
+ "DULUTH|SUPERIOR, WI": {
+  "lat": 46.789548,
+  "lon": -90.854271,
+  "source": "nominatim"
+ },
+ "DULUTH|TACONITE HARBOR, MN": {
+  "lat": 47.521071,
+  "lon": -90.930339,
+  "source": "nominatim"
+ },
+ "DULUTH|TWO HARBORS, MN": {
+  "lat": 47.025714,
+  "lon": -91.673052,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|ALEXANDRIA BAY": {
+  "lat": 44.336241,
+  "lon": -75.918063,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|ASHTABULA": {
+  "lat": 41.898751,
+  "lon": -80.790682,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|BUFFALO": {
+  "lat": 42.849503,
+  "lon": -78.863924,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|CAPE VINCENT": {
+  "lat": 44.128925,
+  "lon": -76.334294,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|CLEVELAND": {
+  "lat": 41.503986,
+  "lon": -81.703746,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|CONNEAUT": {
+  "lat": 41.944098,
+  "lon": -80.556101,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|DUNKIRK": {
+  "lat": 42.483224,
+  "lon": -79.33456,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|ERIE": {
+  "lat": 42.849503,
+  "lon": -78.863924,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|FAIRPORT HARBOR": {
+  "lat": 41.751916,
+  "lon": -81.272346,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|LACKAWANNA": {
+  "lat": 41.446985,
+  "lon": -75.799485,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|LAKE ERIE": {
+  "lat": 42.143225,
+  "lon": -81.239436,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|LAKE ONTARIO": {
+  "lat": 43.363873,
+  "lon": -78.241309,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|LORAIN": {
+  "lat": 41.263355,
+  "lon": -82.173475,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|MASSENA": {
+  "lat": 44.981183,
+  "lon": -74.739531,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|NORTH TONAWANDA": {
+  "lat": 43.040774,
+  "lon": -78.866053,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|OGDENSBURG": {
+  "lat": 44.706107,
+  "lon": -75.482147,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|OSWEGO": {
+  "lat": 43.464745,
+  "lon": -76.510171,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|ROCHESTER": {
+  "lat": 43.255075,
+  "lon": -77.608612,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|SACKETS HARBOR": {
+  "lat": 43.946171,
+  "lon": -76.119093,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|TONAWANDA": {
+  "lat": 43.020679,
+  "lon": -78.878383,
+  "source": "nominatim"
+ },
+ "EASTERN GREAT LAKES|VERMILION": {
+  "lat": 40.174981,
+  "lon": -87.732386,
+  "source": "nominatim"
+ },
+ "GUAM|APRA HARBOR": {
+  "lat": 13.422866,
+  "lon": 144.662993,
+  "source": "nominatim"
+ },
+ "GUAM|SAIPAN": {
+  "lat": 13.556753,
+  "lon": 144.921153,
+  "source": "nominatim"
+ },
+ "GUAM|TINIAN": {
+  "lat": 13.533741,
+  "lon": 144.879029,
+  "source": "nominatim"
+ },
+ "HONOLULU|KAHULUI HARBOR (MAUI)": {
+  "lat": 20.895791,
+  "lon": -156.471941,
+  "source": "nominatim"
+ },
+ "HONOLULU|NAWILIWILI HARBOR (KAUAI)": {
+  "lat": 21.953037,
+  "lon": -159.355874,
+  "source": "nominatim"
+ },
+ "HONOLULU|PAGO PAGO (AMERICAN SAMOA)": {
+  "lat": -14.276934,
+  "lon": -170.685462,
+  "source": "nominatim"
+ },
+ "HONOLULU|PORT ALLEN (KAUAI)": {
+  "lat": 21.901113,
+  "lon": -159.587161,
+  "source": "nominatim"
+ },
+ "HOUMA|AMELIA": {
+  "lat": 37.331966,
+  "lon": -78.008448,
+  "source": "nominatim"
+ },
+ "HOUMA|BAYOU BOEUF LOCK": {
+  "lat": 29.682936,
+  "lon": -91.175962,
+  "source": "nominatim"
+ },
+ "HOUMA|BAYOU CHENE": {
+  "lat": 29.639599,
+  "lon": -91.093991,
+  "source": "nominatim"
+ },
+ "HOUMA|BAYOU LAFOURCHE": {
+  "lat": 29.651884,
+  "lon": -90.542259,
+  "source": "nominatim"
+ },
+ "HOUMA|BAYOU SORREL LOCK": {
+  "lat": 30.133122,
+  "lon": -91.322962,
+  "source": "nominatim"
+ },
+ "HOUMA|CHARENTON CANAL": {
+  "lat": 29.912801,
+  "lon": -91.541077,
+  "source": "nominatim"
+ },
+ "HOUMA|HOUMA": {
+  "lat": 29.5958,
+  "lon": -90.7195,
+  "source": "seed"
+ },
+ "HOUMA|HOUMA NAVIGATION CANAL": {
+  "lat": 29.425183,
+  "lon": -90.72329,
+  "source": "nominatim"
+ },
+ "HOUMA|MORGAN CITY": {
+  "lat": 29.6944,
+  "lon": -91.2083,
+  "source": "seed"
+ },
+ "HOUMA|OLD RIVER LOCK": {
+  "lat": 31.001053,
+  "lon": -91.670369,
+  "source": "nominatim"
+ },
+ "HOUMA|PORT ALLEN LOCK": {
+  "lat": 30.431125,
+  "lon": -91.206704,
+  "source": "nominatim"
+ },
+ "HOUMA|PORT FOURCHON": {
+  "lat": 29.123236,
+  "lon": -90.18924,
+  "source": "nominatim"
+ },
+ "HOUMA|SOUTH PASS LIGHT": {
+  "lat": 29.01527,
+  "lon": -89.166871,
+  "source": "nominatim"
+ },
+ "HOUSTON-GALVESTON|FREEPORT": {
+  "lat": 28.542,
+  "lon": -95.117,
+  "source": "seed"
+ },
+ "HOUSTON-GALVESTON|GALVESTON": {
+  "lat": 29.3013,
+  "lon": -94.8177,
+  "source": "seed"
+ },
+ "HOUSTON-GALVESTON|HOUSTON": {
+  "lat": 29.7604,
+  "lon": -95.3698,
+  "source": "seed"
+ },
+ "HOUSTON-GALVESTON|TEXAS CITY": {
+  "lat": 29.417,
+  "lon": -94.903,
+  "source": "seed"
+ },
+ "JACKSONVILLE|PORT CANAVERAL": {
+  "lat": 28.416056,
+  "lon": -80.607827,
+  "source": "nominatim"
+ },
+ "JACKSONVILLE|PORT OF JACKSONVILLE": {
+  "lat": 30.421084,
+  "lon": -81.571719,
+  "source": "nominatim"
+ },
+ "KEY WEST|KEY WEST": {
+  "lat": 24.5551,
+  "lon": -81.78,
+  "source": "seed"
+ },
+ "LAKE MICHIGAN|BURNS HARBOR, IN": {
+  "lat": 41.633566,
+  "lon": -87.153889,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|CALUMET, IL": {
+  "lat": 41.667447,
+  "lon": -87.592741,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|CHICAGO, IL": {
+  "lat": 41.667447,
+  "lon": -87.592741,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|ESCANABA, MI": {
+  "lat": 45.745571,
+  "lon": -87.064743,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|FRANKFORT, MI": {
+  "lat": 44.633622,
+  "lon": -86.234184,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|GARY, IN": {
+  "lat": 41.602096,
+  "lon": -87.337065,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|GLADSTONE, MI": {
+  "lat": 45.845757,
+  "lon": -87.018847,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|GRAND HAVEN, MI": {
+  "lat": 43.063073,
+  "lon": -86.228386,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|GREEN BAY, WI": {
+  "lat": 44.595396,
+  "lon": -88.08821,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|HOLLAND, MI": {
+  "lat": 42.787602,
+  "lon": -86.109083,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|INDIANA HARBOR, IN": {
+  "lat": 41.633566,
+  "lon": -87.153889,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|LUDINGTON, MI": {
+  "lat": 43.952974,
+  "lon": -86.459201,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|MANISTEE, MI": {
+  "lat": 44.330804,
+  "lon": -86.026204,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|MANITOWOC, WI": {
+  "lat": 44.074064,
+  "lon": -87.696988,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|MARINETTE, WI": {
+  "lat": 45.383498,
+  "lon": -88.040957,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|MENOMINEE, MI": {
+  "lat": 45.578574,
+  "lon": -87.562159,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|MILWAUKEE, WI": {
+  "lat": 43.012807,
+  "lon": -87.897432,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|MUSKEGON, MI": {
+  "lat": 43.234181,
+  "lon": -86.248392,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|ST. JOSEPH, MI": {
+  "lat": 41.903196,
+  "lon": -85.535673,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|STURGEON BAY, WI": {
+  "lat": 44.834164,
+  "lon": -87.377042,
+  "source": "nominatim"
+ },
+ "LAKE MICHIGAN|WAUKEGAN, IL": {
+  "lat": 42.360227,
+  "lon": -87.831816,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|BRIDGEPORT": {
+  "lat": 41.179269,
+  "lon": -73.188786,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|CONNECTICUT RIVER": {
+  "lat": 41.352742,
+  "lon": -71.972085,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|GREAT SOUTH BAY": {
+  "lat": 40.690377,
+  "lon": -73.101501,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|GREENWICH": {
+  "lat": 41.010573,
+  "lon": -73.666531,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|GROTON/NEW LONDON": {
+  "lat": 41.364311,
+  "lon": -72.089344,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|MONTAUK": {
+  "lat": 41.044676,
+  "lon": -71.959543,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|MYSTIC": {
+  "lat": 41.352742,
+  "lon": -71.972085,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|NEW HAVEN": {
+  "lat": 40.841277,
+  "lon": -73.711705,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|NORWALK": {
+  "lat": 41.117597,
+  "lon": -73.407897,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|ORIENT POINT": {
+  "lat": 41.154653,
+  "lon": -72.246437,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|OYSTER BAY": {
+  "lat": 40.769657,
+  "lon": -73.499861,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|PORT CHESTER": {
+  "lat": 41.001764,
+  "lon": -73.665683,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|PORT JEFFERSON": {
+  "lat": 40.946512,
+  "lon": -73.069126,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|RIVERHEAD": {
+  "lat": 40.916869,
+  "lon": -72.662419,
+  "source": "nominatim"
+ },
+ "LONG ISLAND SOUND|STAMFORD": {
+  "lat": 41.05343,
+  "lon": -73.538734,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|CABRILLO": {
+  "lat": 32.672226,
+  "lon": -117.240939,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|CHANNEL ISLANDS HARBOR": {
+  "lat": 34.164172,
+  "lon": -119.224275,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|DANA POINT": {
+  "lat": 33.474653,
+  "lon": -117.68291,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|EL SEGUNDO": {
+  "lat": 33.923885,
+  "lon": -118.378659,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|MARINA DEL REY": {
+  "lat": 33.977685,
+  "lon": -118.448647,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|MORRO BAY": {
+  "lat": 35.365808,
+  "lon": -120.849901,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|POINT MUGU": {
+  "lat": 34.085414,
+  "lon": -119.060992,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|PORT OF HUENEME": {
+  "lat": 34.149172,
+  "lon": -119.208719,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|PORT OF LONG BEACH": {
+  "lat": 33.7537,
+  "lon": -118.216561,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|PORT OF LOS ANGELES": {
+  "lat": 33.741951,
+  "lon": -118.261237,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|PORT SAN LUIS": {
+  "lat": 35.172055,
+  "lon": -120.756086,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|REDONDO BEACH - KING HARBOR": {
+  "lat": 33.846302,
+  "lon": -118.394961,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|SANTA BARBARA": {
+  "lat": 34.422132,
+  "lon": -119.702667,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|SANTA CRUZ ISLAND": {
+  "lat": 34.018464,
+  "lon": -119.775101,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|SANTA ROSA ISLAND": {
+  "lat": 33.965795,
+  "lon": -120.091897,
+  "source": "nominatim"
+ },
+ "LOS ANGELES-LONG BEACH|VENTURA": {
+  "lat": 34.169946,
+  "lon": -119.195897,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|ALEXANDRIA": {
+  "lat": 32.34013,
+  "lon": -90.270404,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|BLYTHEVILLE": {
+  "lat": 35.928325,
+  "lon": -89.904561,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|CAMDEN": {
+  "lat": 32.782356,
+  "lon": -89.838692,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|CARUTHERSVILLE": {
+  "lat": 35.921172,
+  "lon": -89.908991,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|GREENVILLE": {
+  "lat": 33.411105,
+  "lon": -91.063586,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|HELENA": {
+  "lat": 30.484576,
+  "lon": -88.495261,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|LITTLE ROCK": {
+  "lat": 32.525973,
+  "lon": -89.025334,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|MEMPHIS": {
+  "lat": 34.982718,
+  "lon": -89.776624,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|MONROE": {
+  "lat": 33.888493,
+  "lon": -88.474701,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|NATCHEZ": {
+  "lat": 31.560408,
+  "lon": -91.403171,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|OSCEOLA": {
+  "lat": 35.705078,
+  "lon": -89.969532,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|PINE BLUFF": {
+  "lat": 33.348456,
+  "lon": -90.153973,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|ROSEDALE": {
+  "lat": 33.8551,
+  "lon": -91.026611,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|VAN BUREN": {
+  "lat": 34.191773,
+  "lon": -88.411434,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|VICKSBURG": {
+  "lat": 32.389377,
+  "lon": -90.886527,
+  "source": "nominatim"
+ },
+ "LOWER MISSISSIPPI RIVER (MEMPHIS)|WEST MEMPHIS": {
+  "lat": 35.142035,
+  "lon": -90.135093,
+  "source": "nominatim"
+ },
+ "MARYLAND-NCR|BALTIMORE": {
+  "lat": 39.269489,
+  "lon": -76.569448,
+  "source": "nominatim"
+ },
+ "MARYLAND-NCR|SALISBURY": {
+  "lat": 38.366027,
+  "lon": -75.600996,
+  "source": "nominatim"
+ },
+ "MARYLAND-NCR|WASHINGTON": {
+  "lat": 39.58935,
+  "lon": -77.710254,
+  "source": "nominatim"
+ },
+ "MIAMI|FORT PIERCE": {
+  "lat": 27.1002,
+  "lon": -80.1293,
+  "source": "seed"
+ },
+ "MIAMI|MIAMI": {
+  "lat": 25.7617,
+  "lon": -80.1918,
+  "source": "seed"
+ },
+ "MIAMI|MIAMI RIVER": {
+  "lat": 25.77,
+  "lon": -80.21,
+  "source": "seed"
+ },
+ "MIAMI|PORT EVERGLADES": {
+  "lat": 26.0874,
+  "lon": -80.11,
+  "source": "seed"
+ },
+ "MIAMI|PORT OF PALM BEACH": {
+  "lat": 26.7315,
+  "lon": -80.0364,
+  "source": "seed"
+ },
+ "MOBILE|GULFPORT": {
+  "lat": 30.361109,
+  "lon": -89.094011,
+  "source": "nominatim"
+ },
+ "MOBILE|MOBILE": {
+  "lat": 30.6954,
+  "lon": -88.0399,
+  "source": "seed"
+ },
+ "MOBILE|PANAMA CITY": {
+  "lat": 30.180337,
+  "lon": -85.729139,
+  "source": "nominatim"
+ },
+ "MOBILE|PASCAGOULA": {
+  "lat": 30.36468,
+  "lon": -88.558599,
+  "source": "nominatim"
+ },
+ "MOBILE|PENSACOLA": {
+  "lat": 30.404086,
+  "lon": -87.20914,
+  "source": "nominatim"
+ },
+ "NEW ORLEANS|PORT OF GREATER BATON ROUGE": {
+  "lat": 30.438503,
+  "lon": -91.201716,
+  "source": "nominatim"
+ },
+ "NEW ORLEANS|PORT OF NEW ORLEANS": {
+  "lat": 29.937231,
+  "lon": -90.061446,
+  "source": "nominatim"
+ },
+ "NEW YORK|ALBANY": {
+  "lat": 42.6217,
+  "lon": -73.759016,
+  "source": "nominatim"
+ },
+ "NEW YORK|BROOKLYN": {
+  "lat": 40.6782,
+  "lon": -73.9442,
+  "source": "seed"
+ },
+ "NEW YORK|NEW YORK": {
+  "lat": 40.6892,
+  "lon": -74.0445,
+  "source": "seed"
+ },
+ "NORTH CAROLINA|BOGUE INLET": {
+  "lat": 34.66498,
+  "lon": -77.034963,
+  "source": "nominatim"
+ },
+ "NORTH CAROLINA|HATTERAS INLET": {
+  "lat": 35.192551,
+  "lon": -75.752561,
+  "source": "nominatim"
+ },
+ "NORTH CAROLINA|MASONBORO INLET": {
+  "lat": 34.184893,
+  "lon": -77.812205,
+  "source": "nominatim"
+ },
+ "NORTH CAROLINA|NEW RIVER INLET": {
+  "lat": 34.527388,
+  "lon": -77.336903,
+  "source": "nominatim"
+ },
+ "NORTH CAROLINA|NEW TOPSAIL INLET": {
+  "lat": 34.340538,
+  "lon": -77.664785,
+  "source": "nominatim"
+ },
+ "NORTH CAROLINA|OCRACOKE INLET": {
+  "lat": 35.062928,
+  "lon": -76.027408,
+  "source": "nominatim"
+ },
+ "NORTH CAROLINA|OREGON INLET": {
+  "lat": 35.77556,
+  "lon": -75.532032,
+  "source": "nominatim"
+ },
+ "NORTH CAROLINA|PORT OF MOREHEAD CITY": {
+  "lat": 34.71929,
+  "lon": -76.699655,
+  "source": "nominatim"
+ },
+ "NORTH CAROLINA|PORT OF WILMINGTON": {
+  "lat": 34.197846,
+  "lon": -77.952593,
+  "source": "nominatim"
+ },
+ "NORTH CAROLINA|SHALLOTTE INLET": {
+  "lat": 33.912678,
+  "lon": -78.379681,
+  "source": "nominatim"
+ },
+ "NORTHERN GREAT LAKES|LAKE MICHIGAN-GRAYS REEF PASSAGE": {
+  "lat": 42.537018,
+  "lon": -83.359624,
+  "source": "nominatim"
+ },
+ "NORTHERN GREAT LAKES|WHITEFISH BAY": {
+  "lat": 43.12765,
+  "lon": -87.912991,
+  "source": "nominatim"
+ },
+ "NORTHERN NEW ENGLAND (PORTLAND, MAINE)|BAR HARBOR, ME": {
+  "lat": 44.391601,
+  "lon": -68.204483,
+  "source": "nominatim"
+ },
+ "NORTHERN NEW ENGLAND (PORTLAND, MAINE)|EASTPORT": {
+  "lat": 44.905039,
+  "lon": -66.984637,
+  "source": "nominatim"
+ },
+ "NORTHERN NEW ENGLAND (PORTLAND, MAINE)|PORTLAND HARBOR": {
+  "lat": 43.657582,
+  "lon": -70.240604,
+  "source": "nominatim"
+ },
+ "NORTHERN NEW ENGLAND (PORTLAND, MAINE)|PORTSMOUTH, NH": {
+  "lat": 43.075131,
+  "lon": -70.760183,
+  "source": "nominatim"
+ },
+ "NORTHERN NEW ENGLAND (PORTLAND, MAINE)|SEARSPORT, ME": {
+  "lat": 44.458671,
+  "lon": -68.925313,
+  "source": "nominatim"
+ },
+ "OHIO VALLEY|CINCINNATI": {
+  "lat": 39.099314,
+  "lon": -84.536271,
+  "source": "nominatim"
+ },
+ "OHIO VALLEY|EVANSVILLE": {
+  "lat": 41.155891,
+  "lon": -80.762858,
+  "source": "nominatim"
+ },
+ "OHIO VALLEY|HUNTINGTON": {
+  "lat": 41.10311,
+  "lon": -82.220992,
+  "source": "nominatim"
+ },
+ "OHIO VALLEY|LOUISVILLE": {
+  "lat": 40.837531,
+  "lon": -81.259573,
+  "source": "nominatim"
+ },
+ "OHIO VALLEY|MT. VERNON": {
+  "lat": 40.393396,
+  "lon": -82.485718,
+  "source": "nominatim"
+ },
+ "OHIO VALLEY|OWENSBORO": {
+  "lat": 37.418706,
+  "lon": -86.879165,
+  "source": "nominatim"
+ },
+ "OHIO VALLEY|PADUCAH": {
+  "lat": 39.38619,
+  "lon": -84.53076,
+  "source": "nominatim"
+ },
+ "OHIO VALLEY|PITTSBURGH": {
+  "lat": 40.36832,
+  "lon": -80.109385,
+  "source": "nominatim"
+ },
+ "PITTSBURGH|PITTSBURGH": {
+  "lat": 40.36832,
+  "lon": -80.109385,
+  "source": "nominatim"
+ },
+ "PORT ARTHUR AND LAKE CHARLES|BEAUMONT (TX)": {
+  "lat": 30.07902,
+  "lon": -94.09183,
+  "source": "nominatim"
+ },
+ "PORT ARTHUR AND LAKE CHARLES|LAKE CHARLES": {
+  "lat": 30.1852,
+  "lon": -93.2688,
+  "source": "seed"
+ },
+ "PORT ARTHUR AND LAKE CHARLES|PORT ARTHUR": {
+  "lat": 29.8946,
+  "lon": -94.0153,
+  "source": "seed"
+ },
+ "PORT ARTHUR AND LAKE CHARLES|SABINE": {
+  "lat": 29.7305,
+  "lon": -93.871,
+  "source": "manual"
+ },
+ "PRINCE WILLIAM SOUND (VALDEZ)|CHENEGA BAY": {
+  "lat": 60.065297,
+  "lon": -148.01429,
+  "source": "nominatim"
+ },
+ "PRINCE WILLIAM SOUND (VALDEZ)|PORT VALDEZ": {
+  "lat": 61.105556,
+  "lon": -146.501944,
+  "source": "nominatim"
+ },
+ "PRINCE WILLIAM SOUND (VALDEZ)|PRINCE WILLIAM SOUND": {
+  "lat": 60.615,
+  "lon": -147.168056,
+  "source": "nominatim"
+ },
+ "PRINCE WILLIAM SOUND (VALDEZ)|TATITLEK": {
+  "lat": 60.884975,
+  "lon": -146.680949,
+  "source": "nominatim"
+ },
+ "PRINCE WILLIAM SOUND (VALDEZ)|VALDEZ ARM": {
+  "lat": 60.973611,
+  "lon": -146.798611,
+  "source": "nominatim"
+ },
+ "PRINCE WILLIAM SOUND (VALDEZ)|WHITTIER": {
+  "lat": 60.782278,
+  "lon": -148.720719,
+  "source": "nominatim"
+ },
+ "SAN DIEGO|CORONADO": {
+  "lat": 32.620481,
+  "lon": -117.133254,
+  "source": "nominatim"
+ },
+ "SAN DIEGO|NATIONAL CITY": {
+  "lat": 32.678109,
+  "lon": -117.099197,
+  "source": "nominatim"
+ },
+ "SAN DIEGO|OCEANSIDE": {
+  "lat": 33.190496,
+  "lon": -117.355134,
+  "source": "nominatim"
+ },
+ "SAN DIEGO|POINT LOMA": {
+  "lat": 32.726526,
+  "lon": -117.244454,
+  "source": "nominatim"
+ },
+ "SAN DIEGO|SAN DIEGO": {
+  "lat": 32.7157,
+  "lon": -117.1611,
+  "source": "seed"
+ },
+ "SAN DIEGO|TENTH AVENUE": {
+  "lat": 32.702525,
+  "lon": -117.156171,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|CORTE MADERA CHANNEL": {
+  "lat": 37.944138,
+  "lon": -122.507149,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|HALF MOON BAY": {
+  "lat": 37.463552,
+  "lon": -122.428586,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|HUMBOLDT BAY": {
+  "lat": 40.749848,
+  "lon": -124.209506,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|MONTEREY HARBOR": {
+  "lat": 36.606915,
+  "lon": -121.890536,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|MOSS LANDING": {
+  "lat": 36.803594,
+  "lon": -121.786275,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|MOTCO": {
+  "lat": 38.036647,
+  "lon": -122.015968,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|NOYO RIVER (FORT BRAGG)": {
+  "lat": 39.437784,
+  "lon": -123.657641,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|PETALUMA RIVER": {
+  "lat": 38.200685,
+  "lon": -122.56655,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|PORT OF BENICIA": {
+  "lat": 38.056344,
+  "lon": -122.12629,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|PORT OF OAKLAND": {
+  "lat": 37.795759,
+  "lon": -122.278821,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|PORT OF REDWOOD CITY": {
+  "lat": 37.51327,
+  "lon": -122.208577,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|PORT OF SAN FRANCISCO": {
+  "lat": 37.783074,
+  "lon": -122.511316,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|PORT OF STOCKTON": {
+  "lat": 37.951035,
+  "lon": -121.326614,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|RICHARDSON BAY": {
+  "lat": 37.879256,
+  "lon": -122.484723,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|SACRAMENTO RIVER": {
+  "lat": 39.661909,
+  "lon": -121.997373,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|SAN FRANCISCO BAY": {
+  "lat": 37.714029,
+  "lon": -122.307794,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|SAN JOAQUIN RIVER": {
+  "lat": 37.112977,
+  "lon": -120.590078,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|SAN PABLO BAY": {
+  "lat": 38.047532,
+  "lon": -122.382798,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|SAN PABLO STRAIT": {
+  "lat": 37.975314,
+  "lon": -122.441146,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|SANTA CRUZ HARBOR": {
+  "lat": 36.982146,
+  "lon": -121.989995,
+  "source": "nominatim"
+ },
+ "SAN FRANCISCO|TOMALES BAY": {
+  "lat": 38.169643,
+  "lon": -122.909996,
+  "source": "nominatim"
+ },
+ "SAN JUAN|PR, ARECIBO": {
+  "lat": 18.40475,
+  "lon": -66.681035,
+  "source": "nominatim"
+ },
+ "SAN JUAN|PR, CULEBRA": {
+  "lat": 18.313678,
+  "lon": -65.282623,
+  "source": "nominatim"
+ },
+ "SAN JUAN|PR, FAJARDO": {
+  "lat": 18.327803,
+  "lon": -65.656183,
+  "source": "nominatim"
+ },
+ "SAN JUAN|PR, GUANICA": {
+  "lat": 17.979837,
+  "lon": -66.915646,
+  "source": "nominatim"
+ },
+ "SAN JUAN|PR, GUAYAMA / LAS MAREAS": {
+  "lat": 17.95893,
+  "lon": -66.138172,
+  "source": "nominatim"
+ },
+ "SAN JUAN|PR, GUAYANILLA": {
+  "lat": 18.044225,
+  "lon": -66.795712,
+  "source": "nominatim"
+ },
+ "SAN JUAN|PR, MAYAGUEZ": {
+  "lat": 18.211635,
+  "lon": -67.095357,
+  "source": "nominatim"
+ },
+ "SAN JUAN|PR, PONCE": {
+  "lat": 17.968028,
+  "lon": -66.617404,
+  "source": "nominatim"
+ },
+ "SAN JUAN|PR, SALINAS/AGUIRRE": {
+  "lat": 17.954869,
+  "lon": -66.222833,
+  "source": "nominatim"
+ },
+ "SAN JUAN|PR, SAN JUAN": {
+  "lat": 18.460602,
+  "lon": -66.116259,
+  "source": "nominatim"
+ },
+ "SAN JUAN|PR, TALLABOA": {
+  "lat": 18.009971,
+  "lon": -66.739128,
+  "source": "nominatim"
+ },
+ "SAN JUAN|PR, VIEQUES": {
+  "lat": 18.152462,
+  "lon": -65.442659,
+  "source": "nominatim"
+ },
+ "SAN JUAN|PR, YABUCOA": {
+  "lat": 18.068739,
+  "lon": -65.903608,
+  "source": "nominatim"
+ },
+ "SAN JUAN|ST CROIX, CHRISTIANSTED": {
+  "lat": 17.745594,
+  "lon": -64.69734,
+  "source": "nominatim"
+ },
+ "SAN JUAN|ST CROIX, FREDERIKSTED": {
+  "lat": 17.729124,
+  "lon": -64.758916,
+  "source": "nominatim"
+ },
+ "SAN JUAN|ST JOHN, CRUZ BAY": {
+  "lat": 18.335601,
+  "lon": -64.755041,
+  "source": "nominatim"
+ },
+ "SAVANNAH|BRUNSWICK": {
+  "lat": 31.1467,
+  "lon": -81.5158,
+  "source": "seed"
+ },
+ "SAVANNAH|SAVANNAH": {
+  "lat": 32.1368,
+  "lon": -81.0901,
+  "source": "seed"
+ },
+ "SEAK - SOUTHEAST ALASKA (JUNEAU)|PORT OF SITKA": {
+  "lat": 57.116106,
+  "lon": -135.394746,
+  "source": "nominatim"
+ },
+ "SEAK - SOUTHEAST ALASKA (JUNEAU)|PORT OF SKAGWAY": {
+  "lat": 59.527413,
+  "lon": -135.229827,
+  "source": "nominatim"
+ },
+ "SEATTLE (PUGET SOUND)|ANACORTES": {
+  "lat": 48.521724,
+  "lon": -122.611852,
+  "source": "nominatim"
+ },
+ "SEATTLE (PUGET SOUND)|BREMERTON": {
+  "lat": 47.487018,
+  "lon": -122.764063,
+  "source": "nominatim"
+ },
+ "SEATTLE (PUGET SOUND)|EVERETT": {
+  "lat": 47.980557,
+  "lon": -122.218232,
+  "source": "nominatim"
+ },
+ "SEATTLE (PUGET SOUND)|MARCH POINT": {
+  "lat": 48.500223,
+  "lon": -122.557785,
+  "source": "nominatim"
+ },
+ "SEATTLE (PUGET SOUND)|OLYMPIA": {
+  "lat": 47.053472,
+  "lon": -122.901936,
+  "source": "nominatim"
+ },
+ "SEATTLE (PUGET SOUND)|PORT ANGELES": {
+  "lat": 48.118146,
+  "lon": -123.430741,
+  "source": "nominatim"
+ },
+ "SEATTLE (PUGET SOUND)|PORT TOWNSEND": {
+  "lat": 48.11797,
+  "lon": -122.769544,
+  "source": "nominatim"
+ },
+ "SEATTLE (PUGET SOUND)|SEATTLE": {
+  "lat": 47.6062,
+  "lon": -122.3321,
+  "source": "seed"
+ },
+ "SEATTLE (PUGET SOUND)|TACOMA": {
+  "lat": 47.2529,
+  "lon": -122.4443,
+  "source": "seed"
+ },
+ "SOUTHEASTERN NEW ENGLAND (PROVIDENCE)|MA - CAPE COD CANAL": {
+  "lat": 41.751505,
+  "lon": -70.584014,
+  "source": "nominatim"
+ },
+ "ST. PETERSBURG|BOCA GRANDE": {
+  "lat": 26.748959,
+  "lon": -82.262039,
+  "source": "nominatim"
+ },
+ "ST. PETERSBURG|BRADENTON": {
+  "lat": 27.498928,
+  "lon": -82.574819,
+  "source": "nominatim"
+ },
+ "ST. PETERSBURG|CEDAR KEY": {
+  "lat": 29.137721,
+  "lon": -83.035964,
+  "source": "nominatim"
+ },
+ "ST. PETERSBURG|CHARLOTTE": {
+  "lat": 27.029636,
+  "lon": -82.197615,
+  "source": "nominatim"
+ },
+ "ST. PETERSBURG|EGMONT KEY": {
+  "lat": 27.589357,
+  "lon": -82.762317,
+  "source": "nominatim"
+ },
+ "ST. PETERSBURG|FORT MYERS BEACH": {
+  "lat": 26.452025,
+  "lon": -81.948145,
+  "source": "nominatim"
+ },
+ "ST. PETERSBURG|HILLSBOROUGH BAY": {
+  "lat": 27.865839,
+  "lon": -82.450395,
+  "source": "nominatim"
+ },
+ "ST. PETERSBURG|PORT SUTTON": {
+  "lat": 27.90669,
+  "lon": -82.420649,
+  "source": "nominatim"
+ },
+ "ST. PETERSBURG|RATTLESNAKE": {
+  "lat": 27.889468,
+  "lon": -82.524263,
+  "source": "nominatim"
+ },
+ "ST. PETERSBURG|SARASOTA": {
+  "lat": 27.336581,
+  "lon": -82.530855,
+  "source": "nominatim"
+ },
+ "ST. PETERSBURG|ST PETERSBURG": {
+  "lat": 27.761982,
+  "lon": -82.630828,
+  "source": "nominatim"
+ },
+ "ST. PETERSBURG|TAMPA": {
+  "lat": 27.9506,
+  "lon": -82.4572,
+  "source": "seed"
+ },
+ "ST. PETERSBURG|WEEDON ISLAND": {
+  "lat": 27.845303,
+  "lon": -82.601487,
+  "source": "nominatim"
+ },
+ "VIRGINIA|ALBEMARLE & CHESAPEAKE CANAL - ICW": {
+  "lat": 36.723684,
+  "lon": -76.167684,
+  "source": "nominatim"
+ },
+ "VIRGINIA|CHINCOTEAGUE": {
+  "lat": 37.93318,
+  "lon": -75.378814,
+  "source": "nominatim"
+ },
+ "VIRGINIA|RICHMOND - HOPEWELL": {
+  "lat": 37.292326,
+  "lon": -77.302075,
+  "source": "nominatim"
+ },
+ "VIRGINIA|YORKTOWN - CHEATHAM ANNEX - WEST POINT": {
+  "lat": 37.235666,
+  "lon": -76.513649,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|ADAK": {
+  "lat": 51.873613,
+  "lon": -176.639032,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|AFOGNAK": {
+  "lat": 58.007217,
+  "lon": -152.76941,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|AKUTAN": {
+  "lat": 54.133449,
+  "lon": -165.776486,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|BETHEL": {
+  "lat": 60.791462,
+  "lon": -161.748675,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|COLD BAY": {
+  "lat": 55.207163,
+  "lon": -162.714653,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|COOK INLET": {
+  "lat": 58.941944,
+  "lon": -153.185555,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|DILLINGHAM": {
+  "lat": 59.038096,
+  "lon": -158.464064,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|FALSE PASS": {
+  "lat": 54.855256,
+  "lon": -163.41537,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|HOMER": {
+  "lat": 59.604799,
+  "lon": -151.423795,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|KAKTOVIK": {
+  "lat": 70.12745,
+  "lon": -143.612865,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|KENAI": {
+  "lat": 59.604799,
+  "lon": -151.423795,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|KING COVE": {
+  "lat": 55.059662,
+  "lon": -162.311411,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|KING SALMON": {
+  "lat": 58.688434,
+  "lon": -156.661838,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|KIVALINA": {
+  "lat": 67.727876,
+  "lon": -164.540719,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|KODIAK": {
+  "lat": 57.790166,
+  "lon": -152.406707,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|KOTZEBUE": {
+  "lat": 66.898206,
+  "lon": -162.597762,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|LARSEN BAY": {
+  "lat": 57.536558,
+  "lon": -153.981606,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|NAKNEK": {
+  "lat": 58.726664,
+  "lon": -157.018426,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|NENANA": {
+  "lat": 64.563529,
+  "lon": -149.095978,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|NIKISKI": {
+  "lat": 60.721058,
+  "lon": -151.246208,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|NOME": {
+  "lat": 64.498992,
+  "lon": -165.398799,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|POINT HOPE": {
+  "lat": 68.349305,
+  "lon": -166.739207,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|PORT CLARENCE": {
+  "lat": 65.154227,
+  "lon": -166.933968,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|PORT GRAHAM": {
+  "lat": 59.339569,
+  "lon": -151.845055,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|PORT LIONS": {
+  "lat": 57.867556,
+  "lon": -152.883105,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|PORT MACKENZIE": {
+  "lat": 61.268991,
+  "lon": -149.920295,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|PORT MOLLER": {
+  "lat": 55.988611,
+  "lon": -160.576944,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|PORT OF ALASKA (ANCHORAGE)": {
+  "lat": 61.244687,
+  "lon": -149.881695,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|PORTAGE": {
+  "lat": 61.669634,
+  "lon": -150.087141,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|RED DOG MINE": {
+  "lat": 68.07068,
+  "lon": -162.875059,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|SAND POINT": {
+  "lat": 55.340583,
+  "lon": -160.497852,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|SELDOVIA": {
+  "lat": 59.439206,
+  "lon": -151.713909,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|SEWARD": {
+  "lat": 60.101395,
+  "lon": -149.440428,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|ST GEORGE": {
+  "lat": 56.602288,
+  "lon": -169.544527,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|ST PAUL": {
+  "lat": 57.122225,
+  "lon": -170.275003,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|TOGIAK": {
+  "lat": 59.061944,
+  "lon": -160.376389,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|WAINWRIGHT": {
+  "lat": 70.636944,
+  "lon": -160.038333,
+  "source": "nominatim"
+ },
+ "WESTERN ALASKA (ANCHORAGE)|WHITTIER": {
+  "lat": 60.782278,
+  "lon": -148.720719,
+  "source": "nominatim"
+ }
+}

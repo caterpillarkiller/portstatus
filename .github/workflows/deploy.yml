@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+  # Hourly data commits are pushed with GITHUB_TOKEN, which never triggers
+  # `push` workflows. Redeploy whenever the update workflow finishes instead.
+  workflow_run:
+    workflows: ["Update Port Status"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,31 +19,36 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      
-      - name: Create config.js with secret token
+        with:
+          ref: main   # workflow_run would otherwise check out the pre-update commit
+
+      - name: Assemble site (only the files the map needs)
+        env:
+          MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN }}
         run: |
-          cat > config.js << 'EOF'
-          const CONFIG = {
-              mapboxToken: '${{ secrets.MAPBOX_TOKEN }}'
-          };
-          EOF
-      
+          if [ -z "$MAPBOX_TOKEN" ]; then echo "::error::MAPBOX_TOKEN secret is not set"; exit 1; fi
+          mkdir -p _site/api
+          cp index.html app.js style.css _site/
+          cp api/ports.geojson _site/api/
+          printf "const CONFIG = {\n    mapboxToken: '%s'\n};\n" "$MAPBOX_TOKEN" > _site/config.js
+
       - name: Setup Pages
-        uses: actions/configure-pages@v4
-      
+        uses: actions/configure-pages@v5
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
-  
+          path: '_site'
+
   deploy:
     environment:
       name: github-pages

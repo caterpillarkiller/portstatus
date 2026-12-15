@@ -1,220 +1,31 @@
-# USCG Port Status Backend
+# Backend notes
 
-Automated system for scraping USCG NAVCEN port status data, storing historical records, and generating map data.
+The main [README](README.md) covers setup and the pipeline. This file only
+documents the data model.
 
-## 🏗️ Architecture
+## Database (`port_status.db`, schema v3)
 
-```
-Backend/
-├── database.py          # SQLite database operations
-├── scraper.py           # NAVCEN web scraper
-├── update_ports.py      # Main update orchestrator
-├── export_history.py    # CSV/Excel export tool
-├── requirements.txt     # Python dependencies
-├── port_status.db       # SQLite database (auto-created)
-└── .github/workflows/
-    └── update-ports.yml # Automated updates (hourly)
-```
+- `cotp_zones`: one row per COTP zone (`last_checked_at`, `last_parse_ok`)
+- `sub_ports`: one row per port (`approx_location`, `last_checked_at`, `retired_at` when NAVCEN stops listing it)
+- `status_history`: one row per **change** for each zone or port
+  - `condition`: OPEN / RESTRICTED / CLOSED / UNKNOWN (rows before Dec 2026 hold the legacy
+    NORMAL/WHISKEY/X-RAY/YANKEE/ZULU values; `database.normalise_legacy()` maps them on read)
+  - `port_condition`: WHISKEY / X-RAY / YANKEE / ZULU, or NULL
+  - `raw_status`, `comments`, `last_changed`: as published by NAVCEN
+  - `recorded_at`: UTC, ISO-8601 (`…Z`) for new rows, `YYYY-MM-DD HH:MM:SS` for legacy rows
 
-## 📊 Database Schema
+Migrations run automatically when `PortStatusDB` opens the file.
 
-### Ports Table
-- `port_id` - Unique identifier
-- `port_name` - Port name
-- `zone_name` - USCG zone name
-- `latitude` / `longitude` - Coordinates
-- `sector_info` - USCG sector details
-- `created_at` - When port was added
+## GeoJSON (`api/ports.geojson`)
 
-### Status History Table
-- `history_id` - Unique identifier
-- `port_id` - Foreign key to ports
-- `condition` - Port condition (NORMAL, WHISKEY, X-RAY, YANKEE, ZULU)
-- `details` - Status description
-- `marsec_level` - Maritime Security level
-- `restrictions` - Any restrictions in place
-- `source_url` - NAVCEN source URL
-- `recorded_at` - Timestamp of this status
+Top-level `metadata` holds `generated_at`, `navcen.{last_success,last_attempt,ok,error}`,
+`nws.ok`, `pilot_reports_active` and `approx_locations`.
 
-## 🚀 Setup
+`sub_port` feature properties are `key`, `name`, `zone_name`, `status`, `port_condition`,
+`raw_status`, `comments`, `last_changed`, `status_since`, `last_checked`, `approx_location`,
+`pilot` (the active report or null), `pilot_last`, and `weather_alerts[]`.
 
-### 1. Install Dependencies
+`cotp_zone` feature properties are `name`, `status` (worst of its ports), `port_condition`,
+`marsec_level`, `counts`, `pilot_suspended`, `weather_alerts` (labels) and `sub_ports[]` (a summary).
 
-```bash
-pip install -r requirements.txt
-```
-
-### 2. Test the System
-
-Run a test update with sample data:
-
-```bash
-python update_ports.py --test
-```
-
-This will:
-- Create the database
-- Add 2 test ports
-- Generate test GeoJSON
-
-### 3. Run Full Update
-
-Scrape all ports from NAVCEN:
-
-```bash
-python update_ports.py
-```
-
-This will:
-- Scrape all ports from NAVCEN
-- Update the database
-- Generate `api/ports.geojson`
-
-### 4. Enable Automated Updates
-
-The GitHub Action in `.github/workflows/update-ports.yml` will:
-- Run every hour automatically
-- Scrape latest NAVCEN data
-- Commit updates to your repo
-- Deploy automatically via GitHub Pages
-
-**No additional setup needed!** Just push the files to GitHub.
-
-## 📈 Exporting Historical Data
-
-### Export Complete History
-
-```bash
-python export_history.py --type history
-```
-
-Generates: `port_history_YYYYMMDD_HHMMSS.csv`
-
-### Export Last 30 Days
-
-```bash
-python export_history.py --type history --days 30
-```
-
-### Export Current Status Summary
-
-```bash
-python export_history.py --type summary
-```
-
-Generates: `port_summary_YYYYMMDD_HHMMSS.csv`
-
-### Export Recent Status Changes
-
-```bash
-python export_history.py --type changes --days 7
-```
-
-Generates: `port_changes_YYYYMMDD_HHMMSS.csv`
-
-### Custom Filename
-
-```bash
-python export_history.py --type history --output my_export.csv
-```
-
-## 🔍 Querying the Database
-
-### Python API
-
-```python
-from database import PortStatusDB
-
-# Get latest status for all ports
-with PortStatusDB() as db:
-    statuses = db.get_all_latest_statuses()
-    for port in statuses:
-        print(f"{port['port_name']}: {port['condition']}")
-
-# Get history for specific port
-with PortStatusDB() as db:
-    history = db.get_port_history("CHARLESTON", days=7)
-    print(f"Charleston had {len(history)} status records in last 7 days")
-
-# Get recent status changes
-with PortStatusDB() as db:
-    changes = db.get_status_changes(days=7)
-    for change in changes:
-        print(f"{change['port_name']}: {change['old_condition']} → {change['new_condition']}")
-```
-
-## 🛠️ Port Coordinates
-
-Coordinates are defined in `scraper.py`:
-
-```python
-PORT_COORDINATES = {
-    "CHARLESTON": {"lat": 32.7765, "lon": -79.9253},
-    "MIAMI": {"lat": 25.7617, "lon": -80.1918},
-    # ... add more ports here
-}
-```
-
-To add a new port:
-1. Find coordinates on Google Maps
-2. Add to `PORT_COORDINATES` dictionary
-3. Remember: GeoJSON uses `[longitude, latitude]` order!
-
-## 📅 Update Frequency
-
-- **Automatic**: Every hour via GitHub Actions
-- **Manual**: Run `python update_ports.py` anytime
-- **On code changes**: Automatically runs when scraper/database code is updated
-
-## 🔒 Data Retention
-
-The database stores **ALL** historical records. To manage size:
-
-```python
-# Delete old records (example - not included by default)
-from database import PortStatusDB
-import sqlite3
-
-conn = sqlite3.connect('port_status.db')
-conn.execute("DELETE FROM status_history WHERE recorded_at < datetime('now', '-90 days')")
-conn.commit()
-conn.close()
-```
-
-## 📊 Excel Export (Future Enhancement)
-
-To add Excel export, install:
-
-```bash
-pip install openpyxl
-```
-
-Then modify `export_history.py` to write `.xlsx` files instead of `.csv`.
-
-## 🐛 Troubleshooting
-
-### Database locked error
-The database is probably being accessed by multiple processes. Wait a moment and try again.
-
-### Scraping errors
-NAVCEN website structure may have changed. Check `scraper.py` and update selectors.
-
-### No coordinates for port
-Add the port to `PORT_COORDINATES` dictionary in `scraper.py`.
-
-## 📝 Future Enhancements
-
-- [ ] Email notifications on status changes
-- [ ] Historical trend charts
-- [ ] Excel export with formatting
-- [ ] Admin web interface
-- [ ] API endpoint for real-time queries
-- [ ] Telegram/SMS alerts
-
-## 🎓 Understanding Port Conditions
-
-- **NORMAL** (🟢) - Open without restrictions
-- **WHISKEY** (🟡) - Advisory conditions
-- **X-RAY** (🟠) - Moderate restrictions
-- **YANKEE** (🟠) - Significant restrictions
-- **ZULU** (🔴) - Port closed
+Status severity: CLOSED > RESTRICTED > OPEN. UNKNOWN only shows when nothing is known.

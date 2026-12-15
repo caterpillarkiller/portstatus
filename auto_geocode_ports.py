@@ -1,35 +1,56 @@
 #!/usr/bin/env python3
 """
-Automated Port Geocoding Script
+Automated Port Geocoding (OpenStreetMap Nominatim)
 
-This script automatically finds latitude/longitude coordinates for all ports
-in your ports.geojson file using the Nominatim geocoding service (OpenStreetMap).
+Finds coordinates for ports that don't have any yet and writes them to
+data/port_coordinates.json (the file scraper.py actually reads).
 
-It's FREE, doesn't require an API key, and works pretty well for ports!
+Every result is sanity-checked against the port's COTP zone
+(coordinates.plausible_for_zone) — e.g. "GEORGETOWN" in the Charleston zone
+will not be accepted if Nominatim returns Georgetown, Texas.
+Ports it can't place are left out (they show as hollow "approximate" dots);
+no more (0, 0) placeholders.
 
 Usage:
-    python3 auto_geocode_ports.py --dry-run    # Preview what will be found
-    python3 auto_geocode_ports.py              # Actually update scraper.py
-    python3 auto_geocode_ports.py --merge      # Only geocode missing ports, keep existing
+    python3 auto_geocode_ports.py --dry-run     # preview, write nothing
+    python3 auto_geocode_ports.py               # geocode ports with no coordinates
+    python3 auto_geocode_ports.py --refresh     # also re-geocode "nominatim"/"seed" entries
+                                                # (manual/kml entries are never touched)
 """
 
 import json
-import time
-import re
 import random
-from typing import Dict, Optional, Tuple
-from urllib.request import urlopen, Request
-from urllib.error import URLError
-from urllib.parse import quote
+import re
+import sqlite3
+import time
 from datetime import datetime
+from typing import Dict, List, Optional, Tuple
+from urllib.error import URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
-# Rate limiting - Nominatim ToS: no more than 1 request/second.
-# Use 1.5s base + random jitter to stay safely within limits.
+import coordinates
+
+# Nominatim usage policy: max 1 request/second, identifying User-Agent.
 DELAY_BETWEEN_REQUESTS = 1.5
-DELAY_JITTER = 0.5  # actual sleep = DELAY_BETWEEN_REQUESTS + random.uniform(-JITTER, +JITTER)
+DELAY_JITTER = 0.4
+USER_AGENT = "USCG-Port-Status-Monitor/2.0 (+https://github.com/caterpillarkiller/portstatus)"
+COUNTRY_CODES = "us,pr,gu,vi,as,mp"
 
-# User agent is required by Nominatim
-USER_AGENT = "USCG-Port-Status-Monitor/1.0"
+# COTP zone -> state, used when the port name carries no state hint
+ZONE_STATE = {
+    "CHARLESTON": "SC", "MIAMI": "FL", "HOUSTON-GALVESTON": "TX", "LOS ANGELES-LONG BEACH": "CA",
+    "SEATTLE (PUGET SOUND)": "WA", "NEW YORK": "NY", "NEW ORLEANS": "LA", "BOSTON": "MA",
+    "SAVANNAH": "GA", "SAN FRANCISCO": "CA", "SAN DIEGO": "CA", "CORPUS CHRISTI": "TX",
+    "PORT ARTHUR AND LAKE CHARLES": "TX", "MOBILE": "AL", "JACKSONVILLE": "FL", "HONOLULU": "HI",
+    "DELAWARE BAY": "DE", "VIRGINIA": "VA", "COLUMBIA RIVER": "OR", "DETROIT": "MI", "DULUTH": "MN",
+    "EASTERN GREAT LAKES": "NY", "GUAM": "GU", "HOUMA": "LA", "KEY WEST": "FL", "LAKE MICHIGAN": "WI",
+    "LONG ISLAND SOUND": "CT", "LOWER MISSISSIPPI RIVER (MEMPHIS)": "TN", "MARYLAND-NCR": "MD",
+    "NORTH CAROLINA": "NC", "NORTHERN GREAT LAKES": "MI", "NORTHERN NEW ENGLAND (PORTLAND, MAINE)": "ME",
+    "OHIO VALLEY": "KY", "PITTSBURGH": "PA", "PRINCE WILLIAM SOUND (VALDEZ)": "AK", "SAN JUAN": "PR",
+    "SEAK - SOUTHEAST ALASKA (JUNEAU)": "AK", "SOUTHEASTERN NEW ENGLAND (PROVIDENCE)": "RI",
+    "ST. PETERSBURG": "FL", "UPPER MISSISSIPPI RIVER (ST. LOUIS)": "MO", "WESTERN ALASKA (ANCHORAGE)": "AK",
+}
 
 # State/territory mapping for better geocoding
 STATE_TERRITORY_MAP = {
@@ -57,40 +78,6 @@ NAUTICAL_ABBREVIATIONS = {
     'COTP': 'Captain of the Port',
     'USCG': 'US Coast Guard',
 }
-
-
-def load_ports_from_geojson() -> list:
-    """Load all unique sub-ports from the current GeoJSON."""
-    print("📖 Loading ports from api/ports.geojson...")
-    
-    try:
-        with open('api/ports.geojson', 'r') as f:
-            data = json.load(f)
-    except FileNotFoundError:
-        print("❌ Error: api/ports.geojson not found!")
-        print("   Make sure you're running this from your project root folder.")
-        return []
-    
-    ports = []
-    seen = set()
-    
-    for feature in data['features']:
-        if feature['properties'].get('type') == 'sub_port':
-            zone = feature['properties'].get('zone_name', '')
-            port = feature['properties']['name']
-            
-            # Create unique key
-            key = (zone, port)
-            if key not in seen:
-                seen.add(key)
-                ports.append({
-                    'zone': zone,
-                    'name': port,
-                    'current_coords': feature['geometry']['coordinates']
-                })
-    
-    print(f"✅ Found {len(ports)} unique ports")
-    return ports
 
 
 def extract_state_from_port_name(port_name: str) -> Tuple[str, Optional[str]]:
@@ -135,10 +122,7 @@ def clean_port_name(port_name: str, zone_name: str) -> Tuple[str, Optional[str]]
     
     # If no state found in port name, try to infer from zone
     if not state_code:
-        for code, full_name in STATE_TERRITORY_MAP.items():
-            if full_name.upper() in zone_name.upper():
-                state_code = code
-                break
+        state_code = ZONE_STATE.get(zone_name.strip().upper())
     
     # Expand abbreviations
     for abbr, expansion in NAUTICAL_ABBREVIATIONS.items():
@@ -211,376 +195,93 @@ def build_search_query(port_name: str, zone_name: str) -> list:
     return queries
 
 
-def geocode_location(search_query: str) -> Optional[Tuple[float, float]]:
-    """
-    Use Nominatim (OpenStreetMap) to find coordinates for a location.
-    Returns (latitude, longitude) or None if not found.
-    """
-    encoded_query = quote(search_query)
-    url = f"https://nominatim.openstreetmap.org/search?q={encoded_query}&format=json&limit=1"
-    
+def _sleep():
+    time.sleep(DELAY_BETWEEN_REQUESTS + random.uniform(-DELAY_JITTER, DELAY_JITTER))
+
+
+def geocode_candidates(query: str) -> List[Tuple[float, float, str]]:
+    """Up to 5 Nominatim candidates for a query. Always rate-limited, success or not."""
+    url = "https://nominatim.openstreetmap.org/search?" + urlencode(
+        {"q": query, "format": "json", "limit": 5, "countrycodes": COUNTRY_CODES})
     try:
-        req = Request(url, headers={'User-Agent': USER_AGENT})
-        response = urlopen(req, timeout=10)
-        data = json.loads(response.read().decode())
-        
-        if data and len(data) > 0:
-            lat = float(data[0]['lat'])
-            lon = float(data[0]['lon'])
-            return (lat, lon)
-        
-        return None
-    
+        resp = urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=15)
+        data = json.loads(resp.read().decode())
+        return [(float(d["lat"]), float(d["lon"]), d.get("display_name", "")) for d in data]
     except URLError as e:
         print(f"   ⚠️  Network error contacting Nominatim: {e}")
-        return None
     except TimeoutError as e:
         print(f"   ⚠️  Nominatim request timed out: {e}")
-        return None
     except (json.JSONDecodeError, KeyError, ValueError) as e:
         print(f"   ⚠️  Unexpected Nominatim response format: {e}")
-        return None
-    except Exception as e:
-        print(f"   ⚠️  Geocoding error (unexpected): {e}")
-        return None
+    finally:
+        _sleep()
+    return []
 
 
-def geocode_port(port: dict) -> Optional[Tuple[float, float]]:
-    """
-    Try multiple queries to geocode a port.
-    Returns (latitude, longitude) or None.
-    """
-    queries = build_search_query(port['name'], port['zone'])
-    
-    for i, query in enumerate(queries):
-        if i > 0:
-            # Only show trying message for fallback attempts
-            print(f"   🔄 Trying alternate query: \"{query}\"")
-        
-        coords = geocode_location(query)
-        
-        if coords:
-            return coords
-
-        # Rate limiting with jitter to stay within Nominatim ToS
-        time.sleep(DELAY_BETWEEN_REQUESTS + random.uniform(-DELAY_JITTER, DELAY_JITTER))
-    
+def geocode_port(zone: str, name: str, log) -> Optional[Tuple[float, float, str]]:
+    """First candidate, across all queries, that is plausible for the port's zone."""
+    for query in build_search_query(name, zone):
+        for lat, lon, label in geocode_candidates(query):
+            ok, dist = coordinates.plausible_for_zone(zone, lat, lon)
+            if ok:
+                return lat, lon, f"{query} -> {label} ({dist:.0f} km from zone centre)"
+            log.write(f"   rejected: {query} -> {label} ({dist:.0f} km from zone centre)\n")
     return None
 
 
-def load_existing_coordinates() -> Dict[str, dict]:
-    """
-    Load existing PORT_COORDINATES from scraper.py.
-    Returns empty dict if not found or file doesn't exist.
-    """
+def load_ports_from_db(db_path: str = "port_status.db") -> List[Tuple[str, str]]:
+    conn = sqlite3.connect(db_path)
     try:
-        with open('scraper.py', 'r') as f:
-            content = f.read()
-        
-        # Find PORT_COORDINATES dictionary
-        pattern = r'PORT_COORDINATES\s*=\s*\{([^}]+)\}'
-        match = re.search(pattern, content, re.DOTALL)
-        
-        if not match:
-            return {}
-        
-        # Parse the dictionary manually (safer than eval)
-        coords_text = match.group(1)
-        coordinates = {}
-        
-        # Match each line like: "PORT NAME": {"lat": 25.7617, "lon": -80.1918}
-        line_pattern = r'"([^"]+)":\s*\{\s*"lat":\s*([-\d.]+),\s*"lon":\s*([-\d.]+)'
-        
-        for match in re.finditer(line_pattern, coords_text):
-            port_name = match.group(1)
-            lat = float(match.group(2))
-            lon = float(match.group(3))
-            coordinates[port_name] = {"lat": lat, "lon": lon}
-        
-        return coordinates
-    
-    except FileNotFoundError:
-        return {}
-    except Exception as e:
-        print(f"⚠️  Warning: Could not load existing coordinates: {e}")
-        return {}
-
-
-def geocode_all_ports(ports: list, dry_run: bool = False, existing_coords: Dict = None) -> Dict[str, dict]:
-    """
-    Geocode all ports and return a dictionary ready for PORT_COORDINATES.
-    
-    Args:
-        ports: List of port dictionaries
-        dry_run: If True, don't modify files
-        existing_coords: Existing coordinates to preserve (for merge mode)
-    
-    Returns:
-        Dict like: {"PORT NAME": {"lat": 25.7617, "lon": -80.1918}}
-    """
-    print()
-    print("=" * 70)
-    print("🌍 STARTING AUTOMATED GEOCODING")
-    print("=" * 70)
-    print()
-    
-    if dry_run:
-        print("🔍 DRY RUN MODE - Will not modify any files")
-        print()
-    
-    if existing_coords:
-        print(f"🔄 MERGE MODE - Preserving {len(existing_coords)} existing coordinates")
-        print()
-    
-    coordinates = existing_coords.copy() if existing_coords else {}
-    successful = 0
-    failed = []
-    skipped = 0
-    
-    # Create log file
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    log_filename = f"geocoding_log_{timestamp}.txt"
-    log_file = open(log_filename, 'w')
-    
-    log_file.write("=" * 70 + "\n")
-    log_file.write("USCG PORT GEOCODING LOG\n")
-    log_file.write(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
-    log_file.write("=" * 70 + "\n\n")
-    
-    total = len(ports)
-    
-    for idx, port in enumerate(ports, 1):
-        port_name = port['name']
-        zone_name = port['zone']
-        
-        # Skip if already have coordinates (merge mode)
-        if port_name in coordinates:
-            if existing_coords and port_name in existing_coords:
-                skipped += 1
-                continue
-        
-        print(f"[{idx}/{total}] 🔍 Geocoding: {port_name} ({zone_name})")
-        log_file.write(f"[{idx}/{total}] Port: {port_name} (Zone: {zone_name})\n")
-        
-        coords = geocode_port(port)
-        
-        if coords:
-            lat, lon = coords
-            coordinates[port_name] = {"lat": lat, "lon": lon}
-            print(f"   ✅ Found: {lat:.4f}, {lon:.4f}")
-            log_file.write(f"   ✅ SUCCESS: {lat:.6f}, {lon:.6f}\n")
-            successful += 1
-        else:
-            print(f"   ❌ Could not find coordinates")
-            log_file.write(f"   ❌ FAILED: No coordinates found\n")
-            failed.append({
-                'name': port_name,
-                'zone': zone_name
-            })
-            
-            # Add placeholder coordinates in the MIDDLE OF THE OCEAN
-            # This makes failed geocodes obvious on the map
-            coordinates[port_name] = {
-                "lat": 0.0,
-                "lon": 0.0,
-                "needs_manual_fix": True
-            }
-        
-        log_file.write("\n")
-        print()
-    
-    # Write summary to log
-    log_file.write("\n" + "=" * 70 + "\n")
-    log_file.write("SUMMARY\n")
-    log_file.write("=" * 70 + "\n")
-    log_file.write(f"Total ports: {total}\n")
-    log_file.write(f"Successful: {successful}\n")
-    log_file.write(f"Failed: {len(failed)}\n")
-    if existing_coords:
-        log_file.write(f"Skipped (already had coords): {skipped}\n")
-    log_file.write("\n")
-    
-    if failed:
-        log_file.write("=" * 70 + "\n")
-        log_file.write("PORTS NEEDING MANUAL COORDINATES\n")
-        log_file.write("=" * 70 + "\n\n")
-        log_file.write("Copy these into scraper.py and add real coordinates:\n\n")
-        for item in failed:
-            log_file.write(f'    "{item["name"]}": {{"lat": 0.0, "lon": 0.0}},  # FIXME: {item["zone"]}\n')
-        log_file.write("\n")
-        log_file.write("💡 These ports will show at 0°N, 0°E (middle of Atlantic Ocean)\n")
-        log_file.write("   Look for dots off the coast of Africa to find them!\n")
-    
-    log_file.close()
-    
-    print("=" * 70)
-    print("📊 GEOCODING SUMMARY")
-    print("=" * 70)
-    print(f"✅ Successful: {successful}/{total}")
-    print(f"❌ Failed: {len(failed)}/{total}")
-    if existing_coords:
-        print(f"⏭️  Skipped (already geocoded): {skipped}/{total}")
-    print()
-    print(f"📄 Full log saved to: {log_filename}")
-    
-    if failed:
-        print()
-        print("⚠️  Ports that need manual coordinates (showing first 15):")
-        for item in failed[:15]:
-            print(f"   - {item['name']} ({item['zone']})")
-        if len(failed) > 15:
-            print(f"   ... and {len(failed) - 15} more (see {log_filename})")
-        print()
-        print("🌍 Failed ports will appear at 0°N, 0°E on your map")
-        print("   (In the Atlantic Ocean off the coast of Africa)")
-        print("   This makes them easy to spot and fix!")
-    
-    print()
-    
-    return coordinates
-
-
-def update_scraper_file(coordinates: Dict[str, dict], dry_run: bool = False):
-    """
-    Update scraper.py with the new PORT_COORDINATES dictionary.
-    """
-    if dry_run:
-        print("=" * 70)
-        print("📝 PREVIEW: Here's what would be added to scraper.py:")
-        print("=" * 70)
-        print()
-        print("PORT_COORDINATES = {")
-        for port_name in sorted(list(coordinates.keys())[:10]):  # Show first 10
-            coord = coordinates[port_name]
-            print(f'    "{port_name}": {{"lat": {coord["lat"]:.4f}, "lon": {coord["lon"]:.4f}}},')
-        if len(coordinates) > 10:
-            print(f"    # ... and {len(coordinates) - 10} more ports")
-        print("}")
-        print()
-        print("💡 Run without --dry-run to actually update scraper.py")
-        return
-    
-    print("=" * 70)
-    print("📝 UPDATING scraper.py")
-    print("=" * 70)
-    
-    try:
-        with open('scraper.py', 'r') as f:
-            content = f.read()
-    except FileNotFoundError:
-        print("❌ Error: scraper.py not found!")
-        print("   Make sure you're running this from your project root folder.")
-        return
-    
-    # Build the new PORT_COORDINATES dictionary
-    coord_lines = ["PORT_COORDINATES = {"]
-    for port_name in sorted(coordinates.keys()):
-        coord = coordinates[port_name]
-        coord_lines.append(f'    "{port_name}": {{"lat": {coord["lat"]:.6f}, "lon": {coord["lon"]:.6f}}},')
-    coord_lines.append("}")
-    
-    new_coords_section = "\n".join(coord_lines)
-    
-    # Find and replace the PORT_COORDINATES dictionary
-    pattern = r'PORT_COORDINATES\s*=\s*\{[^}]*\}'
-    
-    if re.search(pattern, content):
-        # Replace existing
-        updated_content = re.sub(pattern, new_coords_section, content, flags=re.DOTALL)
-        action = "Updated"
-    else:
-        # Append to end of file
-        updated_content = content + "\n\n# Auto-generated port coordinates\n" + new_coords_section + "\n"
-        action = "Added"
-    
-    # Backup original
-    with open('scraper.py.backup', 'w') as f:
-        f.write(content)
-    print("💾 Created backup: scraper.py.backup")
-    
-    # Write updated file
-    with open('scraper.py', 'w') as f:
-        f.write(updated_content)
-    
-    print(f"✅ {action} PORT_COORDINATES in scraper.py")
-    print(f"📊 Added {len(coordinates)} port coordinates")
-    print()
-    print("🔄 Next steps:")
-    print("   1. Review the changes in scraper.py")
-    print("   2. Run: python3 update_ports.py")
-    print("   3. Check your map to see the updated positions!")
-    print()
+        return conn.execute("""SELECT z.zone_name, s.port_name FROM sub_ports s
+                               JOIN cotp_zones z USING(zone_id) ORDER BY 1, 2""").fetchall()
+    finally:
+        conn.close()
 
 
 def main():
     import argparse
-    
-    parser = argparse.ArgumentParser(
-        description="Automatically geocode all ports and update scraper.py"
-    )
-    parser.add_argument(
-        '--dry-run',
-        action='store_true',
-        help='Preview results without modifying files'
-    )
-    parser.add_argument(
-        '--merge',
-        action='store_true',
-        help='Only geocode missing ports, keep existing coordinates'
-    )
-    
+    parser = argparse.ArgumentParser(description="Geocode ports into data/port_coordinates.json")
+    parser.add_argument("--dry-run", action="store_true", help="Preview results without writing")
+    parser.add_argument("--refresh", action="store_true",
+                        help="Also re-geocode untrusted (nominatim/seed) entries")
+    parser.add_argument("--limit", type=int, default=0, help="Stop after N ports (0 = no limit)")
     args = parser.parse_args()
-    
-    print("=" * 70)
-    print("🤖 AUTOMATED PORT GEOCODING")
-    print("=" * 70)
-    print()
-    print("This script will:")
-    print("  1. Load all ports from your ports.geojson")
-    print("  2. Use OpenStreetMap to find real coordinates")
-    print("  3. Update your scraper.py with the results")
-    print("  4. Create a detailed log file")
-    print()
-    
-    if args.merge:
-        print("🔄 MERGE MODE: Will preserve existing coordinates")
-        print()
-    
-    print("⏱️  This will take a while (1+ second per port for rate limiting)")
-    print("☕ Go grab a coffee - this might take 10-15 minutes!")
-    print()
-    
-    if not args.dry_run:
-        response = input("Ready to start? (yes/no): ")
-        if response.lower() not in ['yes', 'y']:
-            print("Cancelled.")
-            return
-    
-    # Load existing coordinates if in merge mode
-    existing_coords = None
-    if args.merge:
-        existing_coords = load_existing_coordinates()
-        if existing_coords:
-            print(f"✅ Loaded {len(existing_coords)} existing coordinates from scraper.py")
-            print()
-        else:
-            print("⚠️  No existing coordinates found in scraper.py")
-            print("   Running in normal mode instead")
-            print()
-    
-    # Load ports
-    ports = load_ports_from_geojson()
-    if not ports:
-        return
-    
-    # Geocode all ports
-    coordinates = geocode_all_ports(ports, dry_run=args.dry_run, existing_coords=existing_coords)
-    
-    # Update scraper.py
-    if coordinates:
-        update_scraper_file(coordinates, dry_run=args.dry_run)
-    else:
-        print("❌ No coordinates found - nothing to update")
+
+    store = coordinates.load()
+    todo = []
+    for zone, name in load_ports_from_db():
+        entry = store.get(coordinates.make_key(zone, name))
+        if entry is None or (args.refresh and entry.get("source") not in coordinates.TRUSTED_SOURCES):
+            todo.append((zone, name))
+    if args.limit:
+        todo = todo[:args.limit]
+    print(f"🌍 {len(todo)} port(s) to geocode (≈{len(todo) * 4 * DELAY_BETWEEN_REQUESTS / 60:.0f} min worst case)")
+
+    log_name = f"geocoding_log_{datetime.now():%Y%m%d_%H%M%S}.txt"
+    found, failed = 0, []
+    with open(log_name, "w", encoding="utf-8") as log:
+        for i, (zone, name) in enumerate(todo, 1):
+            print(f"[{i}/{len(todo)}] {name} ({zone})")
+            log.write(f"[{i}] {zone} | {name}\n")
+            res = geocode_port(zone, name, log)
+            if res:
+                lat, lon, why = res
+                print(f"   ✅ {lat:.4f}, {lon:.4f}")
+                log.write(f"   accepted: {why}\n")
+                if not args.dry_run:
+                    store[coordinates.make_key(zone, name)] = {
+                        "lat": round(lat, 6), "lon": round(lon, 6), "source": "nominatim"}
+                    coordinates.save(store)     # save as we go: safe to interrupt
+                found += 1
+            else:
+                print("   ❌ no plausible match")
+                failed.append((zone, name))
+        log.write(f"\nFound {found}, failed {len(failed)}\n")
+        for zone, name in failed:
+            log.write(f"   NEEDS MANUAL FIX: {zone} | {name}\n")
+
+    print(f"\n✅ Found {found}/{len(todo)}  ❌ {len(failed)} need manual coordinates (see {log_name})")
+    print("   Next: python3 generate_fix_checklist.py  or  python3 export_to_kml.py (Google Earth workflow)")
 
 
 if __name__ == "__main__":

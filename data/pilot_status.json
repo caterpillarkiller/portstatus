@@ -1,0 +1,17 @@
+{
+ "_readme": "Pilot-association suspensions/restrictions. See sources/pilot_status.py for the format. Times MUST include a UTC offset, e.g. 2026-12-05T23:00:00-05:00. Set 'end' when traffic resumes; an open-ended report is ignored after 24 h.",
+ "_example": {
+  "zone": "CHARLESTON",
+  "port": null,
+  "status": "SUSPENDED",
+  "reason": "Dense fog",
+  "details": "Large-vessel traffic suspended; resumption outbound first, then inbound",
+  "start": "2026-12-05T23:00:00-05:00",
+  "end": "2026-12-06T11:00:00-05:00",
+  "source": "Charleston Branch Pilots dispatch (843) 577-6695",
+  "source_url": "",
+  "reported_by": "",
+  "reported_at": ""
+ },
+ "reports": []
+}

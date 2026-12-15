@@ -15,8 +15,8 @@
             resultDiv.innerHTML = '<p style="color: red;">❌ CONFIG is not defined! Check config.js</p>';
         } else if (!CONFIG.mapboxToken) {
             resultDiv.innerHTML = '<p style="color: orange;">⚠️ CONFIG exists but mapboxToken is missing!</p>';
-        } else if (CONFIG.mapboxToken === 'YOUR_MAPBOX_TOKEN_HERE') {
-            resultDiv.innerHTML = '<p style="color: orange;">⚠️ You need to replace YOUR_MAPBOX_TOKEN_HERE with your actual token!</p>';
+        } else if (CONFIG.mapboxToken === 'pk.YOUR_MAPBOX_PUBLIC_TOKEN') {
+            resultDiv.innerHTML = '<p style="color: orange;">⚠️ You need to replace pk.YOUR_MAPBOX_PUBLIC_TOKEN with your actual token!</p>';
         } else {
             resultDiv.innerHTML = '<p style="color: green;">✅ CONFIG is working! Token starts with: ' + CONFIG.mapboxToken.substring(0, 15) + '...</p>';
         }

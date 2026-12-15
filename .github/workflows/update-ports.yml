@@ -2,8 +2,8 @@ name: Update Port Status
 
 on:
   schedule:
-    # Run every hour at minute 0
-    - cron: '0 * * * *'
+    # Every hour at minute 7 (top-of-hour cron slots are the most delayed on GitHub)
+    - cron: '7 * * * *'
   workflow_dispatch:  # Allow manual trigger
   push:
     branches:
@@ -12,39 +12,58 @@ on:
       - 'scraper.py'
       - 'database.py'
       - 'update_ports.py'
+      - 'coordinates.py'
+      - 'sources/**'
+      - 'data/**'
 
 permissions:
   contents: write  # Allows pushing commits back to the repo
 
+# Never run two updates at once (they would both commit the DB)
+concurrency:
+  group: update-ports
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
-    
+    timeout-minutes: 20
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-      
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      
+          cache: 'pip'
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      
-      - name: Create api directory if needed
-        run: mkdir -p api
-      
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+
       - name: Run port status update
         run: python update_ports.py
-      
+
       - name: Commit and push if changed
         run: |
-          git config --global user.name 'Port Status Bot'
-          git config --global user.email '[email protected]'
-          git add api/ports.geojson port_status.db
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update port statuses - $(date -u +'%Y-%m-%d %H:%M:%S UTC')" && git push)
+          git config user.name 'Port Status Bot'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add api/ports.geojson port_status.db data/nws_marine_zones.json
+          if git diff --staged --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "Auto-update port statuses - $(date -u +'%Y-%m-%d %H:%M UTC')"
+          # Someone may have pushed while we were scraping
+          git pull --rebase -X theirs origin main
+          git push
+
+# NOTE: pushes made with GITHUB_TOKEN do not trigger other workflows' `push`
+# events. deploy.yml therefore listens for this workflow finishing
+# (`workflow_run`) so the published map actually gets the new data.

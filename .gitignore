@@ -17,3 +17,14 @@ node_modules/
 # Editor directories
 .vscode/
 .idea/config-template.html
+
+# Local / generated artefacts
+test_port_status.db
+api/ports.test.geojson
+*.backup
+*.tmp
+__pycache__/
+geocoding_log_*.txt
+port_history_*.csv
+port_summary_*.csv
+port_changes_*.csv
