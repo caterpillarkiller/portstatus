@@ -1,16 +1,16 @@
 {
  "type": "FeatureCollection",
  "metadata": {
-  "generated_at": "2026-12-18T05:05:11Z",
+  "generated_at": "2026-12-18T11:13:34Z",
   "navcen": {
    "last_success": "2026-02-09T18:57:36Z",
-   "last_attempt": "2026-12-18T05:05:11Z",
+   "last_attempt": "2026-12-18T11:13:33Z",
    "ok": false,
    "error": "HTTP 403 Forbidden (NAVCEN is blocking this client)"
   },
   "nws": {
    "ok": true,
-   "ports_with_alerts": 20
+   "ports_with_alerts": 13
   },
   "pilot_reports_active": 0,
   "approx_locations": 189
@@ -4037,9 +4037,7 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "BANGOR",
@@ -4079,9 +4077,7 @@
       "port_condition": null,
       "comments": "Minor debris floating in area; No MTS impacts.",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "FERNDALE",
@@ -4097,9 +4093,7 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "OLYMPIA",
@@ -4107,9 +4101,7 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "PORT ANGELES",
@@ -4135,9 +4127,7 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "SEATTLE",
@@ -4145,9 +4135,7 @@
       "port_condition": null,
       "comments": "Minor debris floating in area; No MTS impacts.",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "TACOMA",
@@ -4155,9 +4143,7 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      }
     ]
    }
@@ -5044,8 +5030,8 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Gale",
        "Freezing spray",
+       "Gale",
        "Gale"
       ]
      },
@@ -5154,8 +5140,8 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Gale",
        "Freezing spray",
+       "Gale",
        "Gale"
       ]
      },
@@ -5308,8 +5294,8 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Gale",
        "Freezing spray",
+       "Gale",
        "Gale"
       ]
      },
@@ -15265,18 +15251,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 17 at 8:34PM PST until December 18 at 12:00AM PST by NWS Seattle WA",
-      "onset": "2026-12-17T20:34:00-08:00",
-      "ends": "2026-12-18T00:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz133",
-      "zone": "PZZ133",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.593c9d23906a0fd9f6dceadb7b3f01c1c7447bfb.003.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -15411,18 +15386,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 17 at 8:34PM PST until December 18 at 12:00AM PST by NWS Seattle WA",
-      "onset": "2026-12-17T20:34:00-08:00",
-      "ends": "2026-12-18T00:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz135",
-      "zone": "PZZ135",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.593c9d23906a0fd9f6dceadb7b3f01c1c7447bfb.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -15476,18 +15440,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 17 at 8:34PM PST until December 18 at 12:00AM PST by NWS Seattle WA",
-      "onset": "2026-12-17T20:34:00-08:00",
-      "ends": "2026-12-18T00:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz133",
-      "zone": "PZZ133",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.593c9d23906a0fd9f6dceadb7b3f01c1c7447bfb.003.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -15514,18 +15467,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 17 at 8:34PM PST until December 18 at 12:00AM PST by NWS Seattle WA",
-      "onset": "2026-12-17T20:34:00-08:00",
-      "ends": "2026-12-18T00:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz135",
-      "zone": "PZZ135",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.593c9d23906a0fd9f6dceadb7b3f01c1c7447bfb.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -15556,12 +15498,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 17 at 8:34PM PST until December 18 at 10:00AM PST by NWS Seattle WA",
-      "onset": "2026-12-17T22:00:00-08:00",
+      "headline": "Gale Warning issued December 18 at 2:43AM PST until December 18 at 10:00AM PST by NWS Seattle WA",
+      "onset": "2026-12-18T02:43:00-08:00",
       "ends": "2026-12-18T10:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz131",
       "zone": "PZZ131",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.593c9d23906a0fd9f6dceadb7b3f01c1c7447bfb.006.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c27fee22af83b2025fb37cda0ef6dcda7160184c.002.1"
      }
     ]
    }
@@ -15617,18 +15559,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 17 at 8:34PM PST until December 18 at 12:00AM PST by NWS Seattle WA",
-      "onset": "2026-12-17T20:34:00-08:00",
-      "ends": "2026-12-18T00:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz134",
-      "zone": "PZZ134",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.593c9d23906a0fd9f6dceadb7b3f01c1c7447bfb.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -15655,18 +15586,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 17 at 8:34PM PST until December 18 at 12:00AM PST by NWS Seattle WA",
-      "onset": "2026-12-17T20:34:00-08:00",
-      "ends": "2026-12-18T00:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz135",
-      "zone": "PZZ135",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.593c9d23906a0fd9f6dceadb7b3f01c1c7447bfb.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -15693,18 +15613,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 17 at 8:34PM PST until December 18 at 12:00AM PST by NWS Seattle WA",
-      "onset": "2026-12-17T20:34:00-08:00",
-      "ends": "2026-12-18T00:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz135",
-      "zone": "PZZ135",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.593c9d23906a0fd9f6dceadb7b3f01c1c7447bfb.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -18220,16 +18129,6 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 17 at 2:04PM AKST until December 18 at 5:00PM AKST by NWS Anchorage AK",
-      "onset": "2026-12-17T14:00:00-09:00",
-      "ends": "2026-12-18T17:00:00-09:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
-      "zone": "PKZ762",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91af3b76def8e634a3d51f4d497149fcb8c79252.033.1"
-     },
-     {
       "event": "Heavy Freezing Spray Warning",
       "label": "Freezing spray",
       "headline": "Heavy Freezing Spray Warning issued December 17 at 2:04PM AKST until December 18 at 5:00AM AKST by NWS Anchorage AK",
@@ -18238,6 +18137,16 @@
       "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
       "zone": "PKZ762",
       "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91af3b76def8e634a3d51f4d497149fcb8c79252.033.2"
+     },
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 17 at 2:04PM AKST until December 18 at 5:00PM AKST by NWS Anchorage AK",
+      "onset": "2026-12-17T14:00:00-09:00",
+      "ends": "2026-12-18T17:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
+      "zone": "PKZ762",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91af3b76def8e634a3d51f4d497149fcb8c79252.033.1"
      },
      {
       "event": "Gale Warning",
@@ -18648,16 +18557,6 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 17 at 2:04PM AKST until December 18 at 5:00PM AKST by NWS Anchorage AK",
-      "onset": "2026-12-17T14:00:00-09:00",
-      "ends": "2026-12-18T17:00:00-09:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
-      "zone": "PKZ762",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91af3b76def8e634a3d51f4d497149fcb8c79252.033.1"
-     },
-     {
       "event": "Heavy Freezing Spray Warning",
       "label": "Freezing spray",
       "headline": "Heavy Freezing Spray Warning issued December 17 at 2:04PM AKST until December 18 at 5:00AM AKST by NWS Anchorage AK",
@@ -18666,6 +18565,16 @@
       "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
       "zone": "PKZ762",
       "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91af3b76def8e634a3d51f4d497149fcb8c79252.033.2"
+     },
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 17 at 2:04PM AKST until December 18 at 5:00PM AKST by NWS Anchorage AK",
+      "onset": "2026-12-17T14:00:00-09:00",
+      "ends": "2026-12-18T17:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
+      "zone": "PKZ762",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91af3b76def8e634a3d51f4d497149fcb8c79252.033.1"
      },
      {
       "event": "Gale Warning",
@@ -19207,16 +19116,6 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 17 at 2:04PM AKST until December 18 at 5:00PM AKST by NWS Anchorage AK",
-      "onset": "2026-12-17T14:00:00-09:00",
-      "ends": "2026-12-18T17:00:00-09:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
-      "zone": "PKZ762",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91af3b76def8e634a3d51f4d497149fcb8c79252.033.1"
-     },
-     {
       "event": "Heavy Freezing Spray Warning",
       "label": "Freezing spray",
       "headline": "Heavy Freezing Spray Warning issued December 17 at 2:04PM AKST until December 18 at 5:00AM AKST by NWS Anchorage AK",
@@ -19225,6 +19124,16 @@
       "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
       "zone": "PKZ762",
       "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91af3b76def8e634a3d51f4d497149fcb8c79252.033.2"
+     },
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 17 at 2:04PM AKST until December 18 at 5:00PM AKST by NWS Anchorage AK",
+      "onset": "2026-12-17T14:00:00-09:00",
+      "ends": "2026-12-18T17:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
+      "zone": "PKZ762",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.91af3b76def8e634a3d51f4d497149fcb8c79252.033.1"
      },
      {
       "event": "Gale Warning",
