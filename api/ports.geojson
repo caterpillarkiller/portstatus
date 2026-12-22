@@ -1,16 +1,16 @@
 {
  "type": "FeatureCollection",
  "metadata": {
-  "generated_at": "2026-12-22T16:39:48Z",
+  "generated_at": "2026-12-22T21:52:58Z",
   "navcen": {
    "last_success": "2026-02-09T18:57:36Z",
-   "last_attempt": "2026-12-22T16:39:48Z",
+   "last_attempt": "2026-12-22T21:52:58Z",
    "ok": false,
    "error": "HTTP 403 Forbidden (NAVCEN is blocking this client)"
   },
   "nws": {
    "ok": true,
-   "ports_with_alerts": 34
+   "ports_with_alerts": 54
   },
   "pilot_reports_active": 0,
   "approx_locations": 189
@@ -517,7 +517,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Gale"
+    ],
     "sub_ports": [
      {
       "name": "ASHLAND, WI",
@@ -533,7 +535,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "DULUTH, MN",
@@ -541,7 +545,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "GRAND MARAIS, MN",
@@ -549,7 +555,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "HOUGHTON/HANCOCK, MI",
@@ -581,7 +589,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "SUPERIOR, WI",
@@ -589,7 +599,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "TACONITE HARBOR, MN",
@@ -597,7 +609,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "TWO HARBORS, MN",
@@ -605,7 +619,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      }
     ]
    }
@@ -1005,7 +1021,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Special marine warning"
+    ],
     "sub_ports": [
      {
       "name": "AMELIA",
@@ -1149,7 +1167,9 @@
       "port_condition": null,
       "comments": "MSIB 048-24",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Special marine warning"
+      ]
      },
      {
       "name": "PORT OF NEW IBERIA",
@@ -1211,9 +1231,7 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [
-     "Dense fog"
-    ],
+    "weather_alerts": [],
     "sub_ports": [
      {
       "name": "FREEPORT",
@@ -1245,9 +1263,7 @@
       "port_condition": null,
       "comments": "SEE MSIB 31-24",
       "pilot": null,
-      "alerts": [
-       "Dense fog"
-      ]
+      "alerts": []
      }
     ]
    }
@@ -1331,9 +1347,7 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [
-     "Special marine warning"
-    ],
+    "weather_alerts": [],
     "sub_ports": [
      {
       "name": "KEY WEST",
@@ -1341,9 +1355,7 @@
       "port_condition": null,
       "comments": "PORTCON IV",
       "pilot": null,
-      "alerts": [
-       "Special marine warning"
-      ]
+      "alerts": []
      }
     ]
    }
@@ -1373,7 +1385,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Gale"
+    ],
     "sub_ports": [
      {
       "name": "BURNS HARBOR, IN",
@@ -1381,7 +1395,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "CALUMET, IL",
@@ -1405,7 +1421,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "FRANKFORT, MI",
@@ -1413,7 +1431,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "GARY, IN",
@@ -1421,7 +1441,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "GLADSTONE, MI",
@@ -1429,7 +1451,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "GRAND HAVEN, MI",
@@ -1437,7 +1461,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "GREEN BAY, WI",
@@ -1445,7 +1471,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "HOLLAND, MI",
@@ -1453,7 +1481,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "INDIANA HARBOR, IN",
@@ -1461,7 +1491,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "LUDINGTON, MI",
@@ -1469,7 +1501,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "MANISTEE, MI",
@@ -1485,7 +1519,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "MARINETTE, WI",
@@ -1509,7 +1545,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "MUSKEGON, MI",
@@ -1517,7 +1555,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "ST. JOSEPH, MI",
@@ -1533,7 +1573,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "WAUKEGAN, IL",
@@ -1541,7 +1583,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      }
     ]
    }
@@ -1755,9 +1799,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "CITY OF LONG BEACH",
@@ -1773,9 +1815,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "EL SEGUNDO",
@@ -1783,9 +1823,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "ELLWOOD",
@@ -1809,9 +1847,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "MORRO BAY",
@@ -1835,9 +1871,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "PORT OF HUENEME",
@@ -1845,9 +1879,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "PORT OF LONG BEACH",
@@ -1855,9 +1887,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "PORT OF LOS ANGELES",
@@ -1865,9 +1895,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "PORT SAN LUIS",
@@ -1883,9 +1911,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "SANTA BARBARA",
@@ -1893,9 +1919,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "SANTA CRUZ ISLAND",
@@ -1903,9 +1927,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "SANTA ROSA ISLAND",
@@ -1923,9 +1945,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      }
     ]
    }
@@ -2563,7 +2583,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Gale"
+    ],
     "sub_ports": [
      {
       "name": "AICW - BEAUFORT TO CAPE FEAR",
@@ -2603,7 +2625,9 @@
       "port_condition": null,
       "comments": "Navigate with caution as shoaling and shifting channel bottoms occur frequently.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "CAROLINA BEACH INLET",
@@ -2619,7 +2643,9 @@
       "port_condition": null,
       "comments": "Navigate with caution as shoaling and shifting channel bottoms occur frequently.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "LOCKWOODS FOLLY INLET",
@@ -2643,7 +2669,9 @@
       "port_condition": null,
       "comments": "Navigate with caution as shoaling and shifting channel bottoms occur frequently.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "NEW TOPSAIL INLET",
@@ -2659,7 +2687,9 @@
       "port_condition": null,
       "comments": "Navigate with caution as shoaling and shifting channel bottoms occur frequently.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "OREGON INLET",
@@ -2667,7 +2697,9 @@
       "port_condition": null,
       "comments": "Navigate with caution as shoaling and shifting channel bottoms occur frequently.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "PORT OF MOREHEAD CITY",
@@ -2675,7 +2707,9 @@
       "port_condition": null,
       "comments": "Navigate with caution as shoaling and shifting channel bottoms occur frequently.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "PORT OF WILMINGTON",
@@ -2721,7 +2755,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Gale"
+    ],
     "sub_ports": [
      {
       "name": "Lake Michigan-Grays Reef Passage",
@@ -2801,7 +2837,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      }
     ]
    }
@@ -4032,8 +4070,8 @@
       "comments": "OPEN with NO restrictions",
       "pilot": null,
       "alerts": [
-       "Storm",
        "Gale",
+       "Storm",
        "Storm",
        "Gale"
       ]
@@ -4090,7 +4128,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Gale"
+    ],
     "sub_ports": [
      {
       "name": "ANACORTES",
@@ -4098,7 +4138,9 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "BANGOR",
@@ -4154,7 +4196,9 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "OLYMPIA",
@@ -4170,7 +4214,9 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "PORT HADLOCK (INDIAN ISLAND)",
@@ -4186,7 +4232,9 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "SEATTLE",
@@ -6414,7 +6462,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:07PM CST until December 25 at 4:00PM CST by NWS Duluth MN",
+      "onset": "2026-12-23T16:00:00-06:00",
+      "ends": "2026-12-25T16:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lsz145",
+      "zone": "LSZ145",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.47a15255a0141e48f5c9734ec8390f00237c7e2d.001.3"
+     }
+    ]
    }
   },
   {
@@ -6441,7 +6500,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:07PM CST until December 24 at 10:00PM CST by NWS Duluth MN",
+      "onset": "2026-12-23T16:00:00-06:00",
+      "ends": "2026-12-24T22:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lsz144",
+      "zone": "LSZ144",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.47a15255a0141e48f5c9734ec8390f00237c7e2d.004.3"
+     }
+    ]
    }
   },
   {
@@ -6468,7 +6538,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:07PM CST until December 24 at 10:00PM CST by NWS Duluth MN",
+      "onset": "2026-12-23T16:00:00-06:00",
+      "ends": "2026-12-24T22:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lsz140",
+      "zone": "LSZ140",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.47a15255a0141e48f5c9734ec8390f00237c7e2d.002.3"
+     }
+    ]
    }
   },
   {
@@ -6576,7 +6657,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:07PM CST until December 24 at 10:00PM CST by NWS Duluth MN",
+      "onset": "2026-12-23T16:00:00-06:00",
+      "ends": "2026-12-24T22:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lsz142",
+      "zone": "LSZ142",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.47a15255a0141e48f5c9734ec8390f00237c7e2d.003.3"
+     }
+    ]
    }
   },
   {
@@ -6603,7 +6695,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:07PM CST until December 25 at 4:00PM CST by NWS Duluth MN",
+      "onset": "2026-12-23T16:00:00-06:00",
+      "ends": "2026-12-25T16:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lsz121",
+      "zone": "LSZ121",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.47a15255a0141e48f5c9734ec8390f00237c7e2d.001.3"
+     }
+    ]
    }
   },
   {
@@ -6630,7 +6733,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:07PM CST until December 24 at 10:00PM CST by NWS Duluth MN",
+      "onset": "2026-12-23T16:00:00-06:00",
+      "ends": "2026-12-24T22:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lsz141",
+      "zone": "LSZ141",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.47a15255a0141e48f5c9734ec8390f00237c7e2d.003.3"
+     }
+    ]
    }
   },
   {
@@ -6657,7 +6771,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:07PM CST until December 24 at 10:00PM CST by NWS Duluth MN",
+      "onset": "2026-12-23T16:00:00-06:00",
+      "ends": "2026-12-24T22:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lsz143",
+      "zone": "LSZ143",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.47a15255a0141e48f5c9734ec8390f00237c7e2d.003.3"
+     }
+    ]
    }
   },
   {
@@ -8088,7 +8213,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Special Marine Warning",
+      "label": "Special marine warning",
+      "headline": "Special Marine Warning issued December 22 at 3:30PM CST until December 22 at 4:15PM CST by NWS New Orleans LA",
+      "onset": "2026-12-22T15:30:00-06:00",
+      "ends": "2026-12-22T16:15:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=gmz553",
+      "zone": "GMZ553",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1eaed794c089fc4b9b58d4bccb2c83e93d85e428.001.1"
+     }
+    ]
    }
   },
   {
@@ -8304,18 +8440,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Dense Fog Advisory",
-      "label": "Dense fog",
-      "headline": "Dense Fog Advisory issued December 22 at 2:13AM CST until December 22 at 11:00AM CST by NWS Houston/Galveston TX",
-      "onset": "2026-12-22T02:13:00-06:00",
-      "ends": "2026-12-22T11:00:00-06:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=gmz335",
-      "zone": "GMZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.298a64b750904955cd30ae006546fe83daaaa83f.001.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -8423,18 +8548,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Special Marine Warning",
-      "label": "Special marine warning",
-      "headline": "Special Marine Warning issued December 22 at 11:13AM EST until December 22 at 11:45AM EST by NWS Key West FL",
-      "onset": "2026-12-22T11:13:00-05:00",
-      "ends": "2026-12-22T11:45:00-05:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=gmz044",
-      "zone": "GMZ044",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c9b3208f461dfc9a67961ae4700648006adfb6fe.001.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -8461,7 +8575,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:49PM CST until December 24 at 10:00PM CST by NWS Chicago IL",
+      "onset": "2026-12-23T21:00:00-06:00",
+      "ends": "2026-12-24T22:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz744",
+      "zone": "LMZ744",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d82b692b2213dd66c02ee78866b426b36ec26ce3.002.3"
+     }
+    ]
    }
   },
   {
@@ -8542,7 +8667,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 3:33PM EST until December 25 at 1:00AM EST by NWS Marquette MI",
+      "onset": "2026-12-24T01:00:00-05:00",
+      "ends": "2026-12-25T01:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz221",
+      "zone": "LMZ221",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6f926bc5201dcfae64e3403f733a18a445ccee9f.006.2"
+     }
+    ]
    }
   },
   {
@@ -8569,7 +8705,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 1:49PM EST until December 25 at 7:00PM EST by NWS Gaylord MI",
+      "onset": "2026-12-24T01:00:00-05:00",
+      "ends": "2026-12-25T19:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz346",
+      "zone": "LMZ346",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.5a4d59c10daddab5bbbde8e4df427c6707f95311.001.2"
+     }
+    ]
    }
   },
   {
@@ -8596,7 +8743,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:49PM CST until December 24 at 10:00PM CST by NWS Chicago IL",
+      "onset": "2026-12-23T21:00:00-06:00",
+      "ends": "2026-12-24T22:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz744",
+      "zone": "LMZ744",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d82b692b2213dd66c02ee78866b426b36ec26ce3.002.3"
+     }
+    ]
    }
   },
   {
@@ -8623,7 +8781,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 3:33PM EST until December 25 at 1:00AM EST by NWS Marquette MI",
+      "onset": "2026-12-24T01:00:00-05:00",
+      "ends": "2026-12-25T01:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz221",
+      "zone": "LMZ221",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6f926bc5201dcfae64e3403f733a18a445ccee9f.006.2"
+     }
+    ]
    }
   },
   {
@@ -8650,7 +8819,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 1:59PM EST until December 25 at 7:00PM EST by NWS Grand Rapids MI",
+      "onset": "2026-12-23T13:00:00-05:00",
+      "ends": "2026-12-25T19:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz847",
+      "zone": "LMZ847",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed2214e0bde33dec8f76f55edc813b99432935d1.001.3"
+     }
+    ]
    }
   },
   {
@@ -8677,7 +8857,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:04PM CST until December 25 at 12:00AM CST by NWS Green Bay WI",
+      "onset": "2026-12-24T00:00:00-06:00",
+      "ends": "2026-12-25T00:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz522",
+      "zone": "LMZ522",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f7e295da7d44954db88d594e9c5ee74b219a79c0.001.2"
+     }
+    ]
    }
   },
   {
@@ -8704,7 +8895,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 1:59PM EST until December 25 at 7:00PM EST by NWS Grand Rapids MI",
+      "onset": "2026-12-23T13:00:00-05:00",
+      "ends": "2026-12-25T19:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz846",
+      "zone": "LMZ846",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed2214e0bde33dec8f76f55edc813b99432935d1.001.3"
+     }
+    ]
    }
   },
   {
@@ -8731,7 +8933,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:49PM CST until December 24 at 10:00PM CST by NWS Chicago IL",
+      "onset": "2026-12-23T21:00:00-06:00",
+      "ends": "2026-12-24T22:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz744",
+      "zone": "LMZ744",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d82b692b2213dd66c02ee78866b426b36ec26ce3.002.3"
+     }
+    ]
    }
   },
   {
@@ -8758,7 +8971,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 1:59PM EST until December 25 at 7:00PM EST by NWS Grand Rapids MI",
+      "onset": "2026-12-23T13:00:00-05:00",
+      "ends": "2026-12-25T19:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz849",
+      "zone": "LMZ849",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed2214e0bde33dec8f76f55edc813b99432935d1.001.3"
+     }
+    ]
    }
   },
   {
@@ -8812,7 +9036,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:04PM CST until December 25 at 12:00AM CST by NWS Green Bay WI",
+      "onset": "2026-12-24T00:00:00-06:00",
+      "ends": "2026-12-25T00:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz543",
+      "zone": "LMZ543",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f7e295da7d44954db88d594e9c5ee74b219a79c0.002.2"
+     }
+    ]
    }
   },
   {
@@ -8893,7 +9128,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 1:16PM CST until December 24 at 10:00PM CST by NWS Milwaukee/Sullivan WI",
+      "onset": "2026-12-24T00:00:00-06:00",
+      "ends": "2026-12-24T22:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz645",
+      "zone": "LMZ645",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3060e9025fc2e4c8e8a5c00a085114a72b8c2d6d.001.3"
+     }
+    ]
    }
   },
   {
@@ -8920,7 +9166,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 1:59PM EST until December 25 at 7:00PM EST by NWS Grand Rapids MI",
+      "onset": "2026-12-23T13:00:00-05:00",
+      "ends": "2026-12-25T19:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz847",
+      "zone": "LMZ847",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed2214e0bde33dec8f76f55edc813b99432935d1.001.3"
+     }
+    ]
    }
   },
   {
@@ -8974,7 +9231,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:04PM CST until December 25 at 12:00AM CST by NWS Green Bay WI",
+      "onset": "2026-12-24T00:00:00-06:00",
+      "ends": "2026-12-25T00:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz541",
+      "zone": "LMZ541",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f7e295da7d44954db88d594e9c5ee74b219a79c0.002.2"
+     }
+    ]
    }
   },
   {
@@ -9001,7 +9269,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 2:49PM CST until December 24 at 10:00PM CST by NWS Chicago IL",
+      "onset": "2026-12-23T21:00:00-06:00",
+      "ends": "2026-12-24T22:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz740",
+      "zone": "LMZ740",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d82b692b2213dd66c02ee78866b426b36ec26ce3.001.3"
+     }
+    ]
    }
   },
   {
@@ -9514,18 +9793,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 2:35AM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
-      "onset": "2026-12-22T02:35:00-08:00",
-      "ends": "2026-12-22T09:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz650",
-      "zone": "PZZ650",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c3151c6a649468780c121f46836561b74552a53b.002.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -9579,18 +9847,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 2:35AM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
-      "onset": "2026-12-22T02:35:00-08:00",
-      "ends": "2026-12-22T09:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
-      "zone": "PZZ655",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c3151c6a649468780c121f46836561b74552a53b.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -9617,18 +9874,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 2:35AM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
-      "onset": "2026-12-22T02:35:00-08:00",
-      "ends": "2026-12-22T09:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
-      "zone": "PZZ655",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c3151c6a649468780c121f46836561b74552a53b.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -9709,18 +9955,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 2:35AM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
-      "onset": "2026-12-22T02:35:00-08:00",
-      "ends": "2026-12-22T09:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
-      "zone": "PZZ655",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c3151c6a649468780c121f46836561b74552a53b.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -9801,18 +10036,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 2:35AM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
-      "onset": "2026-12-22T02:35:00-08:00",
-      "ends": "2026-12-22T09:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
-      "zone": "PZZ655",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c3151c6a649468780c121f46836561b74552a53b.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -9839,18 +10063,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 2:35AM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
-      "onset": "2026-12-22T02:35:00-08:00",
-      "ends": "2026-12-22T09:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz650",
-      "zone": "PZZ650",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c3151c6a649468780c121f46836561b74552a53b.002.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -9877,18 +10090,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 2:35AM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
-      "onset": "2026-12-22T02:35:00-08:00",
-      "ends": "2026-12-22T09:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
-      "zone": "PZZ655",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c3151c6a649468780c121f46836561b74552a53b.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -9915,18 +10117,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 2:35AM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
-      "onset": "2026-12-22T02:35:00-08:00",
-      "ends": "2026-12-22T09:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
-      "zone": "PZZ655",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c3151c6a649468780c121f46836561b74552a53b.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -9980,18 +10171,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 2:35AM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
-      "onset": "2026-12-22T02:35:00-08:00",
-      "ends": "2026-12-22T09:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
-      "zone": "PZZ655",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c3151c6a649468780c121f46836561b74552a53b.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -10018,18 +10198,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 2:35AM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
-      "onset": "2026-12-22T02:35:00-08:00",
-      "ends": "2026-12-22T09:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz650",
-      "zone": "PZZ650",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c3151c6a649468780c121f46836561b74552a53b.002.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -10056,18 +10225,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 2:35AM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
-      "onset": "2026-12-22T02:35:00-08:00",
-      "ends": "2026-12-22T09:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz650",
-      "zone": "PZZ650",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c3151c6a649468780c121f46836561b74552a53b.002.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -10098,12 +10256,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 2:35AM PST until December 22 at 6:00PM PST by NWS Los Angeles/Oxnard CA",
-      "onset": "2026-12-22T02:35:00-08:00",
+      "headline": "Gale Warning issued December 22 at 10:45AM PST until December 22 at 6:00PM PST by NWS Los Angeles/Oxnard CA",
+      "onset": "2026-12-22T10:45:00-08:00",
       "ends": "2026-12-22T18:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz673",
       "zone": "PZZ673",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c3151c6a649468780c121f46836561b74552a53b.003.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.87f2fe20ff6fb0dc1aa967c2be3695ee5b8cf9a2.001.1"
      }
     ]
    }
@@ -10132,18 +10290,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 2:35AM PST until December 22 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
-      "onset": "2026-12-22T02:35:00-08:00",
-      "ends": "2026-12-22T09:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz650",
-      "zone": "PZZ650",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c3151c6a649468780c121f46836561b74552a53b.002.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -11119,12 +11266,12 @@
      {
       "event": "Dense Fog Advisory",
       "label": "Dense fog",
-      "headline": "Dense Fog Advisory issued December 22 at 1:23AM CST until December 23 at 3:00PM CST by NWS Mobile AL",
+      "headline": "Dense Fog Advisory issued December 22 at 11:42AM CST until December 23 at 3:00PM CST by NWS Mobile AL",
       "onset": "2026-12-22T15:00:00-06:00",
       "ends": "2026-12-23T15:00:00-06:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=gmz630",
       "zone": "GMZ630",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a629481fb8445ea2b9254f44f6871aade85a327c.002.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71813d39e3718b6653dfbfb50a80fcdbaa7aaac4.004.1"
      }
     ]
    }
@@ -11720,7 +11867,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 1:40PM EST until December 24 at 4:00PM EST by NWS Newport/Morehead City NC",
+      "onset": "2026-12-23T16:00:00-05:00",
+      "ends": "2026-12-24T16:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=amz158",
+      "zone": "AMZ158",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.69ba7c34133c652654ca4a6562754044fb2b8fe1.002.2"
+     }
+    ]
    }
   },
   {
@@ -11774,7 +11932,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 1:40PM EST until December 25 at 1:00AM EST by NWS Newport/Morehead City NC",
+      "onset": "2026-12-23T16:00:00-05:00",
+      "ends": "2026-12-25T01:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=amz154",
+      "zone": "AMZ154",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.69ba7c34133c652654ca4a6562754044fb2b8fe1.003.2"
+     }
+    ]
    }
   },
   {
@@ -11855,7 +12024,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 1:40PM EST until December 24 at 4:00PM EST by NWS Newport/Morehead City NC",
+      "onset": "2026-12-23T16:00:00-05:00",
+      "ends": "2026-12-24T16:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=amz158",
+      "zone": "AMZ158",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.69ba7c34133c652654ca4a6562754044fb2b8fe1.002.2"
+     }
+    ]
    }
   },
   {
@@ -11909,7 +12089,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 1:40PM EST until December 24 at 4:00PM EST by NWS Newport/Morehead City NC",
+      "onset": "2026-12-23T16:00:00-05:00",
+      "ends": "2026-12-24T16:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=amz156",
+      "zone": "AMZ156",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.69ba7c34133c652654ca4a6562754044fb2b8fe1.002.2"
+     }
+    ]
    }
   },
   {
@@ -11936,7 +12127,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 1:40PM EST until December 24 at 4:00PM EST by NWS Newport/Morehead City NC",
+      "onset": "2026-12-23T19:00:00-05:00",
+      "ends": "2026-12-24T16:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=amz150",
+      "zone": "AMZ150",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.69ba7c34133c652654ca4a6562754044fb2b8fe1.005.2"
+     }
+    ]
    }
   },
   {
@@ -11963,7 +12165,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 1:40PM EST until December 24 at 4:00PM EST by NWS Newport/Morehead City NC",
+      "onset": "2026-12-23T16:00:00-05:00",
+      "ends": "2026-12-24T16:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=amz158",
+      "zone": "AMZ158",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.69ba7c34133c652654ca4a6562754044fb2b8fe1.002.2"
+     }
+    ]
    }
   },
   {
@@ -12287,7 +12500,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 1:16PM CST until December 24 at 10:00PM CST by NWS Milwaukee/Sullivan WI",
+      "onset": "2026-12-24T00:00:00-06:00",
+      "ends": "2026-12-24T22:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz644",
+      "zone": "LMZ644",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3060e9025fc2e4c8e8a5c00a085114a72b8c2d6d.001.3"
+     }
+    ]
    }
   },
   {
@@ -15442,24 +15666,24 @@
     "pilot_last": null,
     "weather_alerts": [
      {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 8:53AM AKST until December 22 at 6:00PM AKST by NWS Juneau AK",
+      "onset": "2026-12-22T08:53:00-09:00",
+      "ends": "2026-12-22T18:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz642",
+      "zone": "PKZ642",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.42683dd6cf8a2726600c8c79a566774b45a9f415.004.1"
+     },
+     {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 22 at 5:43AM AKST until December 23 at 6:00AM AKST by NWS Juneau AK",
+      "headline": "Storm Warning issued December 22 at 8:53AM AKST until December 23 at 6:00AM AKST by NWS Juneau AK",
       "onset": "2026-12-22T18:00:00-09:00",
       "ends": "2026-12-23T06:00:00-09:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pkz642",
       "zone": "PKZ642",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce3c7beed5c1d61f50923e90df0a16b8e35b730a.004.2"
-     },
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 22 at 5:43AM AKST until December 22 at 6:00PM AKST by NWS Juneau AK",
-      "onset": "2026-12-22T06:00:00-09:00",
-      "ends": "2026-12-22T18:00:00-09:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz642",
-      "zone": "PKZ642",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ce3c7beed5c1d61f50923e90df0a16b8e35b730a.004.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.42683dd6cf8a2726600c8c79a566774b45a9f415.004.2"
      },
      {
       "event": "Storm Warning",
@@ -15589,7 +15813,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 12:55PM PST until December 24 at 4:00AM PST by NWS Seattle WA",
+      "onset": "2026-12-23T12:00:00-08:00",
+      "ends": "2026-12-24T04:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz133",
+      "zone": "PZZ133",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3f5d3b2cc2d0f6304585be767ec57e1a46e87610.006.1"
+     }
+    ]
    }
   },
   {
@@ -15778,7 +16013,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 12:55PM PST until December 24 at 4:00AM PST by NWS Seattle WA",
+      "onset": "2026-12-23T12:00:00-08:00",
+      "ends": "2026-12-24T04:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz133",
+      "zone": "PZZ133",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3f5d3b2cc2d0f6304585be767ec57e1a46e87610.006.1"
+     }
+    ]
    }
   },
   {
@@ -15832,7 +16078,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 12:55PM PST until December 24 at 4:00AM PST by NWS Seattle WA",
+      "onset": "2026-12-23T14:00:00-08:00",
+      "ends": "2026-12-24T04:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz131",
+      "zone": "PZZ131",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3f5d3b2cc2d0f6304585be767ec57e1a46e87610.004.1"
+     }
+    ]
    }
   },
   {
@@ -15886,7 +16143,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 22 at 12:55PM PST until December 24 at 2:00AM PST by NWS Seattle WA",
+      "onset": "2026-12-23T11:00:00-08:00",
+      "ends": "2026-12-24T02:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz134",
+      "zone": "PZZ134",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3f5d3b2cc2d0f6304585be767ec57e1a46e87610.005.1"
+     }
+    ]
    }
   },
   {
