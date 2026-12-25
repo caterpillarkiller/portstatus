@@ -1,16 +1,16 @@
 {
  "type": "FeatureCollection",
  "metadata": {
-  "generated_at": "2026-12-25T05:46:05Z",
+  "generated_at": "2026-12-25T13:32:59Z",
   "navcen": {
    "last_success": "2026-02-09T18:57:36Z",
-   "last_attempt": "2026-12-25T05:46:04Z",
+   "last_attempt": "2026-12-25T13:32:58Z",
    "ok": false,
    "error": "HTTP 403 Forbidden (NAVCEN is blocking this client)"
   },
   "nws": {
    "ok": true,
-   "ports_with_alerts": 74
+   "ports_with_alerts": 72
   },
   "pilot_reports_active": 0,
   "approx_locations": 189
@@ -42,7 +42,7 @@
     },
     "pilot_suspended": 0,
     "weather_alerts": [
-     "Storm"
+     "Gale"
     ],
     "sub_ports": [
      {
@@ -52,7 +52,7 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Storm"
+       "Gale"
       ]
      },
      {
@@ -62,7 +62,7 @@
       "comments": "Open with Restrictions.",
       "pilot": null,
       "alerts": [
-       "Storm"
+       "Gale"
       ]
      },
      {
@@ -72,7 +72,7 @@
       "comments": "Open with Restrictions.",
       "pilot": null,
       "alerts": [
-       "Storm"
+       "Gale"
       ]
      },
      {
@@ -82,7 +82,7 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Storm"
+       "Gale"
       ]
      }
     ]
@@ -113,7 +113,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Gale"
+    ],
     "sub_ports": [
      {
       "name": "BEAUFORT",
@@ -121,7 +123,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "CHARLESTON",
@@ -129,7 +133,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "GEORGETOWN",
@@ -145,7 +151,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "LITTLE RIVER",
@@ -177,7 +185,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "PORT ROYAL",
@@ -185,7 +195,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      }
     ]
    }
@@ -565,9 +577,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "GRAND MARAIS, MN",
@@ -575,9 +585,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "HOUGHTON/HANCOCK, MI",
@@ -609,9 +617,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "SUPERIOR, WI",
@@ -629,9 +635,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "TWO HARBORS, MN",
@@ -639,9 +643,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      }
     ]
    }
@@ -1433,9 +1435,7 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [
-     "Gale"
-    ],
+    "weather_alerts": [],
     "sub_ports": [
      {
       "name": "BURNS HARBOR, IN",
@@ -1475,9 +1475,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "GARY, IN",
@@ -1501,9 +1499,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "GREEN BAY, WI",
@@ -1519,9 +1515,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "INDIANA HARBOR, IN",
@@ -1537,9 +1531,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "MANISTEE, MI",
@@ -1587,9 +1579,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "ST. JOSEPH, MI",
@@ -2914,7 +2904,7 @@
     },
     "pilot_suspended": 0,
     "weather_alerts": [
-     "Storm"
+     "Gale"
     ],
     "sub_ports": [
      {
@@ -2924,7 +2914,7 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Storm"
+       "Gale"
       ]
      },
      {
@@ -2934,7 +2924,7 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Storm"
+       "Gale"
       ]
      },
      {
@@ -2943,9 +2933,7 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": [
-       "Storm"
-      ]
+      "alerts": []
      },
      {
       "name": "PORTSMOUTH, NH",
@@ -2954,7 +2942,7 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Storm"
+       "Gale"
       ]
      },
      {
@@ -2964,7 +2952,7 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Storm"
+       "Gale"
       ]
      }
     ]
@@ -4193,7 +4181,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Gale"
+    ],
     "sub_ports": [
      {
       "name": "ANACORTES",
@@ -4201,7 +4191,9 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "BANGOR",
@@ -4257,7 +4249,9 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "OLYMPIA",
@@ -4273,7 +4267,9 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "PORT HADLOCK (INDIAN ISLAND)",
@@ -4289,7 +4285,9 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "SEATTLE",
@@ -5468,14 +5466,14 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Storm Warning",
-      "label": "Storm",
-      "headline": "Storm Warning issued December 24 at 2:55PM EST until December 25 at 4:00AM EST by NWS Boston/Norton MA",
-      "onset": "2026-12-24T14:55:00-05:00",
-      "ends": "2026-12-25T04:00:00-05:00",
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 12:46AM EST until December 25 at 7:00PM EST by NWS Boston/Norton MA",
+      "onset": "2026-12-25T00:46:00-05:00",
+      "ends": "2026-12-25T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz230",
       "zone": "ANZ230",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7eb87f57aadce619ae9749ef512e5f1566bc1b36.001.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ff0ca115b924ea507c5ede57415e2dd88f174de0.001.2"
      }
     ]
    }
@@ -5506,14 +5504,14 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Storm Warning",
-      "label": "Storm",
-      "headline": "Storm Warning issued December 24 at 2:55PM EST until December 25 at 4:00AM EST by NWS Boston/Norton MA",
-      "onset": "2026-12-24T14:55:00-05:00",
-      "ends": "2026-12-25T04:00:00-05:00",
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 12:46AM EST until December 25 at 7:00PM EST by NWS Boston/Norton MA",
+      "onset": "2026-12-25T00:46:00-05:00",
+      "ends": "2026-12-25T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz251",
       "zone": "ANZ251",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7eb87f57aadce619ae9749ef512e5f1566bc1b36.002.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ff0ca115b924ea507c5ede57415e2dd88f174de0.002.2"
      }
     ]
    }
@@ -5544,14 +5542,14 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Storm Warning",
-      "label": "Storm",
-      "headline": "Storm Warning issued December 24 at 2:55PM EST until December 25 at 4:00AM EST by NWS Boston/Norton MA",
-      "onset": "2026-12-24T14:55:00-05:00",
-      "ends": "2026-12-25T04:00:00-05:00",
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 12:46AM EST until December 25 at 7:00PM EST by NWS Boston/Norton MA",
+      "onset": "2026-12-25T00:46:00-05:00",
+      "ends": "2026-12-25T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz251",
       "zone": "ANZ251",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7eb87f57aadce619ae9749ef512e5f1566bc1b36.002.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ff0ca115b924ea507c5ede57415e2dd88f174de0.002.2"
      }
     ]
    }
@@ -5582,14 +5580,14 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Storm Warning",
-      "label": "Storm",
-      "headline": "Storm Warning issued December 24 at 2:55PM EST until December 25 at 4:00AM EST by NWS Boston/Norton MA",
-      "onset": "2026-12-24T14:55:00-05:00",
-      "ends": "2026-12-25T04:00:00-05:00",
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 12:46AM EST until December 25 at 7:00PM EST by NWS Boston/Norton MA",
+      "onset": "2026-12-25T00:46:00-05:00",
+      "ends": "2026-12-25T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz251",
       "zone": "ANZ251",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7eb87f57aadce619ae9749ef512e5f1566bc1b36.002.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ff0ca115b924ea507c5ede57415e2dd88f174de0.002.2"
      }
     ]
    }
@@ -5618,7 +5616,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 3:25AM EST until December 25 at 10:00AM EST by NWS Charleston SC",
+      "onset": "2026-12-25T03:25:00-05:00",
+      "ends": "2026-12-25T10:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=amz362",
+      "zone": "AMZ362",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9e7309c04e35c71a5b692ad52045565a42a954a4.003.2"
+     }
+    ]
    }
   },
   {
@@ -5645,7 +5654,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 3:25AM EST until December 25 at 10:00AM EST by NWS Charleston SC",
+      "onset": "2026-12-25T03:25:00-05:00",
+      "ends": "2026-12-25T10:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=amz340",
+      "zone": "AMZ340",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9e7309c04e35c71a5b692ad52045565a42a954a4.001.2"
+     }
+    ]
    }
   },
   {
@@ -5699,7 +5719,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 3:25AM EST until December 25 at 10:00AM EST by NWS Charleston SC",
+      "onset": "2026-12-25T03:25:00-05:00",
+      "ends": "2026-12-25T10:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=amz362",
+      "zone": "AMZ362",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9e7309c04e35c71a5b692ad52045565a42a954a4.003.2"
+     }
+    ]
    }
   },
   {
@@ -5807,7 +5838,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 3:25AM EST until December 25 at 10:00AM EST by NWS Charleston SC",
+      "onset": "2026-12-25T03:25:00-05:00",
+      "ends": "2026-12-25T10:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=amz360",
+      "zone": "AMZ360",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9e7309c04e35c71a5b692ad52045565a42a954a4.002.2"
+     }
+    ]
    }
   },
   {
@@ -5834,7 +5876,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 3:25AM EST until December 25 at 10:00AM EST by NWS Charleston SC",
+      "onset": "2026-12-25T03:25:00-05:00",
+      "ends": "2026-12-25T10:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=amz362",
+      "zone": "AMZ362",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9e7309c04e35c71a5b692ad52045565a42a954a4.003.2"
+     }
+    ]
    }
   },
   {
@@ -6362,12 +6415,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 10:52PM EST until December 26 at 4:00AM EST by NWS Gaylord MI",
-      "onset": "2026-12-24T22:52:00-05:00",
+      "headline": "Gale Warning issued December 25 at 1:48AM EST until December 26 at 4:00AM EST by NWS Gaylord MI",
+      "onset": "2026-12-25T01:48:00-05:00",
       "ends": "2026-12-26T04:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=lsz322",
       "zone": "LSZ322",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.44c03ac34b9e78ac3286ad1e10a57bd669181b66.003.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.354d545f9b5238eef365b5b33af00b977dec992a.003.1"
      }
     ]
    }
@@ -6519,12 +6572,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 12:52PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-      "onset": "2026-12-24T12:52:00-05:00",
+      "headline": "Gale Warning issued December 25 at 1:20AM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
+      "onset": "2026-12-25T01:20:00-05:00",
       "ends": "2026-12-26T07:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=lez041",
       "zone": "LEZ041",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.efcf61dc17a403e54635691e2850a4ea93e5e742.004.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3d0fd643f9ed4049a893fdddff327fcf3643a63.003.1"
      }
     ]
    }
@@ -6584,12 +6637,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 2:55PM CST until December 25 at 10:00AM CST by NWS Duluth MN",
-      "onset": "2026-12-24T14:55:00-06:00",
+      "headline": "Gale Warning issued December 25 at 3:55AM CST until December 25 at 10:00AM CST by NWS Duluth MN",
+      "onset": "2026-12-25T03:55:00-06:00",
       "ends": "2026-12-25T10:00:00-06:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=lsz145",
       "zone": "LSZ145",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eba77992c7f0108d00c56ee8932f871a3cfb25a1.001.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.17fc85c147f459982a477349e53ea749f300e4af.002.1"
      }
     ]
    }
@@ -6618,18 +6671,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 2:55PM CST until December 25 at 12:00AM CST by NWS Duluth MN",
-      "onset": "2026-12-24T14:55:00-06:00",
-      "ends": "2026-12-25T00:00:00-06:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=lsz144",
-      "zone": "LSZ144",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eba77992c7f0108d00c56ee8932f871a3cfb25a1.002.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -6656,18 +6698,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 2:55PM CST until December 25 at 4:00AM CST by NWS Duluth MN",
-      "onset": "2026-12-24T14:55:00-06:00",
-      "ends": "2026-12-25T04:00:00-06:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=lsz140",
-      "zone": "LSZ140",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eba77992c7f0108d00c56ee8932f871a3cfb25a1.003.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -6775,18 +6806,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 2:55PM CST until December 25 at 4:00AM CST by NWS Duluth MN",
-      "onset": "2026-12-24T14:55:00-06:00",
-      "ends": "2026-12-25T04:00:00-06:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=lsz142",
-      "zone": "LSZ142",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eba77992c7f0108d00c56ee8932f871a3cfb25a1.003.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -6817,12 +6837,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 2:55PM CST until December 25 at 10:00AM CST by NWS Duluth MN",
-      "onset": "2026-12-24T14:55:00-06:00",
+      "headline": "Gale Warning issued December 25 at 3:55AM CST until December 25 at 10:00AM CST by NWS Duluth MN",
+      "onset": "2026-12-25T03:55:00-06:00",
       "ends": "2026-12-25T10:00:00-06:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=lsz121",
       "zone": "LSZ121",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eba77992c7f0108d00c56ee8932f871a3cfb25a1.001.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.17fc85c147f459982a477349e53ea749f300e4af.002.1"
      }
     ]
    }
@@ -6851,18 +6871,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 2:55PM CST until December 25 at 4:00AM CST by NWS Duluth MN",
-      "onset": "2026-12-24T14:55:00-06:00",
-      "ends": "2026-12-25T04:00:00-06:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=lsz141",
-      "zone": "LSZ141",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eba77992c7f0108d00c56ee8932f871a3cfb25a1.003.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -6889,18 +6898,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 2:55PM CST until December 25 at 4:00AM CST by NWS Duluth MN",
-      "onset": "2026-12-24T14:55:00-06:00",
-      "ends": "2026-12-25T04:00:00-06:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=lsz143",
-      "zone": "LSZ143",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.eba77992c7f0108d00c56ee8932f871a3cfb25a1.003.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -6958,12 +6956,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 9:46PM EST until December 26 at 4:00AM EST by NWS Cleveland OH",
-      "onset": "2026-12-24T21:46:00-05:00",
+      "headline": "Gale Warning issued December 25 at 3:27AM EST until December 26 at 4:00AM EST by NWS Cleveland OH",
+      "onset": "2026-12-25T03:27:00-05:00",
       "ends": "2026-12-26T04:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=lez148",
       "zone": "LEZ148",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d5974e5cdbca35ff25e1cdd51817b92474009828.002.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1205265fb74bd94122ca4238ecfc350d7dccfed3.002.1"
      }
     ]
    }
@@ -6996,12 +6994,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 12:52PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-      "onset": "2026-12-24T12:52:00-05:00",
+      "headline": "Gale Warning issued December 25 at 1:20AM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
+      "onset": "2026-12-25T01:20:00-05:00",
       "ends": "2026-12-26T07:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=lez041",
       "zone": "LEZ041",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.efcf61dc17a403e54635691e2850a4ea93e5e742.004.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3d0fd643f9ed4049a893fdddff327fcf3643a63.003.1"
      }
     ]
    }
@@ -7034,12 +7032,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 12:52PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-      "onset": "2026-12-25T01:00:00-05:00",
+      "headline": "Gale Warning issued December 25 at 1:20AM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
+      "onset": "2026-12-25T01:20:00-05:00",
       "ends": "2026-12-26T07:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=loz045",
       "zone": "LOZ045",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.efcf61dc17a403e54635691e2850a4ea93e5e742.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3d0fd643f9ed4049a893fdddff327fcf3643a63.002.2"
      }
     ]
    }
@@ -7072,12 +7070,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 9:46PM EST until December 26 at 4:00AM EST by NWS Cleveland OH",
-      "onset": "2026-12-24T21:46:00-05:00",
+      "headline": "Gale Warning issued December 25 at 3:27AM EST until December 26 at 4:00AM EST by NWS Cleveland OH",
+      "onset": "2026-12-25T03:27:00-05:00",
       "ends": "2026-12-26T04:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=lez146",
       "zone": "LEZ146",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d5974e5cdbca35ff25e1cdd51817b92474009828.002.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1205265fb74bd94122ca4238ecfc350d7dccfed3.002.1"
      }
     ]
    }
@@ -7110,12 +7108,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 9:46PM EST until December 26 at 7:00AM EST by NWS Cleveland OH",
-      "onset": "2026-12-24T21:46:00-05:00",
+      "headline": "Gale Warning issued December 25 at 3:27AM EST until December 26 at 7:00AM EST by NWS Cleveland OH",
+      "onset": "2026-12-25T03:27:00-05:00",
       "ends": "2026-12-26T07:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=lez149",
       "zone": "LEZ149",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d5974e5cdbca35ff25e1cdd51817b92474009828.003.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1205265fb74bd94122ca4238ecfc350d7dccfed3.003.1"
      }
     ]
    }
@@ -7148,12 +7146,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 12:52PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-      "onset": "2026-12-24T12:52:00-05:00",
+      "headline": "Gale Warning issued December 25 at 1:20AM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
+      "onset": "2026-12-25T01:20:00-05:00",
       "ends": "2026-12-26T07:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=lez040",
       "zone": "LEZ040",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.efcf61dc17a403e54635691e2850a4ea93e5e742.004.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3d0fd643f9ed4049a893fdddff327fcf3643a63.003.1"
      }
     ]
    }
@@ -7186,12 +7184,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 12:52PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-      "onset": "2026-12-24T12:52:00-05:00",
+      "headline": "Gale Warning issued December 25 at 1:20AM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
+      "onset": "2026-12-25T01:20:00-05:00",
       "ends": "2026-12-26T07:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=lez041",
       "zone": "LEZ041",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.efcf61dc17a403e54635691e2850a4ea93e5e742.004.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3d0fd643f9ed4049a893fdddff327fcf3643a63.003.1"
      }
     ]
    }
@@ -7224,12 +7222,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 9:46PM EST until December 26 at 4:00AM EST by NWS Cleveland OH",
-      "onset": "2026-12-24T21:46:00-05:00",
+      "headline": "Gale Warning issued December 25 at 3:27AM EST until December 26 at 4:00AM EST by NWS Cleveland OH",
+      "onset": "2026-12-25T03:27:00-05:00",
       "ends": "2026-12-26T04:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=lez147",
       "zone": "LEZ147",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d5974e5cdbca35ff25e1cdd51817b92474009828.002.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1205265fb74bd94122ca4238ecfc350d7dccfed3.002.1"
      }
     ]
    }
@@ -7289,12 +7287,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 9:46PM EST until December 26 at 4:00AM EST by NWS Cleveland OH",
-      "onset": "2026-12-24T21:46:00-05:00",
+      "headline": "Gale Warning issued December 25 at 3:27AM EST until December 26 at 4:00AM EST by NWS Cleveland OH",
+      "onset": "2026-12-25T03:27:00-05:00",
       "ends": "2026-12-26T04:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=lez167",
       "zone": "LEZ167",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.d5974e5cdbca35ff25e1cdd51817b92474009828.002.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1205265fb74bd94122ca4238ecfc350d7dccfed3.002.1"
      }
     ]
    }
@@ -7327,12 +7325,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 12:52PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-      "onset": "2026-12-24T12:52:00-05:00",
+      "headline": "Gale Warning issued December 25 at 1:20AM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
+      "onset": "2026-12-25T01:20:00-05:00",
       "ends": "2026-12-26T07:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=loz042",
       "zone": "LOZ042",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.efcf61dc17a403e54635691e2850a4ea93e5e742.005.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3d0fd643f9ed4049a893fdddff327fcf3643a63.004.1"
      }
     ]
    }
@@ -7473,12 +7471,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 12:52PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-      "onset": "2026-12-25T01:00:00-05:00",
+      "headline": "Gale Warning issued December 25 at 1:20AM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
+      "onset": "2026-12-25T01:20:00-05:00",
       "ends": "2026-12-26T07:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=loz044",
       "zone": "LOZ044",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.efcf61dc17a403e54635691e2850a4ea93e5e742.002.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3d0fd643f9ed4049a893fdddff327fcf3643a63.001.2"
      }
     ]
    }
@@ -7511,12 +7509,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 12:52PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-      "onset": "2026-12-25T01:00:00-05:00",
+      "headline": "Gale Warning issued December 25 at 1:20AM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
+      "onset": "2026-12-25T01:20:00-05:00",
       "ends": "2026-12-26T07:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=loz043",
       "zone": "LOZ043",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.efcf61dc17a403e54635691e2850a4ea93e5e742.002.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3d0fd643f9ed4049a893fdddff327fcf3643a63.001.2"
      }
     ]
    }
@@ -7549,12 +7547,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 12:52PM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
-      "onset": "2026-12-25T01:00:00-05:00",
+      "headline": "Gale Warning issued December 25 at 1:20AM EST until December 26 at 7:00AM EST by NWS Buffalo NY",
+      "onset": "2026-12-25T01:20:00-05:00",
       "ends": "2026-12-26T07:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=loz045",
       "zone": "LOZ045",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.efcf61dc17a403e54635691e2850a4ea93e5e742.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e3d0fd643f9ed4049a893fdddff327fcf3643a63.002.2"
      }
     ]
    }
@@ -8802,12 +8800,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 3:51PM EST until December 25 at 4:00PM EST by NWS Key West FL",
-      "onset": "2026-12-24T16:00:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:15AM EST until December 25 at 4:00PM EST by NWS Key West FL",
+      "onset": "2026-12-25T02:15:00-05:00",
       "ends": "2026-12-25T16:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=gmz044",
       "zone": "GMZ044",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a3878eeff2524371b9b7b97e4a4722bdd220ca66.001.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f9a685122cac6d8c2397484d255eb467c77cfe62.001.1"
      }
     ]
    }
@@ -8944,18 +8942,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 10:52PM EST until December 25 at 7:00PM EST by NWS Gaylord MI",
-      "onset": "2026-12-24T22:52:00-05:00",
-      "ends": "2026-12-25T19:00:00-05:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz346",
-      "zone": "LMZ346",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.44c03ac34b9e78ac3286ad1e10a57bd669181b66.001.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -9036,18 +9023,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 9:25PM EST until December 25 at 7:00PM EST by NWS Grand Rapids MI",
-      "onset": "2026-12-24T21:25:00-05:00",
-      "ends": "2026-12-25T19:00:00-05:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz847",
-      "zone": "LMZ847",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3046255679e874f10b491cfdceb9252519ace933.001.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -9101,18 +9077,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 9:25PM EST until December 25 at 7:00PM EST by NWS Grand Rapids MI",
-      "onset": "2026-12-24T21:25:00-05:00",
-      "ends": "2026-12-25T19:00:00-05:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz846",
-      "zone": "LMZ846",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3046255679e874f10b491cfdceb9252519ace933.001.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -9166,18 +9131,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 9:25PM EST until December 25 at 7:00PM EST by NWS Grand Rapids MI",
-      "onset": "2026-12-24T21:25:00-05:00",
-      "ends": "2026-12-25T19:00:00-05:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz849",
-      "zone": "LMZ849",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3046255679e874f10b491cfdceb9252519ace933.001.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -9339,18 +9293,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 9:25PM EST until December 25 at 7:00PM EST by NWS Grand Rapids MI",
-      "onset": "2026-12-24T21:25:00-05:00",
-      "ends": "2026-12-25T19:00:00-05:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz847",
-      "zone": "LMZ847",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3046255679e874f10b491cfdceb9252519ace933.001.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -9462,12 +9405,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.003.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.002.1"
      }
     ]
    }
@@ -9500,12 +9443,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz332",
       "zone": "ANZ332",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.001.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.003.1"
      }
     ]
    }
@@ -9538,12 +9481,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz345",
       "zone": "ANZ345",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.003.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.002.1"
      }
     ]
    }
@@ -9576,12 +9519,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.003.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.002.1"
      }
     ]
    }
@@ -9614,12 +9557,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz332",
       "zone": "ANZ332",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.001.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.003.1"
      }
     ]
    }
@@ -9652,12 +9595,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz332",
       "zone": "ANZ332",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.001.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.003.1"
      }
     ]
    }
@@ -9690,12 +9633,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz332",
       "zone": "ANZ332",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.001.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.003.1"
      }
     ]
    }
@@ -9728,12 +9671,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.003.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.002.1"
      }
     ]
    }
@@ -9766,12 +9709,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.003.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.002.1"
      }
     ]
    }
@@ -9804,12 +9747,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz332",
       "zone": "ANZ332",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.001.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.003.1"
      }
     ]
    }
@@ -9869,12 +9812,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.003.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.002.1"
      }
     ]
    }
@@ -9907,12 +9850,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.003.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.002.1"
      }
     ]
    }
@@ -9945,12 +9888,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz340",
       "zone": "ANZ340",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.001.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.003.1"
      }
     ]
    }
@@ -9983,12 +9926,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.003.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.002.1"
      }
     ]
    }
@@ -11479,12 +11422,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 2:14PM EST until December 25 at 7:00PM EST by NWS Miami FL",
-      "onset": "2026-12-24T22:00:00-05:00",
+      "headline": "Gale Warning issued December 25 at 1:31AM EST until December 25 at 7:00PM EST by NWS Miami FL",
+      "onset": "2026-12-25T01:31:00-05:00",
       "ends": "2026-12-25T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=amz651",
       "zone": "AMZ651",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.41896403710f1d5921726f2575bca09a058e0a6f.001.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1df45fd51d998f4c76dd6c86e0f971d402394db1.002.1"
      }
     ]
    }
@@ -11517,12 +11460,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 2:14PM EST until December 25 at 7:00PM EST by NWS Miami FL",
-      "onset": "2026-12-24T22:00:00-05:00",
+      "headline": "Gale Warning issued December 25 at 1:31AM EST until December 25 at 7:00PM EST by NWS Miami FL",
+      "onset": "2026-12-25T01:31:00-05:00",
       "ends": "2026-12-25T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=amz650",
       "zone": "AMZ650",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.41896403710f1d5921726f2575bca09a058e0a6f.001.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1df45fd51d998f4c76dd6c86e0f971d402394db1.002.1"
      }
     ]
    }
@@ -11987,12 +11930,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz338",
       "zone": "ANZ338",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.003.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.002.1"
      }
     ]
    }
@@ -12025,12 +11968,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 12:33AM EST until December 25 at 6:00PM EST by NWS Upton NY",
-      "onset": "2026-12-25T00:33:00-05:00",
+      "headline": "Gale Warning issued December 25 at 2:21AM EST until December 25 at 6:00PM EST by NWS Upton NY",
+      "onset": "2026-12-25T02:21:00-05:00",
       "ends": "2026-12-25T18:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz338",
       "zone": "ANZ338",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.81b2818074da3cb359d82730d632c07f529333d3.003.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ba2d8fa42b83a23a1dad2114518c4564f280abf1.002.1"
      }
     ]
    }
@@ -12790,14 +12733,14 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Storm Warning",
-      "label": "Storm",
-      "headline": "Storm Warning issued December 24 at 10:05PM EST until December 25 at 7:00AM EST by NWS Caribou ME",
-      "onset": "2026-12-24T22:05:00-05:00",
-      "ends": "2026-12-25T07:00:00-05:00",
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 6:51AM EST until December 26 at 1:00AM EST by NWS Caribou ME",
+      "onset": "2026-12-25T06:51:00-05:00",
+      "ends": "2026-12-26T01:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz052",
       "zone": "ANZ052",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.70f73aad09bac90ff9932e759fa4657388cf54e8.001.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c2d7414949d7c59dbc1f4353e4f39ad395d9f8f9.002.2"
      }
     ]
    }
@@ -12828,14 +12771,14 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Storm Warning",
-      "label": "Storm",
-      "headline": "Storm Warning issued December 24 at 10:05PM EST until December 25 at 9:00AM EST by NWS Caribou ME",
-      "onset": "2026-12-24T22:05:00-05:00",
-      "ends": "2026-12-25T09:00:00-05:00",
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 6:51AM EST until December 26 at 1:00AM EST by NWS Caribou ME",
+      "onset": "2026-12-25T06:51:00-05:00",
+      "ends": "2026-12-26T01:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz050",
       "zone": "ANZ050",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.70f73aad09bac90ff9932e759fa4657388cf54e8.002.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c2d7414949d7c59dbc1f4353e4f39ad395d9f8f9.001.2"
      }
     ]
    }
@@ -12864,18 +12807,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Storm Warning",
-      "label": "Storm",
-      "headline": "Storm Warning issued December 24 at 6:47PM EST until December 25 at 7:00AM EST by NWS Gray ME",
-      "onset": "2026-12-24T18:47:00-05:00",
-      "ends": "2026-12-25T07:00:00-05:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=anz153",
-      "zone": "ANZ153",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3e3a21a288d89beccc8ae641862284a359ce0c81.001.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -12904,14 +12836,14 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Storm Warning",
-      "label": "Storm",
-      "headline": "Storm Warning issued December 24 at 6:47PM EST until December 25 at 7:00AM EST by NWS Gray ME",
-      "onset": "2026-12-24T18:47:00-05:00",
-      "ends": "2026-12-25T07:00:00-05:00",
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 6:43AM EST until December 26 at 1:00AM EST by NWS Gray ME",
+      "onset": "2026-12-25T06:43:00-05:00",
+      "ends": "2026-12-26T01:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz154",
       "zone": "ANZ154",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3e3a21a288d89beccc8ae641862284a359ce0c81.001.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e92b4398e5f6132b0aa4a07562a5a5f165d2522b.001.2"
      }
     ]
    }
@@ -12942,14 +12874,14 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Storm Warning",
-      "label": "Storm",
-      "headline": "Storm Warning issued December 24 at 6:47PM EST until December 25 at 7:00AM EST by NWS Gray ME",
-      "onset": "2026-12-24T18:47:00-05:00",
-      "ends": "2026-12-25T07:00:00-05:00",
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 6:43AM EST until December 26 at 1:00AM EST by NWS Gray ME",
+      "onset": "2026-12-25T06:43:00-05:00",
+      "ends": "2026-12-26T01:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz151",
       "zone": "ANZ151",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3e3a21a288d89beccc8ae641862284a359ce0c81.001.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e92b4398e5f6132b0aa4a07562a5a5f165d2522b.001.2"
      }
     ]
    }
@@ -14143,12 +14075,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T09:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz530",
       "zone": "PZZ530",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.001.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.001.3"
      }
     ]
    }
@@ -14208,12 +14140,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T09:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz545",
       "zone": "PZZ545",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.008.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.008.2"
      }
     ]
    }
@@ -14273,12 +14205,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 3:00PM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 3:00PM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T15:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz535",
       "zone": "PZZ535",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.003.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.003.3"
      }
     ]
    }
@@ -14311,12 +14243,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 3:00PM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 3:00PM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T15:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz535",
       "zone": "PZZ535",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.003.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.003.3"
      }
     ]
    }
@@ -14349,12 +14281,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T09:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz530",
       "zone": "PZZ530",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.001.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.001.3"
      }
     ]
    }
@@ -14468,12 +14400,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T09:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz530",
       "zone": "PZZ530",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.001.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.001.3"
      }
     ]
    }
@@ -14506,12 +14438,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T09:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz531",
       "zone": "PZZ531",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.002.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.002.3"
      }
     ]
    }
@@ -14544,12 +14476,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T09:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz531",
       "zone": "PZZ531",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.002.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.002.3"
      }
     ]
    }
@@ -14636,12 +14568,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T09:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz545",
       "zone": "PZZ545",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.008.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.008.2"
      }
     ]
    }
@@ -14701,12 +14633,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T09:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz530",
       "zone": "PZZ530",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.001.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.001.3"
      }
     ]
    }
@@ -14766,12 +14698,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T09:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz531",
       "zone": "PZZ531",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.002.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.002.3"
      }
     ]
    }
@@ -14831,12 +14763,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T09:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz530",
       "zone": "PZZ530",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.001.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.001.3"
      }
     ]
    }
@@ -14869,12 +14801,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T09:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz530",
       "zone": "PZZ530",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.001.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.001.3"
      }
     ]
    }
@@ -14907,12 +14839,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 3:00PM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 3:00PM PST by NWS San Francisco CA",
       "onset": "2026-12-26T03:00:00-08:00",
       "ends": "2026-12-26T15:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz535",
       "zone": "PZZ535",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.003.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.003.3"
      }
     ]
    }
@@ -14972,12 +14904,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 8:06PM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
+      "headline": "Gale Warning issued December 25 at 2:06AM PST until December 26 at 9:00AM PST by NWS San Francisco CA",
       "onset": "2026-12-25T21:00:00-08:00",
       "ends": "2026-12-26T09:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz540",
       "zone": "PZZ540",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.46300f1b944e5e0ab59e98beb1abb179fcf4012b.007.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.b9e8d767498ff341ae5744fcb8319a7adbcbb331.007.2"
      }
     ]
    }
@@ -16167,7 +16099,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 1:40AM PST until December 26 at 4:00PM PST by NWS Seattle WA",
+      "onset": "2026-12-25T22:00:00-08:00",
+      "ends": "2026-12-26T16:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz133",
+      "zone": "PZZ133",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f17aed9ba82e06a86372847ff908da0cbecc632e.003.2"
+     }
+    ]
    }
   },
   {
@@ -16356,7 +16299,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 1:40AM PST until December 26 at 4:00PM PST by NWS Seattle WA",
+      "onset": "2026-12-25T22:00:00-08:00",
+      "ends": "2026-12-26T16:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz133",
+      "zone": "PZZ133",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f17aed9ba82e06a86372847ff908da0cbecc632e.003.2"
+     }
+    ]
    }
   },
   {
@@ -16410,7 +16364,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 1:40AM PST until December 26 at 4:00PM PST by NWS Seattle WA",
+      "onset": "2026-12-25T22:00:00-08:00",
+      "ends": "2026-12-26T16:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz131",
+      "zone": "PZZ131",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f17aed9ba82e06a86372847ff908da0cbecc632e.004.2"
+     }
+    ]
    }
   },
   {
@@ -16464,7 +16429,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 25 at 1:40AM PST until December 26 at 4:00PM PST by NWS Seattle WA",
+      "onset": "2026-12-25T22:00:00-08:00",
+      "ends": "2026-12-26T16:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz134",
+      "zone": "PZZ134",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f17aed9ba82e06a86372847ff908da0cbecc632e.005.1"
+     }
+    ]
    }
   },
   {
@@ -18925,12 +18901,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 24 at 2:24PM AKST until December 26 at 5:00AM AKST by NWS Anchorage AK",
+      "headline": "Gale Warning issued December 25 at 3:44AM AKST until December 26 at 5:00AM AKST by NWS Anchorage AK",
       "onset": "2026-12-25T17:00:00-09:00",
       "ends": "2026-12-26T05:00:00-09:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pkz730",
       "zone": "PKZ730",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.4b7a2f50511aa6cfbe0cc7196a359f8dbe2e2538.015.1"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.edfc9f82528d5a6253d5a965268af41d2ce48f51.015.1"
      }
     ]
    }
