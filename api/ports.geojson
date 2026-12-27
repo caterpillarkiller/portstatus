@@ -1,16 +1,16 @@
 {
  "type": "FeatureCollection",
  "metadata": {
-  "generated_at": "2026-12-27T08:41:00Z",
+  "generated_at": "2026-12-27T16:01:16Z",
   "navcen": {
    "last_success": "2026-02-09T18:57:36Z",
-   "last_attempt": "2026-12-27T08:41:00Z",
+   "last_attempt": "2026-12-27T16:01:15Z",
    "ok": false,
    "error": "HTTP 403 Forbidden (NAVCEN is blocking this client)"
   },
   "nws": {
    "ok": true,
-   "ports_with_alerts": 32
+   "ports_with_alerts": 34
   },
   "pilot_reports_active": 0,
   "approx_locations": 189
@@ -2321,7 +2321,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Special marine warning"
+    ],
     "sub_ports": [
      {
       "name": "GULFPORT",
@@ -2345,7 +2347,9 @@
       "port_condition": null,
       "comments": "WITH RESTRICTIONS - 34ft Draft Restriction; See MSIB 59-24",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Special marine warning"
+      ]
      },
      {
       "name": "PASCAGOULA",
@@ -4037,6 +4041,7 @@
       "pilot": null,
       "alerts": [
        "Gale",
+       "Gale",
        "Gale"
       ]
      },
@@ -4940,7 +4945,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Gale"
+    ],
     "sub_ports": [
      {
       "name": "ALBEMARLE & CHESAPEAKE CANAL - ICW",
@@ -4996,7 +5003,9 @@
       "port_condition": null,
       "comments": "Winter Port Condition One: Mariners observing any ice conditions are asked to report them to Virgniawaterways@uscg.mil",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      }
     ]
    }
@@ -5057,6 +5066,7 @@
       "comments": "",
       "pilot": null,
       "alerts": [
+       "Gale",
        "Gale"
       ]
      },
@@ -9041,12 +9051,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -9079,12 +9089,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz332",
       "zone": "ANZ332",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -9117,12 +9127,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz345",
       "zone": "ANZ345",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -9155,12 +9165,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -9193,12 +9203,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz332",
       "zone": "ANZ332",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -9231,12 +9241,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz332",
       "zone": "ANZ332",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -9269,12 +9279,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz332",
       "zone": "ANZ332",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -9307,12 +9317,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -9345,12 +9355,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -9383,12 +9393,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz332",
       "zone": "ANZ332",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -9448,12 +9458,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -9486,12 +9496,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -9524,12 +9534,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz340",
       "zone": "ANZ340",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -9562,12 +9572,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz335",
       "zone": "ANZ335",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -11162,7 +11172,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Special Marine Warning",
+      "label": "Special marine warning",
+      "headline": "Special Marine Warning issued December 27 at 10:10AM EST until December 27 at 12:15PM EST by NWS Tallahassee FL",
+      "onset": "2026-12-27T10:10:00-05:00",
+      "ends": "2026-12-27T12:15:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=gmz735",
+      "zone": "GMZ735",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.9561648fab43be7f66b8fffe36d74c3cfd035406.001.1"
+     }
+    ]
    }
   },
   {
@@ -11544,12 +11565,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz338",
       "zone": "ANZ338",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -11582,12 +11603,12 @@
      {
       "event": "Storm Warning",
       "label": "Storm",
-      "headline": "Storm Warning issued December 27 at 1:41AM EST until December 28 at 7:00PM EST by NWS Upton NY",
+      "headline": "Storm Warning issued December 27 at 9:16AM EST until December 28 at 7:00PM EST by NWS Upton NY",
       "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=anz338",
       "zone": "ANZ338",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.fc1b4e409d5941ab7c0b4e609db9c0cd529ad935.003.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cb944ae19ec971f5fde8653670c9724476e44c20.001.1"
      }
     ]
    }
@@ -11755,12 +11776,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 27 at 12:42AM EST until December 28 at 7:00PM EST by NWS Newport/Morehead City NC",
-      "onset": "2026-12-28T04:00:00-05:00",
+      "headline": "Gale Warning issued December 27 at 3:53AM EST until December 28 at 7:00PM EST by NWS Newport/Morehead City NC",
+      "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=amz158",
       "zone": "AMZ158",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.697f2986c69d2c3880d7b1ce44006d48de4057f6.001.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cf12e1dbf1a2d131e4f812b4298fc0fa5c91983f.003.2"
      }
     ]
    }
@@ -11820,12 +11841,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 27 at 12:42AM EST until December 28 at 10:00PM EST by NWS Newport/Morehead City NC",
-      "onset": "2026-12-28T04:00:00-05:00",
+      "headline": "Gale Warning issued December 27 at 3:53AM EST until December 28 at 10:00PM EST by NWS Newport/Morehead City NC",
+      "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T22:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=amz154",
       "zone": "AMZ154",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.697f2986c69d2c3880d7b1ce44006d48de4057f6.002.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cf12e1dbf1a2d131e4f812b4298fc0fa5c91983f.002.2"
      }
     ]
    }
@@ -11912,12 +11933,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 27 at 12:42AM EST until December 28 at 7:00PM EST by NWS Newport/Morehead City NC",
-      "onset": "2026-12-28T04:00:00-05:00",
+      "headline": "Gale Warning issued December 27 at 3:53AM EST until December 28 at 7:00PM EST by NWS Newport/Morehead City NC",
+      "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=amz158",
       "zone": "AMZ158",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.697f2986c69d2c3880d7b1ce44006d48de4057f6.001.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cf12e1dbf1a2d131e4f812b4298fc0fa5c91983f.003.2"
      }
     ]
    }
@@ -11977,12 +11998,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 27 at 12:42AM EST until December 28 at 7:00PM EST by NWS Newport/Morehead City NC",
-      "onset": "2026-12-28T04:00:00-05:00",
+      "headline": "Gale Warning issued December 27 at 3:53AM EST until December 28 at 7:00PM EST by NWS Newport/Morehead City NC",
+      "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=amz156",
       "zone": "AMZ156",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.697f2986c69d2c3880d7b1ce44006d48de4057f6.001.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cf12e1dbf1a2d131e4f812b4298fc0fa5c91983f.003.2"
      }
     ]
    }
@@ -12015,12 +12036,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 27 at 12:42AM EST until December 28 at 10:00PM EST by NWS Newport/Morehead City NC",
-      "onset": "2026-12-28T04:00:00-05:00",
+      "headline": "Gale Warning issued December 27 at 3:53AM EST until December 28 at 10:00PM EST by NWS Newport/Morehead City NC",
+      "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T22:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=amz150",
       "zone": "AMZ150",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.697f2986c69d2c3880d7b1ce44006d48de4057f6.004.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cf12e1dbf1a2d131e4f812b4298fc0fa5c91983f.005.2"
      }
     ]
    }
@@ -12053,12 +12074,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 27 at 12:42AM EST until December 28 at 7:00PM EST by NWS Newport/Morehead City NC",
-      "onset": "2026-12-28T04:00:00-05:00",
+      "headline": "Gale Warning issued December 27 at 3:53AM EST until December 28 at 7:00PM EST by NWS Newport/Morehead City NC",
+      "onset": "2026-12-28T01:00:00-05:00",
       "ends": "2026-12-28T19:00:00-05:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=amz158",
       "zone": "AMZ158",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.697f2986c69d2c3880d7b1ce44006d48de4057f6.001.3"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.cf12e1dbf1a2d131e4f812b4298fc0fa5c91983f.003.2"
      }
     ]
    }
@@ -15466,12 +15487,22 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 26 at 7:54PM AKST until December 28 at 6:00AM AKST by NWS Juneau AK",
+      "headline": "Gale Warning issued December 27 at 5:35AM AKST until December 28 at 9:00AM AKST by NWS Juneau AK",
       "onset": "2026-12-27T18:00:00-09:00",
-      "ends": "2026-12-28T06:00:00-09:00",
+      "ends": "2026-12-28T09:00:00-09:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pkz642",
       "zone": "PKZ642",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.73652b7b5853a42fe3c7386cf08fdd139eced192.004.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a140cb7077acc051d3e45f82ed13c683125f7e10.004.2"
+     },
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 27 at 3:47AM AKST until December 28 at 5:00PM AKST by NWS Juneau AK",
+      "onset": "2026-12-27T03:00:00-09:00",
+      "ends": "2026-12-28T17:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz642",
+      "zone": "PKZ642",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ccf90a83361391fccfccc0b4a73732f881943015.004.1"
      },
      {
       "event": "Gale Warning",
@@ -15595,12 +15626,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 27 at 12:25AM PST until December 28 at 1:00PM PST by NWS Seattle WA",
+      "headline": "Gale Warning issued December 27 at 2:31AM PST until December 28 at 1:00PM PST by NWS Seattle WA",
       "onset": "2026-12-27T10:00:00-08:00",
       "ends": "2026-12-28T13:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz133",
       "zone": "PZZ133",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.47c474d0bfef878c93411623ed6251d5b60561b8.002.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6b9e3b39c18283d1b8a3a2c461c90397eb86e8b7.003.2"
      }
     ]
    }
@@ -15795,12 +15826,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 27 at 12:25AM PST until December 28 at 1:00PM PST by NWS Seattle WA",
+      "headline": "Gale Warning issued December 27 at 2:31AM PST until December 28 at 1:00PM PST by NWS Seattle WA",
       "onset": "2026-12-27T10:00:00-08:00",
       "ends": "2026-12-28T13:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz133",
       "zone": "PZZ133",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.47c474d0bfef878c93411623ed6251d5b60561b8.002.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6b9e3b39c18283d1b8a3a2c461c90397eb86e8b7.003.2"
      }
     ]
    }
@@ -15914,12 +15945,12 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
-      "headline": "Gale Warning issued December 27 at 12:25AM PST until December 28 at 1:00PM PST by NWS Seattle WA",
+      "headline": "Gale Warning issued December 27 at 2:31AM PST until December 28 at 1:00PM PST by NWS Seattle WA",
       "onset": "2026-12-27T10:00:00-08:00",
       "ends": "2026-12-28T13:00:00-08:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pzz134",
       "zone": "PZZ134",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.47c474d0bfef878c93411623ed6251d5b60561b8.002.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.6b9e3b39c18283d1b8a3a2c461c90397eb86e8b7.003.2"
      }
     ]
    }
@@ -18216,7 +18247,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 27 at 7:00AM EST until December 28 at 10:00PM EST by NWS Wakefield VA",
+      "onset": "2026-12-28T06:00:00-05:00",
+      "ends": "2026-12-28T22:00:00-05:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=anz636",
+      "zone": "ANZ636",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.2aa90897b968a2dc85bf8de595195f4c086f0320.003.2"
+     }
+    ]
    }
   },
   {
@@ -18247,6 +18289,16 @@
      {
       "event": "Gale Warning",
       "label": "Gale",
+      "headline": "Gale Warning issued December 27 at 4:14AM AKST until December 28 at 5:00PM AKST by NWS Anchorage AK",
+      "onset": "2026-12-27T04:00:00-09:00",
+      "ends": "2026-12-28T17:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz780",
+      "zone": "PKZ780",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3f74d7813ef9b93d0674dff1042f2169211d7813.022.1"
+     },
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
       "headline": "Gale Warning issued December 26 at 1:55PM AKST until December 28 at 5:00AM AKST by NWS Anchorage AK",
       "onset": "2026-12-27T05:00:00-09:00",
       "ends": "2026-12-28T05:00:00-09:00",
@@ -18263,16 +18315,6 @@
       "url": "https://forecast.weather.gov/shmrn.php?mz=pkz780",
       "zone": "PKZ780",
       "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.e4026f76b179cf42f7686adcce814862f6030c20.022.1"
-     },
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 25 at 3:39PM AKST until December 27 at 5:00AM AKST by NWS Anchorage AK",
-      "onset": "2026-12-26T17:00:00-09:00",
-      "ends": "2026-12-27T05:00:00-09:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz780",
-      "zone": "PKZ780",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.c6d19b386f2278179c5d43a8489db2ed0e941e94.022.1"
      }
     ]
    }
@@ -18329,6 +18371,16 @@
     "pilot": null,
     "pilot_last": null,
     "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 27 at 4:14AM AKST until December 28 at 5:00PM AKST by NWS Anchorage AK",
+      "onset": "2026-12-28T05:00:00-09:00",
+      "ends": "2026-12-28T17:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz768",
+      "zone": "PKZ768",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.3f74d7813ef9b93d0674dff1042f2169211d7813.012.1"
+     },
      {
       "event": "Gale Warning",
       "label": "Gale",
