@@ -1,16 +1,16 @@
 {
  "type": "FeatureCollection",
  "metadata": {
-  "generated_at": "2026-12-31T02:29:47Z",
+  "generated_at": "2026-12-31T10:36:01Z",
   "navcen": {
    "last_success": "2026-02-09T18:57:36Z",
-   "last_attempt": "2026-12-31T02:29:46Z",
+   "last_attempt": "2026-12-31T10:36:01Z",
    "ok": false,
    "error": "HTTP 403 Forbidden (NAVCEN is blocking this client)"
   },
   "nws": {
    "ok": true,
-   "ports_with_alerts": 17
+   "ports_with_alerts": 35
   },
   "pilot_reports_active": 0,
   "approx_locations": 189
@@ -1365,7 +1365,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Dense fog"
+    ],
     "sub_ports": [
      {
       "name": "BURNS HARBOR, IN",
@@ -1501,7 +1503,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Dense fog"
+      ]
      },
      {
       "name": "MUSKEGON, MI",
@@ -1713,7 +1717,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Gale"
+    ],
     "sub_ports": [
      {
       "name": "CABRILLO",
@@ -1721,7 +1727,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "CATALINA ISLAND - AVALON HARBOR",
@@ -1745,7 +1753,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "CITY OF LONG BEACH",
@@ -1761,7 +1771,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "EL SEGUNDO",
@@ -1769,7 +1781,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "ELLWOOD",
@@ -1793,7 +1807,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "MORRO BAY",
@@ -1817,7 +1833,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "PORT OF HUENEME",
@@ -1825,7 +1843,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "PORT OF LONG BEACH",
@@ -1833,7 +1853,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "PORT OF LOS ANGELES",
@@ -1841,7 +1863,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "PORT SAN LUIS",
@@ -1857,7 +1881,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "SANTA BARBARA",
@@ -1865,7 +1891,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "SANTA CRUZ ISLAND",
@@ -1873,7 +1901,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "SANTA ROSA ISLAND",
@@ -1889,7 +1919,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      }
     ]
    }
@@ -2681,7 +2713,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Dense fog"
+    ],
     "sub_ports": [
      {
       "name": "Lake Michigan-Grays Reef Passage",
@@ -2761,7 +2795,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Dense fog"
+      ]
      }
     ]
    }
@@ -3229,7 +3265,9 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [],
+    "weather_alerts": [
+     "Gale"
+    ],
     "sub_ports": [
      {
       "name": "32nd Street",
@@ -3253,7 +3291,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "MISSION BAY",
@@ -3269,7 +3309,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "OCEANSIDE",
@@ -3277,7 +3319,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "POINT LOMA",
@@ -3285,7 +3329,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "SAN DIEGO",
@@ -3293,7 +3339,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "TENTH AVENUE",
@@ -3301,7 +3349,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      }
     ]
    }
@@ -4027,9 +4077,7 @@
      "UNKNOWN": 0
     },
     "pilot_suspended": 0,
-    "weather_alerts": [
-     "Gale"
-    ],
+    "weather_alerts": [],
     "sub_ports": [
      {
       "name": "ANACORTES",
@@ -4037,9 +4085,7 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "BANGOR",
@@ -4095,9 +4141,7 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "OLYMPIA",
@@ -4113,9 +4157,7 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "PORT HADLOCK (INDIAN ISLAND)",
@@ -4131,9 +4173,7 @@
       "port_condition": null,
       "comments": "No debris or flooding; No MTS impacts.",
       "pilot": null,
-      "alerts": [
-       "Gale"
-      ]
+      "alerts": []
      },
      {
       "name": "SEATTLE",
@@ -5023,8 +5063,8 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Freezing spray",
        "Storm",
+       "Freezing spray",
        "Freezing spray"
       ]
      },
@@ -5035,8 +5075,8 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Freezing spray",
        "Gale",
+       "Freezing spray",
        "Freezing spray"
       ]
      },
@@ -5131,8 +5171,8 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Gale",
        "Freezing spray",
+       "Gale",
        "Gale"
       ]
      },
@@ -5143,8 +5183,8 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Freezing spray",
        "Gale",
+       "Freezing spray",
        "Freezing spray"
       ]
      },
@@ -5268,7 +5308,9 @@
       "port_condition": null,
       "comments": "",
       "pilot": null,
-      "alerts": []
+      "alerts": [
+       "Gale"
+      ]
      },
      {
       "name": "ST GEORGE",
@@ -5301,8 +5343,8 @@
       "comments": "",
       "pilot": null,
       "alerts": [
-       "Freezing spray",
        "Gale",
+       "Freezing spray",
        "Freezing spray"
       ]
      },
@@ -8832,7 +8874,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Dense Fog Advisory",
+      "label": "Dense fog",
+      "headline": "Dense Fog Advisory issued December 30 at 11:51PM CST until December 31 at 9:00AM CST by NWS Milwaukee/Sullivan WI",
+      "onset": "2026-12-31T00:00:00-06:00",
+      "ends": "2026-12-31T09:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz645",
+      "zone": "LMZ645",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.052e60bbbceba792c080bbadffbc9aa615914607.001.1"
+     }
+    ]
    }
   },
   {
@@ -9372,7 +9425,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 2:08AM PST until January 3 at 1:00AM PST by NWS San Diego CA",
+      "onset": "2026-12-31T22:00:00-08:00",
+      "ends": "2027-01-03T01:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz740",
+      "zone": "PZZ740",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.33083ea4b929de9608624d3b972a64e461b1181a.001.3"
+     }
+    ]
    }
   },
   {
@@ -9453,7 +9517,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 12:54AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+      "onset": "2027-01-01T03:00:00-08:00",
+      "ends": "2027-01-02T21:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz650",
+      "zone": "PZZ650",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a6fd1893963d352de9678ffc640d7b4d1c02f692.001.3"
+     }
+    ]
    }
   },
   {
@@ -9507,7 +9582,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 12:54AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+      "onset": "2027-01-01T03:00:00-08:00",
+      "ends": "2027-01-02T21:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
+      "zone": "PZZ655",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a6fd1893963d352de9678ffc640d7b4d1c02f692.003.3"
+     }
+    ]
    }
   },
   {
@@ -9534,7 +9620,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 12:54AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+      "onset": "2027-01-01T03:00:00-08:00",
+      "ends": "2027-01-02T21:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
+      "zone": "PZZ655",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a6fd1893963d352de9678ffc640d7b4d1c02f692.003.3"
+     }
+    ]
    }
   },
   {
@@ -9615,7 +9712,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 12:54AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+      "onset": "2027-01-01T03:00:00-08:00",
+      "ends": "2027-01-02T21:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
+      "zone": "PZZ655",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a6fd1893963d352de9678ffc640d7b4d1c02f692.003.3"
+     }
+    ]
    }
   },
   {
@@ -9696,7 +9804,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 12:54AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+      "onset": "2027-01-01T03:00:00-08:00",
+      "ends": "2027-01-02T21:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
+      "zone": "PZZ655",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a6fd1893963d352de9678ffc640d7b4d1c02f692.003.3"
+     }
+    ]
    }
   },
   {
@@ -9723,7 +9842,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 12:54AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+      "onset": "2027-01-01T03:00:00-08:00",
+      "ends": "2027-01-02T21:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz650",
+      "zone": "PZZ650",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a6fd1893963d352de9678ffc640d7b4d1c02f692.001.3"
+     }
+    ]
    }
   },
   {
@@ -9750,7 +9880,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 12:54AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+      "onset": "2027-01-01T03:00:00-08:00",
+      "ends": "2027-01-02T21:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
+      "zone": "PZZ655",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a6fd1893963d352de9678ffc640d7b4d1c02f692.003.3"
+     }
+    ]
    }
   },
   {
@@ -9777,7 +9918,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 12:54AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+      "onset": "2027-01-01T03:00:00-08:00",
+      "ends": "2027-01-02T21:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
+      "zone": "PZZ655",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a6fd1893963d352de9678ffc640d7b4d1c02f692.003.3"
+     }
+    ]
    }
   },
   {
@@ -9831,7 +9983,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 12:54AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+      "onset": "2027-01-01T03:00:00-08:00",
+      "ends": "2027-01-02T21:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz655",
+      "zone": "PZZ655",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a6fd1893963d352de9678ffc640d7b4d1c02f692.003.3"
+     }
+    ]
    }
   },
   {
@@ -9858,7 +10021,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 12:54AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+      "onset": "2027-01-01T03:00:00-08:00",
+      "ends": "2027-01-02T21:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz650",
+      "zone": "PZZ650",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a6fd1893963d352de9678ffc640d7b4d1c02f692.001.3"
+     }
+    ]
    }
   },
   {
@@ -9885,7 +10059,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 12:54AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+      "onset": "2027-01-01T03:00:00-08:00",
+      "ends": "2027-01-02T21:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz650",
+      "zone": "PZZ650",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a6fd1893963d352de9678ffc640d7b4d1c02f692.001.3"
+     }
+    ]
    }
   },
   {
@@ -9939,7 +10124,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 12:54AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
+      "onset": "2027-01-01T03:00:00-08:00",
+      "ends": "2027-01-02T21:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz650",
+      "zone": "PZZ650",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.a6fd1893963d352de9678ffc640d7b4d1c02f692.001.3"
+     }
+    ]
    }
   },
   {
@@ -12072,7 +12268,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Dense Fog Advisory",
+      "label": "Dense fog",
+      "headline": "Dense Fog Advisory issued December 30 at 11:51PM CST until December 31 at 9:00AM CST by NWS Milwaukee/Sullivan WI",
+      "onset": "2026-12-31T00:00:00-06:00",
+      "ends": "2026-12-31T09:00:00-06:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=lmz644",
+      "zone": "LMZ644",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.052e60bbbceba792c080bbadffbc9aa615914607.001.1"
+     }
+    ]
    }
   },
   {
@@ -13125,7 +13332,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 2:08AM PST until January 3 at 1:00AM PST by NWS San Diego CA",
+      "onset": "2026-12-31T22:00:00-08:00",
+      "ends": "2027-01-03T01:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz740",
+      "zone": "PZZ740",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.33083ea4b929de9608624d3b972a64e461b1181a.001.3"
+     }
+    ]
    }
   },
   {
@@ -13179,7 +13397,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 2:08AM PST until January 3 at 1:00AM PST by NWS San Diego CA",
+      "onset": "2026-12-31T22:00:00-08:00",
+      "ends": "2027-01-03T01:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz740",
+      "zone": "PZZ740",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.33083ea4b929de9608624d3b972a64e461b1181a.001.3"
+     }
+    ]
    }
   },
   {
@@ -13206,7 +13435,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 2:08AM PST until January 3 at 1:00AM PST by NWS San Diego CA",
+      "onset": "2026-12-31T22:00:00-08:00",
+      "ends": "2027-01-03T01:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz740",
+      "zone": "PZZ740",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.33083ea4b929de9608624d3b972a64e461b1181a.001.3"
+     }
+    ]
    }
   },
   {
@@ -13233,7 +13473,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 2:08AM PST until January 3 at 1:00AM PST by NWS San Diego CA",
+      "onset": "2026-12-31T22:00:00-08:00",
+      "ends": "2027-01-03T01:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz740",
+      "zone": "PZZ740",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.33083ea4b929de9608624d3b972a64e461b1181a.001.3"
+     }
+    ]
    }
   },
   {
@@ -13260,7 +13511,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 2:08AM PST until January 3 at 1:00AM PST by NWS San Diego CA",
+      "onset": "2026-12-31T22:00:00-08:00",
+      "ends": "2027-01-03T01:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz740",
+      "zone": "PZZ740",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.33083ea4b929de9608624d3b972a64e461b1181a.001.3"
+     }
+    ]
    }
   },
   {
@@ -13287,7 +13549,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 31 at 2:08AM PST until January 3 at 1:00AM PST by NWS San Diego CA",
+      "onset": "2026-12-31T22:00:00-08:00",
+      "ends": "2027-01-03T01:00:00-08:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz740",
+      "zone": "PZZ740",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.33083ea4b929de9608624d3b972a64e461b1181a.001.3"
+     }
+    ]
    }
   },
   {
@@ -15258,18 +15531,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 30 at 12:19PM PST until December 30 at 10:00PM PST by NWS Seattle WA",
-      "onset": "2026-12-30T12:19:00-08:00",
-      "ends": "2026-12-30T22:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz133",
-      "zone": "PZZ133",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1e2ceff01e252210ab80b04ee5ab3d8b10462192.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -15458,18 +15720,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 30 at 12:19PM PST until December 30 at 10:00PM PST by NWS Seattle WA",
-      "onset": "2026-12-30T12:19:00-08:00",
-      "ends": "2026-12-30T22:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz133",
-      "zone": "PZZ133",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1e2ceff01e252210ab80b04ee5ab3d8b10462192.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -15523,18 +15774,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 30 at 12:19PM PST until December 30 at 10:00PM PST by NWS Seattle WA",
-      "onset": "2026-12-30T12:19:00-08:00",
-      "ends": "2026-12-30T22:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz131",
-      "zone": "PZZ131",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1e2ceff01e252210ab80b04ee5ab3d8b10462192.003.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -15588,18 +15828,7 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": [
-     {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 30 at 12:19PM PST until December 30 at 10:00PM PST by NWS Seattle WA",
-      "onset": "2026-12-30T12:19:00-08:00",
-      "ends": "2026-12-30T22:00:00-08:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pzz134",
-      "zone": "PZZ134",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.1e2ceff01e252210ab80b04ee5ab3d8b10462192.004.1"
-     }
-    ]
+    "weather_alerts": []
    }
   },
   {
@@ -18101,6 +18330,26 @@
     "pilot_last": null,
     "weather_alerts": [
      {
+      "event": "Storm Warning",
+      "label": "Storm",
+      "headline": "Storm Warning issued December 30 at 9:58PM AKST until December 31 at 5:00AM AKST by NWS Anchorage AK",
+      "onset": "2026-12-30T17:00:00-09:00",
+      "ends": "2026-12-31T05:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz730",
+      "zone": "PKZ730",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7df9ed1fb001a489621389126c426c377b6be504.015.1"
+     },
+     {
+      "event": "Heavy Freezing Spray Warning",
+      "label": "Freezing spray",
+      "headline": "Heavy Freezing Spray Warning issued December 30 at 9:58PM AKST until December 31 at 5:00AM AKST by NWS Anchorage AK",
+      "onset": "2026-12-30T17:00:00-09:00",
+      "ends": "2026-12-31T05:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz730",
+      "zone": "PKZ730",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7df9ed1fb001a489621389126c426c377b6be504.015.2"
+     },
+     {
       "event": "Heavy Freezing Spray Warning",
       "label": "Freezing spray",
       "headline": "Heavy Freezing Spray Warning issued December 30 at 3:09PM AKST until December 31 at 5:00PM AKST by NWS Anchorage AK",
@@ -18109,26 +18358,6 @@
       "url": "https://forecast.weather.gov/shmrn.php?mz=pkz730",
       "zone": "PKZ730",
       "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0e840ffacc7219a061d68aef06e458a50f33232f.015.2"
-     },
-     {
-      "event": "Storm Warning",
-      "label": "Storm",
-      "headline": "Storm Warning issued December 30 at 3:09PM AKST until December 31 at 5:00AM AKST by NWS Anchorage AK",
-      "onset": "2026-12-30T17:00:00-09:00",
-      "ends": "2026-12-31T05:00:00-09:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz730",
-      "zone": "PKZ730",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0e840ffacc7219a061d68aef06e458a50f33232f.015.1"
-     },
-     {
-      "event": "Heavy Freezing Spray Warning",
-      "label": "Freezing spray",
-      "headline": "Heavy Freezing Spray Warning issued December 29 at 2:16PM AKST until December 31 at 5:00AM AKST by NWS Anchorage AK",
-      "onset": "2026-12-30T05:00:00-09:00",
-      "ends": "2026-12-31T05:00:00-09:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz730",
-      "zone": "PKZ730",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.59697629f4d8aa29751e83ba89076260d708d4a5.015.2"
      }
     ]
    }
@@ -18159,16 +18388,6 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Heavy Freezing Spray Warning",
-      "label": "Freezing spray",
-      "headline": "Heavy Freezing Spray Warning issued December 30 at 3:15PM AKST until January 1 at 5:00AM AKST by NWS Anchorage AK",
-      "onset": "2026-12-31T05:00:00-09:00",
-      "ends": "2027-01-01T05:00:00-09:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
-      "zone": "PKZ762",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed96b8c92075fd534fbfdbb78fd8ffe466263001.033.2"
-     },
-     {
       "event": "Gale Warning",
       "label": "Gale",
       "headline": "Gale Warning issued December 30 at 3:15PM AKST until January 1 at 5:00AM AKST by NWS Anchorage AK",
@@ -18177,6 +18396,16 @@
       "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
       "zone": "PKZ762",
       "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed96b8c92075fd534fbfdbb78fd8ffe466263001.033.1"
+     },
+     {
+      "event": "Heavy Freezing Spray Warning",
+      "label": "Freezing spray",
+      "headline": "Heavy Freezing Spray Warning issued December 30 at 3:15PM AKST until January 1 at 5:00AM AKST by NWS Anchorage AK",
+      "onset": "2026-12-31T05:00:00-09:00",
+      "ends": "2027-01-01T05:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
+      "zone": "PKZ762",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed96b8c92075fd534fbfdbb78fd8ffe466263001.033.2"
      },
      {
       "event": "Heavy Freezing Spray Warning",
@@ -18509,24 +18738,24 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Gale Warning",
-      "label": "Gale",
-      "headline": "Gale Warning issued December 30 at 3:09PM AKST until December 31 at 5:00PM AKST by NWS Anchorage AK",
-      "onset": "2026-12-30T15:00:00-09:00",
-      "ends": "2026-12-31T17:00:00-09:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz738",
-      "zone": "PKZ738",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0e840ffacc7219a061d68aef06e458a50f33232f.022.1"
-     },
-     {
       "event": "Heavy Freezing Spray Warning",
       "label": "Freezing spray",
-      "headline": "Heavy Freezing Spray Warning issued December 30 at 3:09PM AKST until December 31 at 5:00AM AKST by NWS Anchorage AK",
+      "headline": "Heavy Freezing Spray Warning issued December 30 at 9:58PM AKST until December 31 at 5:00AM AKST by NWS Anchorage AK",
       "onset": "2026-12-30T17:00:00-09:00",
       "ends": "2026-12-31T05:00:00-09:00",
       "url": "https://forecast.weather.gov/shmrn.php?mz=pkz738",
       "zone": "PKZ738",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0e840ffacc7219a061d68aef06e458a50f33232f.022.2"
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7df9ed1fb001a489621389126c426c377b6be504.022.2"
+     },
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 30 at 9:58PM AKST until December 31 at 5:00PM AKST by NWS Anchorage AK",
+      "onset": "2026-12-30T21:00:00-09:00",
+      "ends": "2026-12-31T17:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz738",
+      "zone": "PKZ738",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7df9ed1fb001a489621389126c426c377b6be504.022.1"
      },
      {
       "event": "Gale Warning",
@@ -18567,16 +18796,6 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Heavy Freezing Spray Warning",
-      "label": "Freezing spray",
-      "headline": "Heavy Freezing Spray Warning issued December 30 at 3:15PM AKST until January 1 at 5:00AM AKST by NWS Anchorage AK",
-      "onset": "2026-12-31T05:00:00-09:00",
-      "ends": "2027-01-01T05:00:00-09:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
-      "zone": "PKZ762",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed96b8c92075fd534fbfdbb78fd8ffe466263001.033.2"
-     },
-     {
       "event": "Gale Warning",
       "label": "Gale",
       "headline": "Gale Warning issued December 30 at 3:15PM AKST until January 1 at 5:00AM AKST by NWS Anchorage AK",
@@ -18585,6 +18804,16 @@
       "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
       "zone": "PKZ762",
       "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed96b8c92075fd534fbfdbb78fd8ffe466263001.033.1"
+     },
+     {
+      "event": "Heavy Freezing Spray Warning",
+      "label": "Freezing spray",
+      "headline": "Heavy Freezing Spray Warning issued December 30 at 3:15PM AKST until January 1 at 5:00AM AKST by NWS Anchorage AK",
+      "onset": "2026-12-31T05:00:00-09:00",
+      "ends": "2027-01-01T05:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
+      "zone": "PKZ762",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed96b8c92075fd534fbfdbb78fd8ffe466263001.033.2"
      },
      {
       "event": "Heavy Freezing Spray Warning",
@@ -19012,7 +19241,18 @@
     "approx_location": false,
     "pilot": null,
     "pilot_last": null,
-    "weather_alerts": []
+    "weather_alerts": [
+     {
+      "event": "Gale Warning",
+      "label": "Gale",
+      "headline": "Gale Warning issued December 30 at 9:58PM AKST until December 31 at 5:00AM AKST by NWS Anchorage AK",
+      "onset": "2026-12-30T17:00:00-09:00",
+      "ends": "2026-12-31T05:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz714",
+      "zone": "PKZ714",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.7df9ed1fb001a489621389126c426c377b6be504.007.1"
+     }
+    ]
    }
   },
   {
@@ -19157,16 +19397,6 @@
     "pilot_last": null,
     "weather_alerts": [
      {
-      "event": "Heavy Freezing Spray Warning",
-      "label": "Freezing spray",
-      "headline": "Heavy Freezing Spray Warning issued December 30 at 3:15PM AKST until January 1 at 5:00AM AKST by NWS Anchorage AK",
-      "onset": "2026-12-31T05:00:00-09:00",
-      "ends": "2027-01-01T05:00:00-09:00",
-      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
-      "zone": "PKZ762",
-      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed96b8c92075fd534fbfdbb78fd8ffe466263001.033.2"
-     },
-     {
       "event": "Gale Warning",
       "label": "Gale",
       "headline": "Gale Warning issued December 30 at 3:15PM AKST until January 1 at 5:00AM AKST by NWS Anchorage AK",
@@ -19175,6 +19405,16 @@
       "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
       "zone": "PKZ762",
       "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed96b8c92075fd534fbfdbb78fd8ffe466263001.033.1"
+     },
+     {
+      "event": "Heavy Freezing Spray Warning",
+      "label": "Freezing spray",
+      "headline": "Heavy Freezing Spray Warning issued December 30 at 3:15PM AKST until January 1 at 5:00AM AKST by NWS Anchorage AK",
+      "onset": "2026-12-31T05:00:00-09:00",
+      "ends": "2027-01-01T05:00:00-09:00",
+      "url": "https://forecast.weather.gov/shmrn.php?mz=pkz762",
+      "zone": "PKZ762",
+      "api_url": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ed96b8c92075fd534fbfdbb78fd8ffe466263001.033.2"
      },
      {
       "event": "Heavy Freezing Spray Warning",
